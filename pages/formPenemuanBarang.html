@@ -78,9 +78,9 @@
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
           <span>Posko 24 Jam</span>
         </a>
-        <a href="barangTemukan.html" class="btn-modern-primary py-2 px-3 small">
-          <iconify-icon icon="lucide:list"></iconify-icon>
-          <span>Lihat Daftar</span>
+        <a href="semuaBarang.html" class="btn-modern-primary py-2 px-3 small">
+          <iconify-icon icon="lucide:search"></iconify-icon>
+          <span>Cari Barang</span>
         </a>
 
         <button class="btn btn-outline-light d-lg-none p-2 border-0" type="button" data-bs-toggle="offcanvas"
@@ -580,6 +580,20 @@
     };
   </script>
   <script src="../js/formLaporan.js"></script>
+
+  <script>
+    // Navbar Solid Background on Scroll (Konsisten dengan index.html)
+    const customNav = document.querySelector('.custom-navbar');
+    if (customNav) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          customNav.classList.add('scrolled');
+        } else {
+          customNav.classList.remove('scrolled');
+        }
+      });
+    }
+  </script>
 </body>
 
 </html>
