@@ -1,207 +1,474 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detail Pengumuman - Polije Siaga</title>
+  <title>Tumpukan &amp; Detail Pengumuman - Polije Siaga</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- Bootstrap 5.3 CSS -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  />
-
-  <!-- Iconify -->
-  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
 
   <!-- AOS Animation -->
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 
-  <!-- Main CSS -->
+  <!-- Iconify Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.0/dist/iconify-icon.min.js"></script>
+
+  <!-- Base & Page CSS -->
   <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/detailPengumuman.css" />
 </head>
-<body class="bg-light">
 
-  <!-- Header / Navbar Modern -->
-  <header class="sticky-top">
-    <nav class="custom-navbar">
-      <div class="nav-container container">
-        <a href="../index.html" class="nav-brand">
-          <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
-          <div>
-            <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
-            <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
-          </div>
-        </a>
+<body class="announcement-page-body">
 
-        <div class="nav-links d-none d-lg-flex align-items-center gap-4">
-          <a href="../index.html" class="nav-link-custom">Beranda</a>
-          <div class="nav-item dropdown custom-dropdown">
-            <a class="nav-link-custom dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              Layanan Keamanan
-            </a>
-            <ul class="dropdown-menu border-0 shadow-lg p-2 rounded-4">
-              <li>
-                <a class="dropdown-item rounded-3 py-2 px-3" href="barangHilang.html">
-                  <div class="fw-semibold text-white">Lapor Barang Hilang</div>
-                  <small class="text-white-50" style="font-size: 0.75rem;">Buat pengajuan pencarian barang</small>
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item rounded-3 py-2 px-3" href="barangTemukan.html">
-                  <div class="fw-semibold text-white">Lapor Barang Temuan</div>
-                  <small class="text-white-50" style="font-size: 0.75rem;">Serahkan barang ke posko satpam</small>
-                </a>
-              </li>
-            </ul>
-          </div>
-          <a href="../index.html#pengumuman" class="nav-link-custom active">Pengumuman</a>
-          <a href="../index.html#statistik" class="nav-link-custom">Statistik Posko</a>
-          <a href="../index.html#kontak" class="btn-kontak-darurat">
-            <iconify-icon icon="lucide:phone-call"></iconify-icon>
-            <span>Kontak Posko</span>
-          </a>
+  <!-- 1. Sticky Glass Navbar (Konsisten dengan Landing Page & Layanan) -->
+  <header class="custom-navbar">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
+        <div>
+          <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
+          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
         </div>
-      </div>
-    </nav>
-  </header>
+      </a>
 
-  <!-- Main Content: Detail Pengumuman -->
-  <main class="py-5">
-    <div class="container py-lg-3">
-      <!-- Breadcrumb -->
-      <nav aria-label="breadcrumb" class="mb-4" data-aos="fade-down">
-        <ol class="breadcrumb mb-0 align-items-center">
-          <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-muted">Beranda</a></li>
-          <li class="breadcrumb-item"><a href="../index.html#pengumuman" class="text-decoration-none text-muted">Pengumuman</a></li>
-          <li class="breadcrumb-item active text-navy fw-semibold" aria-current="page" id="breadcrumb-title">Detail Pengumuman</li>
-        </ol>
+      <!-- Desktop Navigation -->
+      <nav class="d-none d-lg-flex align-items-center gap-1">
+        <a href="../index.html" class="nav-link">Beranda</a>
+
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            Layanan Keamanan
+          </a>
+          <ul class="dropdown-menu border-0 p-2">
+            <li>
+              <a class="dropdown-item-modern" href="barangHilang.html">
+                <div>
+                  <div class="fw-semibold text-white">Lapor Barang Hilang</div>
+                  <div class="small text-muted" style="font-size: 0.75rem;">Buat pengajuan pencarian barang</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item-modern" href="barangTemukan.html">
+                <div>
+                  <div class="fw-semibold text-white">Lapor Barang Temuan</div>
+                  <div class="small text-muted" style="font-size: 0.75rem;">Serahkan barang ke posko satpam</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <a href="../index.html#alur" class="nav-link">Alur Pelaporan</a>
+        <a href="detailPengumuman.html" class="nav-link active">Pengumuman</a>
       </nav>
 
-      <div class="row g-4 justify-content-center">
-        <!-- Kolom Utama Berita / Pengumuman -->
-        <div class="col-lg-8" data-aos="fade-up">
-          <article class="bg-white p-4 p-md-5 rounded-4 border shadow-sm">
-            <!-- Header Berita -->
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-              <span id="detail-badge" class="badge px-3 py-2 rounded-pill fw-semibold" style="background: #dc2626; color: #fff; font-size: 0.78rem;">
-                Pengumuman Utama
-              </span>
-              <span class="text-muted small d-flex align-items-center gap-1">
-                <iconify-icon icon="lucide:calendar"></iconify-icon> <span id="detail-date">26 November 2026</span>
-              </span>
-              <span class="text-muted small d-flex align-items-center gap-1 ms-2">
-                <iconify-icon icon="lucide:clock"></iconify-icon> <span id="detail-time">06:00 - 16:00 WIB</span>
-              </span>
-            </div>
+      <!-- CTA & Mobile Offcanvas Trigger -->
+      <div class="d-flex align-items-center gap-3">
+        <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
+          <iconify-icon icon="lucide:phone-call"></iconify-icon>
+          <span>Posko 24 Jam</span>
+        </a>
+        <a href="formLaporanKehilangan.html" class="btn-modern-primary py-2 px-3 small">
+          <iconify-icon icon="lucide:plus-circle"></iconify-icon>
+          <span>Buat Laporan</span>
+        </a>
 
-            <h1 id="detail-title" class="display-6 fw-bold text-navy mb-4" style="line-height: 1.3;">
-              Gerbang Masuk Utama Khusus Tamu &amp; Orang Tua Wisudawan
-            </h1>
+        <button class="btn btn-outline-light d-lg-none p-2 border-0" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Buka Menu">
+          <iconify-icon icon="lucide:menu" class="fs-4"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </header>
 
-            <!-- Penanggung Jawab & Lokasi Bar -->
-            <div class="d-flex flex-wrap align-items-center justify-content-between p-3 rounded-3 mb-4 bg-light border">
-              <div class="d-flex align-items-center gap-2">
-                <iconify-icon icon="lucide:shield-check" class="text-primary fs-5"></iconify-icon>
-                <span class="small text-muted">Penanggung Jawab: <strong id="detail-author" class="text-navy">Posko Satpam 1 (Gerbang Utama)</strong></span>
-              </div>
-              <div class="d-flex align-items-center gap-2">
-                <iconify-icon icon="lucide:map-pin" class="text-danger fs-5"></iconify-icon>
-                <span class="small text-muted">Lokasi: <strong id="detail-location" class="text-navy">Gerbang Utama Mastrip</strong></span>
-              </div>
-            </div>
-
-            <!-- Gambar Utama -->
-            <div class="rounded-4 overflow-hidden mb-4 position-relative" style="max-height: 420px;">
-              <img id="detail-img" src="../img/paraSatpam.webp" alt="Foto Acara" class="w-100 h-100 object-fit-cover" />
-            </div>
-
-            <!-- Isi Berita / Konten Pengumuman -->
-            <div id="detail-content" class="text-secondary" style="line-height: 1.85; font-size: 1rem;">
-              <p>
-                Diberitahukan kepada seluruh civitas akademika Politeknik Negeri Jember, sehubungan dengan diselenggarakannya prosesi <strong>Wisuda Periode Semester Ganjil</strong>, maka diberlakukan rekayasa lalu lintas dan pengalihan gerbang masuk kampus.
-              </p>
-              
-              <div class="p-3 rounded-3 mb-4 bg-primary bg-opacity-10 border border-primary border-opacity-25 text-navy">
-                <h6 class="fw-bold mb-1 d-flex align-items-center gap-2">
-                  <iconify-icon icon="lucide:info" class="text-primary"></iconify-icon> Petunjuk Rute &amp; Akses Masuk:
-                </h6>
-                <p class="mb-0 small" id="detail-rute">
-                  Gerbang Utama Jl. Mastrip difokuskan untuk drop-off tamu VIP dan orang tua wisudawan. Mahasiswa, dosen, dan staf dialihkan masuk melalui <strong>Gerbang Timur (Area Parkir Terpadu)</strong>.
-                </p>
-              </div>
-
-              <p>
-                Petugas Satuan Pengamanan (Satpam) siaga di setiap titik simpang gerbang untuk memandu jalannya arus lalu lintas. Mohon selalu mematuhi instruksi petugas dan membawa tanda pengenal kampus (KTM/ID Card Pegawai).
-              </p>
-
-              <p>
-                Demikian pengumuman ini disampaikan demi kelancaran dan ketertiban bersama di lingkungan kampus Politeknik Negeri Jember. Atas perhatian dan kerjasamanya kami ucapkan terima kasih.
-              </p>
-            </div>
-
-            <!-- Tombol Kembali & Bagikan -->
-            <div class="pt-4 mt-4 border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
-              <a href="../index.html#pengumuman" class="btn btn-outline-secondary rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2 fw-semibold">
-                <iconify-icon icon="lucide:arrow-left"></iconify-icon> Kembali ke Pengumuman
-              </a>
-              <div class="d-flex align-items-center gap-2">
-                <span class="small text-muted fw-semibold">Bagikan:</span>
-                <a href="#" class="btn btn-light rounded-circle p-2 d-flex align-items-center justify-content-center text-primary" title="Salin Link" onclick="navigator.clipboard.writeText(window.location.href); alert('Link pengumuman berhasil disalin!'); return false;">
-                  <iconify-icon icon="lucide:share-2"></iconify-icon>
-                </a>
-              </div>
-            </div>
-          </article>
+  <!-- Mobile Offcanvas Menu -->
+  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
+    aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
+    <div class="offcanvas-header border-bottom border-secondary pb-3">
+      <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 38px; width: auto;" />
+        <div>
+          <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
+          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
         </div>
+      </a>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
+      <ul class="nav flex-column gap-3 fs-5">
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html">Beranda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold" href="barangHilang.html">Lapor Barang Hilang</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold" href="barangTemukan.html">Lapor Barang Temuan</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur">Alur Pelaporan</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold text-info" href="detailPengumuman.html" data-bs-dismiss="offcanvas">Pengumuman</a>
+        </li>
+      </ul>
+      <div class="pt-4 border-top border-secondary">
+        <a href="formLaporanKehilangan.html" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold mb-2">
+          Buat Laporan Hilang
+        </a>
+        <a href="../index.html#kontak" class="btn btn-outline-light w-100 py-2 rounded-pill fw-semibold">
+          Hubungi Posko Satpam
+        </a>
+      </div>
+    </div>
+  </div>
 
-        <!-- Sidebar Pengumuman Lainnya -->
-        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="150">
-          <div class="bg-white p-4 rounded-4 border shadow-sm">
-            <h5 class="fw-bold text-navy mb-3 d-flex align-items-center gap-2">
-              <iconify-icon icon="lucide:bell" class="text-primary"></iconify-icon> Pengumuman Lainnya
-            </h5>
-            <div class="d-flex flex-column gap-3" id="sidebar-list">
-              <!-- Item 1 -->
-              <a href="detailPengumuman.html?id=wisuda" class="text-decoration-none text-dark p-2 rounded-3 hover-bg-light border-bottom pb-3">
-                <span class="badge bg-danger-subtle text-danger mb-1" style="font-size: 0.7rem;">Pengalihan Akses</span>
-                <h6 class="fw-bold text-navy mb-1" style="font-size: 0.88rem; line-height: 1.4;">Gerbang Depan Khusus Wisudawan</h6>
-                <small class="text-muted">Hari Ini &bull; Posko 1</small>
-              </a>
-              <!-- Item 2 -->
-              <a href="detailPengumuman.html?id=bazar" class="text-decoration-none text-dark p-2 rounded-3 hover-bg-light border-bottom pb-3">
-                <span class="badge bg-danger-subtle text-danger mb-1" style="font-size: 0.7rem;">Penutupan Jalan</span>
-                <h6 class="fw-bold text-navy mb-1" style="font-size: 0.88rem; line-height: 1.4;">Jalan Gedung Teknik Ditutup (Bazar)</h6>
-                <small class="text-muted">26-28 Nov &bull; Posko 2</small>
-              </a>
-              <!-- Item 3 -->
-              <a href="detailPengumuman.html?id=parkir" class="text-decoration-none text-dark p-2 rounded-3 hover-bg-light border-bottom pb-3">
-                <span class="badge bg-info-subtle text-info mb-1" style="font-size: 0.7rem;">Himbauan Keamanan</span>
-                <h6 class="fw-bold text-navy mb-1" style="font-size: 0.88rem; line-height: 1.4;">Jaga Barangmu Saat Konser Inagurasi</h6>
-                <small class="text-muted">Malam Ini &bull; Lapangan Utama</small>
-              </a>
-              <!-- Item 4 -->
-              <a href="detailPengumuman.html?id=cctv" class="text-decoration-none text-dark p-2 rounded-3 hover-bg-light border-bottom pb-3">
-                <span class="badge bg-warning-subtle text-warning mb-1" style="font-size: 0.7rem;">Gangguan Fasilitas</span>
-                <h6 class="fw-bold text-navy mb-1" style="font-size: 0.88rem; line-height: 1.4;">CCTV Mati di Gedung Teknologi Informasi</h6>
-                <small class="text-muted">26 Nov &bull; Gedung TI</small>
-              </a>
-              <!-- Item 5 -->
-              <a href="detailPengumuman.html?id=razia" class="text-decoration-none text-dark p-2 rounded-3 hover-bg-light">
-                <span class="badge bg-purple-subtle text-purple mb-1" style="font-size: 0.7rem;">Razia</span>
-                <h6 class="fw-bold text-navy mb-1" style="font-size: 0.88rem; line-height: 1.4;">Pemeriksaan Kelengkapan STNK</h6>
-                <small class="text-muted">Rutin &bull; Gate 1-3</small>
+  <main>
+    <!-- 2. Header Banner Sederhana & Jelas -->
+    <section class="announcement-hero-strip">
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-8">
+            <div class="hero-status-pill mb-3">
+              <span class="live-pulse-dot"></span>
+              <span>Informasi Resmi Posko Keamanan Kampus</span>
+            </div>
+            <h1 class="display-6 fw-bold text-white mb-2">
+              Pengumuman &amp; Rekayasa Akses Polije
+            </h1>
+            <p class="text-light text-opacity-75 mb-0" style="max-width: 640px; line-height: 1.65;">
+              Geser tumpukan kartu di sebelah kiri atau pilih dari daftar untuk langsung membaca detail rute, titik posko, dan panduannya.
+            </p>
+          </div>
+          <div class="col-lg-4">
+            <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+              <div class="hero-status-pill">
+                <iconify-icon icon="lucide:layers" class="text-info"></iconify-icon>
+                <span><strong id="hero-total-count" class="text-white">0</strong> Pengumuman Aktif</span>
+              </div>
+              <a href="../index.html" class="btn-glass py-2 px-3 small">
+                <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                <span>Beranda</span>
               </a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Filter & Search Toolbar -->
+    <section class="pt-4 pb-2">
+      <div class="container">
+        <div class="deck-toolbar-card" data-aos="fade-up">
+          <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+              <div class="d-flex flex-wrap align-items-center gap-2" id="categoryFilterBar" role="tablist" aria-label="Filter kategori pengumuman">
+                <button type="button" class="deck-filter-chip active" data-filter="all">
+                  <iconify-icon icon="lucide:layers"></iconify-icon>
+                  <span>Semua</span>
+                  <span class="chip-count" id="count-all">0</span>
+                </button>
+                <button type="button" class="deck-filter-chip" data-filter="lalu-lintas">
+                  <iconify-icon icon="lucide:traffic-cone"></iconify-icon>
+                  <span>Lalu Lintas</span>
+                  <span class="chip-count" id="count-lalu-lintas">0</span>
+                </button>
+                <button type="button" class="deck-filter-chip" data-filter="keamanan">
+                  <iconify-icon icon="lucide:shield-alert"></iconify-icon>
+                  <span>Keamanan</span>
+                  <span class="chip-count" id="count-keamanan">0</span>
+                </button>
+                <button type="button" class="deck-filter-chip" data-filter="fasilitas">
+                  <iconify-icon icon="lucide:video-off"></iconify-icon>
+                  <span>Fasilitas</span>
+                  <span class="chip-count" id="count-fasilitas">0</span>
+                </button>
+                <button type="button" class="deck-filter-chip" data-filter="saved">
+                  <iconify-icon icon="lucide:bookmark"></iconify-icon>
+                  <span>Tersimpan</span>
+                  <span class="chip-count" id="count-saved">0</span>
+                </button>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="position-relative">
+                <iconify-icon icon="lucide:search" class="position-absolute text-muted fs-5"
+                  style="left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none;"></iconify-icon>
+                <input type="search" id="announcementSearch" class="form-control search-input-pill"
+                  placeholder="Cari pengumuman, gedung, atau posko..." aria-label="Cari pengumuman" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Workspace: Left = Tumpukan Kartu & Antrean, Right = Detail Reader -->
+    <section class="py-4 pb-5">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+
+          <!-- KOLOM KIRI: TUMPUKAN PENGUMUMAN INTERAKTIF -->
+          <div class="col-lg-5" data-aos="fade-up" data-aos-delay="50">
+            <div class="stack-panel-sticky">
+              <div class="stack-header-bar">
+                <div>
+                  <h2 class="h5 fw-bold text-navy mb-0 d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:layers" class="text-primary"></iconify-icon>
+                    <span>Tumpukan Pengumuman</span>
+                  </h2>
+                  <small class="text-muted">Geser kartu atau pilih dari daftar di bawah</small>
+                </div>
+                <span class="stack-counter-badge" id="stack-position-badge">1 dari 6</span>
+              </div>
+
+              <!-- Physical Layered Card Stack -->
+              <div class="stack-stage" id="stackStage" aria-live="polite"></div>
+
+              <!-- Empty Filter State -->
+              <div class="bg-white border rounded-4 p-4 text-center mb-3 d-none" id="stackEmptyState">
+                <iconify-icon icon="lucide:inbox" class="fs-1 text-muted mb-2"></iconify-icon>
+                <h6 class="fw-bold text-navy mb-1">Pengumuman Tidak Ditemukan</h6>
+                <p class="small text-muted mb-3">Tidak ada pengumuman yang sesuai dengan filter atau kata kunci pencarianmu.</p>
+                <button type="button" class="btn btn-sm btn-dark rounded-pill px-3" id="resetFilterBtn">
+                  Tampilkan Semua Pengumuman
+                </button>
+              </div>
+
+              <!-- Clear Stack Controls -->
+              <div class="stack-controls-bar" id="stackControlsBar">
+                <button type="button" class="stack-nav-pill-btn" id="prevStackBtn" aria-label="Pengumuman Sebelumnya">
+                  <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                  <span>Sebelumnya</span>
+                </button>
+
+                <div class="stack-dots" id="stackDots" role="tablist" aria-label="Navigasi kartu tumpukan"></div>
+
+                <button type="button" class="stack-nav-pill-btn primary" id="nextStackBtn" aria-label="Pengumuman Berikutnya">
+                  <span>Berikutnya</span>
+                  <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                </button>
+              </div>
+
+              <!-- Mobile Quick Jump to Reader -->
+              <div class="d-lg-none mb-3">
+                <a href="#detailReaderSection" class="btn btn-sm w-100 rounded-pill py-2 fw-semibold text-white d-inline-flex align-items-center justify-content-center gap-2" style="background: #031735;">
+                  <span>Baca Detail Pengumuman Ini</span>
+                  <iconify-icon icon="lucide:arrow-down"></iconify-icon>
+                </a>
+              </div>
+
+              <!-- Compact Queue List Synchronized with Stack -->
+              <div class="stack-queue-panel">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="small fw-bold text-navy d-flex align-items-center gap-1">
+                    <iconify-icon icon="lucide:list" class="text-primary"></iconify-icon>
+                    Daftar Semua Pengumuman
+                  </span>
+                  <small class="text-muted" style="font-size: 0.74rem;">Klik untuk membuka</small>
+                </div>
+                <div class="stack-queue-list" id="stackQueueList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: DETAIL PENGUMUMAN AKTIF -->
+          <div class="col-lg-7" id="detailReaderSection" data-aos="fade-up" data-aos-delay="120">
+            <div class="bg-white border rounded-4 p-5 text-center d-none" id="readerEmptyState">
+              <iconify-icon icon="lucide:file-search" class="fs-1 text-muted mb-2"></iconify-icon>
+              <h5 class="fw-bold text-navy mb-2">Belum Ada Pengumuman Terpilih</h5>
+              <p class="small text-muted mb-3">
+                Ubah kata kunci pencarian atau pilih kategori lain untuk menampilkan detail pengumuman dari tumpukan.
+              </p>
+              <button type="button" class="btn btn-sm btn-dark rounded-pill px-4 py-2" id="readerResetFilterBtn">
+                Reset Filter &amp; Pencarian
+              </button>
+            </div>
+            <article class="detail-reader-card" id="detailReaderCard">
+
+              <!-- Banner Visual & Quick Actions -->
+              <div class="reader-media-banner">
+                <img id="detail-img" src="../img/paraSatpam.webp" alt="Ilustrasi Pengumuman Polije Siaga" />
+                <div class="reader-banner-overlay">
+                  <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                      <span id="detail-badge" class="stack-cat-pill" style="background: #dc2626;">Pengalihan Akses</span>
+                      <span id="detail-priority" class="stack-priority-pill">Berlaku Hari Ini</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <button type="button" class="reader-action-pill-btn" id="bookmarkBtn" aria-label="Simpan Pengumuman">
+                        <iconify-icon icon="lucide:bookmark"></iconify-icon>
+                        <span id="bookmarkBtnLabel">Simpan</span>
+                      </button>
+                      <button type="button" class="reader-action-pill-btn" id="shareBtn" aria-label="Salin Tautan Pengumuman">
+                        <iconify-icon icon="lucide:share-2"></iconify-icon>
+                        <span>Bagikan</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="d-flex flex-wrap align-items-center gap-3 text-white-50 small mb-2">
+                      <span class="d-inline-flex align-items-center gap-1 text-white">
+                        <iconify-icon icon="lucide:calendar" class="text-info"></iconify-icon>
+                        <span id="detail-date">26 November 2026</span>
+                      </span>
+                      <span class="d-inline-flex align-items-center gap-1 text-white">
+                        <iconify-icon icon="lucide:clock" class="text-info"></iconify-icon>
+                        <span id="detail-time">06:00 – 16:00 WIB</span>
+                      </span>
+                    </div>
+                    <h2 id="detail-title" class="h3 fw-bold text-white mb-0" style="line-height: 1.28;">
+                      Gerbang Masuk Utama Khusus Tamu &amp; Orang Tua Wisudawan
+                    </h2>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Metadata Strip -->
+              <div class="reader-meta-strip">
+                <div class="reader-meta-cell">
+                  <div class="reader-meta-icon"><iconify-icon icon="lucide:shield-check"></iconify-icon></div>
+                  <div class="min-w-0">
+                    <div class="text-muted" style="font-size: 0.72rem;">Penanggung Jawab</div>
+                    <div class="fw-bold text-navy small text-truncate" id="detail-author">Posko Satpam 1</div>
+                  </div>
+                </div>
+                <div class="reader-meta-cell">
+                  <div class="reader-meta-icon"><iconify-icon icon="lucide:map-pin"></iconify-icon></div>
+                  <div class="min-w-0">
+                    <div class="text-muted" style="font-size: 0.72rem;">Area Terdampak</div>
+                    <div class="fw-bold text-navy small text-truncate" id="detail-location">Gerbang Utama Mastrip</div>
+                  </div>
+                </div>
+                <div class="reader-meta-cell">
+                  <div class="reader-meta-icon"><iconify-icon icon="lucide:activity"></iconify-icon></div>
+                  <div class="min-w-0">
+                    <div class="text-muted" style="font-size: 0.72rem;">Status Dampak</div>
+                    <div class="fw-bold text-navy small text-truncate" id="detail-impact">Pengalihan Wajib</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Unified Readable Body (Tanpa Tab Tersembunyi) -->
+              <div class="reader-body-pad">
+                <!-- Intisari & Isi Pengumuman -->
+                <div class="reader-callout mb-4">
+                  <div class="fw-bold text-navy small mb-1 d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:compass" class="text-primary fs-5"></iconify-icon>
+                    <span>Ringkasan Arahan Lapangan</span>
+                  </div>
+                  <p class="mb-0 small text-dark" id="detail-rute" style="line-height: 1.65;"></p>
+                </div>
+
+                <div id="detail-content" class="reader-prose mb-4"></div>
+
+                <!-- Titik Lokasi & Arahan Petugas (Langsung Terlihat & Interaktif) -->
+                <div class="pt-4 mt-4 border-top">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                    <h3 class="h6 fw-bold text-navy mb-0 d-flex align-items-center gap-2">
+                      <iconify-icon icon="lucide:map" class="text-primary"></iconify-icon>
+                      <span>Titik Lokasi &amp; Arahan Petugas</span>
+                    </h3>
+                    <small class="text-muted">Klik titik lokasi untuk detailnya</small>
+                  </div>
+                  <div class="route-nodes-grid mb-3" id="routeNodesGrid"></div>
+                  <div class="route-detail-box" id="routeNodeDetail"></div>
+                </div>
+
+                <!-- Checklist Kesiapan & Kontak Posko -->
+                <div class="pt-4 mt-4 border-top">
+                  <div class="d-flex align-items-center justify-content-between mb-2">
+                    <h3 class="h6 fw-bold text-navy mb-0 d-flex align-items-center gap-2">
+                      <iconify-icon icon="lucide:check-square" class="text-primary"></iconify-icon>
+                      <span>Checklist Persiapan</span>
+                    </h3>
+                    <span class="small fw-bold text-primary" id="checklistProgressLabel">0 / 3 selesai</span>
+                  </div>
+                  <div class="progress custom-progress-bar mb-3">
+                    <div class="progress-bar bg-navy-bar" id="checklistProgressBar" role="progressbar" style="width: 0%"></div>
+                  </div>
+                  <div class="d-flex flex-column gap-2 mb-4" id="prepChecklist"></div>
+
+                  <div class="p-3 rounded-4 border bg-light d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div>
+                      <div class="fw-bold text-navy small">Butuh bantuan langsung petugas di lokasi?</div>
+                      <small class="text-muted">Posko Satpam Polije siap siaga 24 jam di <strong>+62 812-3456-7890</strong></small>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                      <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-semibold" id="copyHotlineBtn">
+                        <iconify-icon icon="lucide:copy" class="me-1"></iconify-icon> Salin Nomor
+                      </button>
+                      <a href="formLaporanKehilangan.html" class="btn btn-sm rounded-pill px-3 fw-semibold text-white" style="background: #031735;">
+                        Lapor Cepat
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Footer Navigation inside Reader -->
+                <div class="pt-4 mt-4 border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
+                  <a href="../index.html#pengumuman" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 fw-semibold">
+                    <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                    <span>Kembali ke Beranda</span>
+                  </a>
+                  <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-light btn-sm border rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1" id="readerPrevBtn">
+                      <iconify-icon icon="lucide:chevron-left"></iconify-icon> Sebelumnya
+                    </button>
+                    <button type="button" class="btn btn-sm rounded-pill px-3 py-2 fw-semibold text-white d-inline-flex align-items-center gap-1" id="readerNextBtn" style="background: #031735;">
+                      Berikutnya <iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Feedback -->
+  <div class="ps-toast-wrap" aria-live="polite" aria-atomic="true">
+    <div class="ps-toast" id="psToast">
+      <iconify-icon icon="lucide:check-circle-2" class="text-info fs-5"></iconify-icon>
+      <span id="psToastText">Berhasil disalin</span>
+    </div>
+  </div>
+
+  <!-- 5. Executive Footer (Konsisten dengan index.html) -->
+  <footer class="footer-executive position-relative">
+    <a href="#" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
+      <iconify-icon icon="lucide:arrow-up"></iconify-icon>
+    </a>
+
+    <div class="container pt-5 pb-4">
+      <div class="row g-4 pb-5">
+        <div class="col-lg-3 col-md-6">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 44px; width: auto;" />
+            <div>
+              <h5 class="text-white fw-bold mb-0">Polije Siaga</h5>
+              <small class="fw-semibold" style="font-size: 0.75rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
+            </div>
+          </div>
+          <p class="small text-light text-opacity-75 mb-0" style="line-height: 1.6;">
+            Sistem informasi keamanan dan pengelolaan barang hilang/temuan resmi Politeknik Negeri Jember yang transparan dan sigap 24 jam.
+          </p>
         </div>
       </div>
     </div>
@@ -289,45 +556,126 @@
     </div>
   </footer>
 
-  <!-- Dynamic Content Script based on URL parameter ?id=... -->
+  <!-- Bootstrap & AOS Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
   <script>
-    const dataPengumuman = {
-      wisuda: {
-        title: "Gerbang Masuk Utama Khusus Tamu & Orang Tua Wisudawan",
-        badge: "Pengumuman Utama • Pengalihan Akses",
+    AOS.init({ duration: 700, once: true, offset: 40, easing: 'ease-out-cubic' });
+
+    const navbar = document.querySelector('.custom-navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    const ANNOUNCEMENTS = [
+      {
+        id: "wisuda",
+        category: "lalu-lintas",
+        categoryLabel: "Pengalihan Akses",
+        priority: "Berlaku Hari Ini",
         badgeBg: "#dc2626",
+        title: "Gerbang Masuk Utama Khusus Tamu & Orang Tua Wisudawan",
+        excerpt: "Akses kendaraan melalui Gerbang Depan Jl. Mastrip difokuskan untuk tamu VIP dan keluarga wisudawan; civitas dialihkan via Gerbang Timur.",
         date: "26 November 2026",
         time: "06:00 – 16:00 WIB",
         author: "Posko Satpam 1 (Gerbang Utama)",
         location: "Gerbang Utama Mastrip",
+        impact: "Pengalihan Wajib",
         img: "../img/paraSatpam.webp",
-        rute: "Gerbang Utama Jl. Mastrip difokuskan untuk drop-off tamu VIP dan orang tua wisudawan. Mahasiswa & civitas akademika diarahkan masuk melalui Gerbang Timur (Area Parkir Terpadu).",
+        rute: "Gerbang Utama Jl. Mastrip difokuskan untuk drop-off tamu VIP dan orang tua wisudawan. Mahasiswa, dosen, dan staf diarahkan masuk melalui Gerbang Timur (Area Parkir Terpadu).",
         content: `
-          <p>Diberitahukan kepada seluruh civitas akademika Politeknik Negeri Jember, sehubungan dengan diselenggarakannya prosesi <strong>Wisuda Periode Semester Ganjil</strong>, maka diberlakukan rekayasa lalu lintas dan pengalihan gerbang masuk kampus.</p>
-          <p>Akses kendaraan melalui Gerbang Depan (Jl. Mastrip) ditutup sementara untuk mahasiswa dan umum demi kelancaran acara dan kenyamanan keluarga wisudawan.</p>
-          <p>Petugas Satuan Pengamanan (Satpam) siaga di setiap titik persimpangan gerbang untuk memandu jalannya arus lalu lintas. Mohon selalu mematuhi arahan petugas di lapangan demi kelancaran bersama.</p>
-        `
+          <p>Diberitahukan kepada seluruh civitas akademika Politeknik Negeri Jember, sehubungan dengan diselenggarakannya prosesi <strong>Wisuda Periode Semester Ganjil</strong>, diberlakukan rekayasa lalu lintas dan pengalihan gerbang masuk kampus.</p>
+          <p>Akses kendaraan roda dua maupun roda empat melalui Gerbang Depan (Jl. Mastrip) ditutup sementara untuk aktivitas reguler demi mengurai kepadatan serta memberi kenyamanan bagi keluarga wisudawan.</p>
+          <p>Petugas Satuan Pengamanan (Satpam) bersiaga di seluruh persimpangan utama kampus untuk memandu laju kendaraan. Harap selalu membawa KTM atau kartu identitas pegawai selama kegiatan berlangsung.</p>
+        `,
+        nodes: [
+          {
+            name: "Gerbang Utama Mastrip",
+            status: "VIP & Orang Tua",
+            statusBg: "#fee2e2",
+            statusColor: "#b91c1c",
+            detail: "Hanya melayani drop-off undangan wisuda dan tamu VIP. Dilarang parkir di bahu jalan depan gerbang agar antrean tidak meluber ke Jl. Mastrip."
+          },
+          {
+            name: "Gerbang Timur (Parkir Terpadu)",
+            status: "Akses Civitas",
+            statusBg: "#dcfce7",
+            statusColor: "#15803d",
+            detail: "Jalur masuk & keluar resmi bagi mahasiswa, dosen, dan staf Polije. Area parkir terpadu menampung hingga 600 kendaraan roda dua."
+          },
+          {
+            name: "Posko Satpam 1",
+            status: "Koordinasi Pusat",
+            statusBg: "#e0f2fe",
+            statusColor: "#0369a1",
+            detail: "Pusat informasi tamu, penukaran kartu akses sementara, serta penanganan darurat medis dan barang tertinggal selama prosesi wisuda."
+          }
+        ],
+        checklist: [
+          "Siapkan KTM / ID Card Pegawai sebelum memasuki gerbang alternatif",
+          "Gunakan Gerbang Timur menuju Area Parkir Terpadu",
+          "Pastikan kendaraan terkunci stang & tidak meninggalkan helm tanpa pengaman"
+        ]
       },
-      bazar: {
+      {
+        id: "bazar",
+        category: "lalu-lintas",
+        categoryLabel: "Penutupan Jalan",
+        priority: "3 Hari Berlaku",
+        badgeBg: "#ea580c",
         title: "Jalan Gedung Teknik Ditutup Sementara (Bazar Kampus)",
-        badge: "Penutupan Jalan",
-        badgeBg: "#dc2626",
-        date: "26 - 28 November 2026",
+        excerpt: "Ruas jalan lingkar Gedung Teknik steril dari kendaraan bermotor selama 3 hari acara bazar kewirausahaan mahasiswa.",
+        date: "26 – 28 November 2026",
         time: "07:00 – 21:00 WIB",
         author: "Posko Satpam 2",
         location: "Kawasan Gedung Teknik",
         img: "../img/paraSatpam.webp",
         rute: "Ruas jalan lingkar gedung teknik ditutup total untuk stand pameran & bazar kewirausahaan mahasiswa. Seluruh parkir roda 2 dan roda 4 dialihkan ke kantong parkir Gedung Pascasarjana.",
         content: `
-          <p>Sehubungan dengan pelaksanaan agenda tahunan <strong>Bazar Kreatif & Kewirausahaan Mahasiswa Teknik</strong>, kami informasikan bahwa jalur penghubung menuju Gedung Teknik tidak dapat dilalui kendaraan bermotor selama 3 hari pelaksanaan acara.</p>
-          <p>Pengunjung maupun peserta pameran dipersilakan memarkir kendaraan pada area parkir <strong>Gedung Pascasarjana</strong>. Petugas pengamanan akan membantu mengarahkan alur parkir agar tetap teratur dan aman.</p>
-          <p>Pastikan kendaraan Anda terkunci stang dan tidak meninggalkan barang berharga di bagasi atau dashboard motor.</p>
-        `
+          <p>Sehubungan dengan pelaksanaan agenda tahunan <strong>Bazar Kreatif &amp; Kewirausahaan Mahasiswa Teknik</strong>, jalur penghubung menuju Gedung Teknik tidak dapat dilalui kendaraan bermotor selama tiga hari pelaksanaan acara.</p>
+          <p>Pengunjung maupun peserta pameran dipersilakan memarkir kendaraan pada kantong parkir <strong>Gedung Pascasarjana</strong>. Petugas pengamanan akan membantu mengatur alur keluar-masuk agar tetap tertib dan aman.</p>
+          <p>Hindari meninggalkan barang berharga di dasbor maupun bagasi motor saat menikmati area bazar yang ramai.</p>
+        `,
+        nodes: [
+          {
+            name: "Lingkar Gedung Teknik",
+            status: "Ditutup Total",
+            statusBg: "#fee2e2",
+            statusColor: "#b91c1c",
+            detail: "Steril dari kendaraan bermotor pukul 07:00 – 21:00 WIB untuk deretan stan pameran dan jalur pejalan kaki."
+          },
+          {
+            name: "Parkir Gedung Pascasarjana",
+            status: "Kantong Parkir",
+            statusBg: "#dcfce7",
+            statusColor: "#15803d",
+            detail: "Dialokasikan sebagai lokasi parkir resmi bagi pengunjung bazar dan mahasiswa jurusan teknik."
+          },
+          {
+            name: "Posko Satpam 2",
+            status: "Pengawasan Area",
+            statusBg: "#e0f2fe",
+            statusColor: "#0369a1",
+            detail: "Petugas berpatroli setiap 20 menit di zona bazar dan area parkir pengalihan."
+          }
+        ],
+        checklist: [
+          "Parkirkan kendaraan di area Gedung Pascasarjana",
+          "Simpan barang berharga di tas pribadi, jangan di jok motor",
+          "Ikuti rambu pembatas dan arahan petugas Posko 2"
+        ]
       },
-      parkir: {
-        title: "Himbauan: Jaga Barang Bawaanmu Saat Konser Inagurasi Kampus",
-        badge: "Himbauan Keamanan",
+      {
+        id: "parkir",
+        category: "keamanan",
+        categoryLabel: "Himbauan Keamanan",
+        priority: "Malam Ini",
         badgeBg: "#0284c7",
+        title: "Jaga Barang Bawaanmu Saat Konser Inagurasi Kampus",
+        excerpt: "Tingkatkan kewaspadaan terhadap ponsel, dompet, dan kunci kendaraan di tengah keramaian lapangan terbuka malam ini.",
         date: "26 November 2026",
         time: "18:00 – Selesai",
         author: "Posko Satpam Utama & Panitia Inagurasi",
@@ -335,74 +683,790 @@
         img: "../img/alur-pemantauan-status.webp",
         rute: "Posko Satpam darurat didirikan di sisi barat panggung inagurasi untuk penitipan darurat dan penanganan cepat barang hilang/tercecer.",
         content: `
-          <p>Dalam rangka memeriahkan malam <strong>Konser Inagurasi Mahasiswa Baru</strong> di lapangan terbuka kampus Politeknik Negeri Jember, kami menghimbau seluruh mahasiswa dan penonton untuk ekstra waspada terhadap barang bawaan pribadi.</p>
-          <p>Di tengah padatnya kerumunan penonton, barang-barang kecil seperti <em>smartphone</em>, dompet, kunci kendaraan, dan kartu identitas berisiko tinggi terjatuh atau berpindah tangan tanpa disadari.</p>
-          <p>Berikut langkah preventif yang disarankan oleh Posko Pengamanan Kampus:</p>
+          <p>Dalam rangka memeriahkan malam <strong>Konser Inagurasi Mahasiswa Baru</strong> di lapangan terbuka kampus Politeknik Negeri Jember, kami menghimbau seluruh penonton untuk ekstra waspada terhadap barang bawaan pribadi.</p>
+          <p>Di tengah padatnya kerumunan penonton, barang kecil seperti <em>smartphone</em>, dompet, kunci motor, dan kartu identitas berisiko tinggi terjatuh atau berpindah tangan tanpa disadari.</p>
           <ul>
             <li>Gunakan tas selempang kecil yang posisinya selalu berada di depan dada.</li>
             <li>Hindari menyimpan ponsel di saku celana bagian belakang.</li>
-            <li>Pastikan kendaraan di area parkir telah terkunci stang dan tidak meninggalkan helm berharga tanpa pengaman.</li>
+            <li>Pastikan kendaraan di area parkir terkunci ganda dan tidak meninggalkan helm tanpa pengaman.</li>
           </ul>
-          <p>Apabila Anda kehilangan atau menemukan barang milik orang lain selama acara berlangsung, segera serahkan atau laporkan ke <strong>Posko Satpam Siaga</strong> di lokasi acara.</p>
-        `
+          <p>Jika menemukan atau kehilangan barang selama acara, segera laporkan ke <strong>Posko Satpam Siaga</strong> di sisi barat panggung.</p>
+        `,
+        nodes: [
+          {
+            name: "Lapangan Terbuka",
+            status: "Zona Padat",
+            statusBg: "#fef3c7",
+            statusColor: "#b45309",
+            detail: "Area konser utama dengan kepadatan tinggi. Jaga tas di bagian depan tubuh dan tetap bersama rombongan."
+          },
+          {
+            name: "Posko Barat Panggung",
+            status: "Posko Darurat",
+            statusBg: "#e0f2fe",
+            statusColor: "#0369a1",
+            detail: "Melayani laporan cepat kehilangan, penyerahan barang temuan, dan pertolongan pertama."
+          },
+          {
+            name: "Zona Parkir Malam",
+            status: "Penerangan Ekstra",
+            statusBg: "#dcfce7",
+            statusColor: "#15803d",
+            detail: "Dilengkapi lampu sorot tambahan dan pemeriksaan STNK saat keluar area konser."
+          }
+        ],
+        checklist: [
+          "Taruh ponsel & dompet di tas depan (jangan di saku belakang)",
+          "Foto atau catat lokasi parkir kendaraan sebelum masuk lapangan",
+          "Simpan nomor posko siaga (+62 812-3456-7890) untuk laporan cepat"
+        ]
       },
-      cctv: {
-        title: "CCTV Mati di Gedung Teknologi Informasi",
-        badge: "Gangguan Fasilitas",
-        badgeBg: "#dc2626",
+      {
+        id: "cctv",
+        category: "fasilitas",
+        categoryLabel: "Gangguan Fasilitas",
+        priority: "Perlu Perhatian",
+        badgeBg: "#d97706",
+        title: "CCTV Nonaktif Sementara di Gedung Teknologi Informasi",
+        excerpt: "Kamera pengawas Gedung TI sedang dalam perbaikan teknis. Frekuensi patroli fisik satpam diperketat 24 jam.",
         date: "26 November 2026",
-        time: "Sejak pukul 07.00 WIB",
+        time: "Mulai 07:00 WIB – Selesai",
         author: "Posko Keamanan Gedung TI",
-        location: "Gedung Teknologi Informasi – Kampus Polije",
-        img: "../img/paraSatpam.webp",
-        rute: "Patroli satpam diperketat di seluruh area Gedung TI menyusul kamera pengawas yang tidak aktif sementara waktu.",
+        location: "Gedung Teknologi Informasi",
+        impact: "Patroli Diperketat",
+        img: "../img/mencari-barang-1.webp",
+        rute: "Patroli fisik satpam diperketat di koridor, laboratorium, dan area parkir Gedung TI selama proses perbaikan kamera pengawas berlangsung.",
         content: `
-          <p>Kami informasikan bahwa seluruh unit kamera CCTV di lingkungan <strong>Gedung Teknologi Informasi</strong> Politeknik Negeri Jember saat ini mengalami gangguan dan tidak berfungsi optimal.</p>
-          <p>Menyikapi kondisi ini, pihak keamanan kampus telah meningkatkan frekuensi patroli fisik oleh petugas jaga yang berkeliling secara rutin di sekitar gedung, koridor, laboratorium, dan area parkir Gedung TI.</p>
-          <p>Mahasiswa dan civitas akademika dihimbau untuk <strong>lebih berhati-hati menjaga barang bawaan</strong>, tidak meninggalkan laptop, tas, atau kendaraan tanpa pengawasan, serta segera melapor ke posko jika menemukan hal mencurigakan.</p>
-          <p>Proses perbaikan sistem kamera sedang dalam koordinasi dengan pihak teknisi. Pembaruan informasi akan disampaikan melalui kanal resmi kampus.</p>
-        `
+          <p>Kami informasikan bahwa beberapa unit kamera CCTV di lingkungan <strong>Gedung Teknologi Informasi</strong> Politeknik Negeri Jember saat ini mengalami gangguan jaringan dan belum merekam secara optimal.</p>
+          <p>Menyikapi kondisi ini, pihak keamanan kampus telah meningkatkan frekuensi patroli fisik oleh petugas jaga yang berkeliling secara berkala di koridor, ruang laboratorium, dan area parkir sekitar Gedung TI.</p>
+          <p>Mahasiswa dan dosen dihimbau untuk <strong>tidak meninggalkan laptop, tas, maupun perangkat elektronik tanpa pengawasan</strong> saat istirahat atau berpindah ruangan.</p>
+        `,
+        nodes: [
+          {
+            name: "Koridor & Lab Gedung TI",
+            status: "CCTV Perbaikan",
+            statusBg: "#fef3c7",
+            statusColor: "#b45309",
+            detail: "Jangan tinggalkan tas atau laptop di meja koridor maupun ruang kelas saat ditinggal keluar sebentar."
+          },
+          {
+            name: "Parkiran Depan TI",
+            status: "Patroli 30 Menit",
+            statusBg: "#e0f2fe",
+            statusColor: "#0369a1",
+            detail: "Petugas melakukan pemantauan langsung dan pengecekan kendaraan yang terparkir hingga sore hari."
+          },
+          {
+            name: "Posko Keamanan TI",
+            status: "Siaga Lapor",
+            statusBg: "#dcfce7",
+            statusColor: "#15803d",
+            detail: "Segera lapor ke petugas meja posko lantai dasar bila melihat aktivitas mencurigakan."
+          }
+        ],
+        checklist: [
+          "Selalu bawa laptop dan barang berharga saat keluar ruang lab",
+          "Kunci loker atau kendaraan dengan pengaman tambahan",
+          "Laporkan segera aktivitas mencurigakan ke Posko Gedung TI"
+        ]
       },
-      razia: {
-        title: "Pemeriksaan Kelengkapan Surat & Helm Kendaraan (STNK)",
-        badge: "Operasi Ketertiban",
+      {
+        id: "razia",
+        category: "keamanan",
+        categoryLabel: "Operasi Ketertiban",
+        priority: "Pemeriksaan Rutin",
         badgeBg: "#7c3aed",
+        title: "Pemeriksaan Kelengkapan STNK & Helm Standar SNI",
+        excerpt: "Operasi tertib berkendara rutin dilaksanakan di Gate 1, 2, dan 3 pada jam sibuk masuk dan pulang kuliah.",
         date: "Pemeriksaan Rutin",
         time: "Setiap Jam Masuk Kampus",
         author: "Divisi Ketertiban Kampus",
         location: "Gate 1, 2, dan 3 Polije",
+        impact: "Wajib Bawa STNK",
         img: "../img/earphone-putih.webp",
-        rute: "Pemeriksaan acak dilakukan di gerbang masuk. Harap selalu menyiapkan STNK, helm berstandar SNI, dan kartu identitas mahasiswa (KTM).",
+        rute: "Pemeriksaan acak dilakukan di gerbang masuk. Harap selalu menyiapkan STNK asli/fotokopi legal, helm berstandar SNI, dan kartu identitas mahasiswa (KTM).",
         content: `
-          <p>Guna menciptakan budaya tertib berlalulintas dan menjamin keamanan kepemilikan kendaraan di lingkungan Politeknik Negeri Jember, petugas satpam bersama satuan ketertiban kampus menyelenggarakan pemeriksaan rutin kelengkapan surat kendaraan (STNK).</p>
-          <p>Kendaraan yang tidak dapat menunjukkan STNK sah akan diarahkan ke Posko 1 untuk verifikasi lebih lanjut sebelum diizinkan memasuki kawasan kampus.</p>
-        `
+          <p>Guna menciptakan budaya tertib berlalu lintas sekaligus memastikan keabsahan kepemilikan kendaraan di lingkungan Politeknik Negeri Jember, petugas satpam menyelenggarakan pemeriksaan rutin kelengkapan surat kendaraan (STNK) dan penggunaan helm berstandar SNI.</p>
+          <p>Pengendara yang belum dapat menunjukkan STNK sah akan diarahkan sementara ke Posko 1 untuk pendataan dan verifikasi identitas pemilik kendaraan sebelum diizinkan memarkir kendaraan di area kampus.</p>
+        `,
+        nodes: [
+          {
+            name: "Gate 1 (Jl. Mastrip)",
+            status: "Pemeriksaan Acak",
+            statusBg: "#ede9fe",
+            statusColor: "#6d28d9",
+            detail: "Pemeriksaan difokuskan pada pukul 07:00 – 08:30 WIB saat arus masuk perkuliahan pagi."
+          },
+          {
+            name: "Gate 2 & Gate 3",
+            status: "Cek Helm & Knalpot",
+            statusBg: "#e0f2fe",
+            statusColor: "#0369a1",
+            detail: "Selain STNK, kendaraan berknalpot bising tidak diizinkan masuk ke kawasan ruang kuliah."
+          },
+          {
+            name: "Posko 1 Verifikasi",
+            status: "Pendataan",
+            statusBg: "#fef3c7",
+            statusColor: "#b45309",
+            detail: "Tempat verifikasi KTM dan surat kendaraan bagi pengendara yang lupa membawa STNK."
+          }
+        ],
+        checklist: [
+          "Pastikan STNK kendaraan ada di dompet atau tas sebelum berangkat",
+          "Gunakan helm SNI terkunci dengan benar (pengendara & pembonceng)",
+          "Siapkan KTM untuk mempercepat proses verifikasi di gerbang"
+        ]
+      },
+      {
+        id: "malam",
+        category: "fasilitas",
+        categoryLabel: "Jam Operasional",
+        priority: "Mulai 21:00 WIB",
+        badgeBg: "#0f172a",
+        title: "Penguncian Akses Gedung Kuliah & Patroli Jam Malam",
+        excerpt: "Seluruh gedung perkuliahan dikunci pukul 21:00 WIB. Kegiatan mahasiswa malam wajib melapor izin lembur ke Posko Pusat.",
+        date: "Berlaku Setiap Hari",
+        time: "21:00 – 05:30 WIB",
+        author: "Regu Patroli Malam Polije",
+        location: "Seluruh Gedung Kuliah Kampus",
+        impact: "Izin Kegiatan Malam",
+        img: "../img/alur-verifikasi-posko.webp",
+        rute: "Akses kampus malam hari hanya dibuka melalui Gerbang Utama Mastrip dengan pencatatan identitas di Posko 1.",
+        content: `
+          <p>Untuk menjaga keamanan aset kampus dan keselamatan mahasiswa yang beraktivitas hingga malam hari, seluruh gedung perkuliahan dan laboratorium mulai dikunci secara bertahap pada pukul <strong>21:00 WIB</strong>.</p>
+          <p>Organisasi mahasiswa atau tim proyek yang memiliki agenda lembur di atas pukul 21:00 WIB wajib menyerahkan surat izin kegiatan atau melapor langsung ke <strong>Posko Satpam 1</strong> sebelum pukul 20:30 WIB.</p>
+        `,
+        nodes: [
+          {
+            name: "Gerbang Utama (24 Jam)",
+            status: "Akses Tunggal Malam",
+            statusBg: "#e0f2fe",
+            statusColor: "#0369a1",
+            detail: "Gerbang Timur dan gerbang samping ditutup pukul 21:00 WIB. Akses keluar-masuk malam terpusat di Gerbang Utama."
+          },
+          {
+            name: "Gedung Kuliah & Lab",
+            status: "Terkunci 21:00 WIB",
+            statusBg: "#fee2e2",
+            statusColor: "#b91c1c",
+            detail: "Petugas melakukan penyisiran ruangan mulai pukul 20:45 WIB untuk memastikan tidak ada mahasiswa tertinggal."
+          },
+          {
+            name: "Posko Pusat Siaga",
+            status: "Izin Lembur",
+            statusBg: "#dcfce7",
+            statusColor: "#15803d",
+            detail: "Pendataan penanggung jawab kegiatan malam beserta estimasi jam selesai aktivitas."
+          }
+        ],
+        checklist: [
+          "Laporkan agenda kegiatan malam ke Posko 1 sebelum 20:30 WIB",
+          "Pastikan tidak ada barang pribadi tertinggal di ruang kuliah",
+          "Gunakan Gerbang Utama saat pulang di atas pukul 21:00 WIB"
+        ]
       }
-    };
+    ];
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const id = urlParams.get('id') || 'wisuda';
-    const data = dataPengumuman[id] || dataPengumuman['wisuda'];
+    const STORAGE_KEY = 'polije_siaga_pengumuman_v1';
+    let savedState = { readIds: [], bookmarkedIds: [], checks: {} };
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        savedState = {
+          readIds: Array.isArray(parsed.readIds) ? parsed.readIds : [],
+          bookmarkedIds: Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [],
+          checks: parsed.checks && typeof parsed.checks === 'object' ? parsed.checks : {}
+        };
+      }
+    } catch (_) {}
 
-    document.getElementById('breadcrumb-title').textContent = data.title;
-    document.getElementById('detail-title').textContent = data.title;
-    document.getElementById('detail-badge').textContent = data.badge;
-    document.getElementById('detail-badge').style.background = data.badgeBg;
-    document.getElementById('detail-date').textContent = data.date;
-    document.getElementById('detail-time').textContent = data.time;
-    document.getElementById('detail-author').textContent = data.author;
-    document.getElementById('detail-location').textContent = data.location;
-    document.getElementById('detail-img').src = data.img;
-    document.getElementById('detail-rute').textContent = data.rute;
-    document.getElementById('detail-content').innerHTML = data.content;
-  </script>
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+      } catch (_) {}
+    }
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- AOS Script -->
-  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script>
-    AOS.init({ once: true, duration: 700 });
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let deckItems = [...ANNOUNCEMENTS];
+    let activeRouteNodeIdx = 0;
+    let isAnimatingFling = false;
+
+    // Elements
+    const stackStage = document.getElementById('stackStage');
+    const stackEmptyState = document.getElementById('stackEmptyState');
+    const stackControlsBar = document.getElementById('stackControlsBar');
+    const stackDots = document.getElementById('stackDots');
+    const stackQueueList = document.getElementById('stackQueueList');
+    const stackPositionBadge = document.getElementById('stack-position-badge');
+    const detailReaderCard = document.getElementById('detailReaderCard');
+    const searchInput = document.getElementById('announcementSearch');
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('psToast');
+      const toastText = document.getElementById('psToastText');
+      toastText.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function getFilteredList(preferredId = null) {
+      const q = searchQuery.toLowerCase().trim();
+      let list = ANNOUNCEMENTS.filter((item) => {
+        const matchFilter =
+          currentFilter === 'all' ||
+          (currentFilter === 'saved'
+            ? savedState.bookmarkedIds.includes(item.id)
+            : item.category === currentFilter);
+        const matchQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.excerpt.toLowerCase().includes(q) ||
+          item.location.toLowerCase().includes(q) ||
+          item.author.toLowerCase().includes(q) ||
+          item.categoryLabel.toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+
+      if (preferredId) {
+        const idx = list.findIndex((i) => i.id === preferredId);
+        if (idx > 0) {
+          list = [...list.slice(idx), ...list.slice(0, idx)];
+        }
+      }
+      return list;
+    }
+
+    function updateCounters() {
+      const total = ANNOUNCEMENTS.length;
+      const savedCount = savedState.bookmarkedIds.length;
+
+      document.getElementById('hero-total-count').textContent = total;
+
+      document.getElementById('count-all').textContent = total;
+      document.getElementById('count-lalu-lintas').textContent = ANNOUNCEMENTS.filter(a => a.category === 'lalu-lintas').length;
+      document.getElementById('count-keamanan').textContent = ANNOUNCEMENTS.filter(a => a.category === 'keamanan').length;
+      document.getElementById('count-fasilitas').textContent = ANNOUNCEMENTS.filter(a => a.category === 'fasilitas').length;
+      document.getElementById('count-saved').textContent = savedCount;
+    }
+
+    function getActiveItem() {
+      return deckItems.length > 0 ? deckItems[0] : null;
+    }
+
+    function markAsRead(id) {
+      if (id && !savedState.readIds.includes(id)) {
+        savedState.readIds.push(id);
+        persistState();
+      }
+    }
+
+    function syncUrl(id) {
+      if (!id || !window.history || !window.history.replaceState) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set('id', id);
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    function renderStack() {
+      stackStage.innerHTML = '';
+
+      if (deckItems.length === 0) {
+        stackStage.classList.add('d-none');
+        stackControlsBar.classList.add('d-none');
+        stackEmptyState.classList.remove('d-none');
+        stackPositionBadge.textContent = '0 / 0';
+        renderQueue();
+        return;
+      }
+
+      stackStage.classList.remove('d-none');
+      stackControlsBar.classList.remove('d-none');
+      stackEmptyState.classList.add('d-none');
+
+      // Render in reverse so layer 0 is last in DOM (accessible + clean z-index)
+      const visibleCount = Math.min(deckItems.length, 4);
+      for (let i = visibleCount - 1; i >= 0; i--) {
+        const item = deckItems[i];
+        const card = document.createElement('div');
+        card.className = 'stack-card';
+        card.setAttribute('data-id', item.id);
+        card.setAttribute('data-layer', String(i));
+        card.setAttribute('tabindex', i === 0 ? '0' : '-1');
+        card.setAttribute('aria-label', `${item.title} (${item.categoryLabel})`);
+
+        const isBookmarked = savedState.bookmarkedIds.includes(item.id);
+        card.innerHTML = `
+          <div class="stack-card-media">
+            <img src="${item.img}" alt="${item.title}" draggable="false" />
+            <div class="stack-card-badges">
+              <span class="stack-cat-pill" style="background: ${item.badgeBg};">${item.categoryLabel}</span>
+              <span class="stack-priority-pill">${item.priority}</span>
+            </div>
+            <div class="stack-card-date-overlay">
+              <span><iconify-icon icon="lucide:calendar" class="me-1"></iconify-icon>${item.date}</span>
+              ${isBookmarked ? '<span class="text-warning"><iconify-icon icon="lucide:bookmark-check"></iconify-icon> Ditandai</span>' : ''}
+            </div>
+            ${i === 0 ? `
+              <div class="drag-hint-stamp next-stamp">Berikutnya &rarr;</div>
+              <div class="drag-hint-stamp prev-stamp">&larr; Sebelumnya</div>
+            ` : ''}
+          </div>
+          <div class="stack-card-body">
+            <div>
+              <h3 class="stack-card-title">${item.title}</h3>
+              <p class="stack-card-excerpt">${item.excerpt}</p>
+            </div>
+            <div class="stack-card-foot">
+              <span class="text-truncate"><iconify-icon icon="lucide:map-pin" class="me-1 text-danger"></iconify-icon>${item.location}</span>
+              <span class="fw-semibold text-primary flex-shrink-0">${i === 0 ? 'Geser / Klik detail' : 'Klik untuk buka'}</span>
+            </div>
+          </div>
+        `;
+
+        if (i === 0) {
+          attachTopCardDrag(card);
+        } else {
+          card.addEventListener('click', () => promoteItem(item.id));
+        }
+
+        stackStage.appendChild(card);
+      }
+
+      // Position badge relative to original order inside filtered list
+      const active = getActiveItem();
+      const baseFiltered = getFilteredList(null);
+      const posIndex = baseFiltered.findIndex((x) => x.id === active.id) + 1;
+      stackPositionBadge.textContent = `${posIndex} dari ${deckItems.length}`;
+
+      const disableNav = deckItems.length <= 1;
+      document.getElementById('prevStackBtn').disabled = disableNav;
+      document.getElementById('nextStackBtn').disabled = disableNav;
+      document.getElementById('readerPrevBtn').disabled = disableNav;
+      document.getElementById('readerNextBtn').disabled = disableNav;
+
+      renderDots(baseFiltered, active.id);
+      renderQueue(baseFiltered, active.id);
+    }
+
+    function renderDots(orderedList, activeId) {
+      stackDots.innerHTML = '';
+      orderedList.forEach((item, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `stack-dot ${item.id === activeId ? 'active' : ''}`;
+        dot.title = `${idx + 1}. ${item.title}`;
+        dot.setAttribute('aria-label', `Pilih pengumuman ${idx + 1}: ${item.title}`);
+        dot.addEventListener('click', () => promoteItem(item.id));
+        stackDots.appendChild(dot);
+      });
+    }
+
+    function renderQueue(orderedList = [], activeId = null) {
+      stackQueueList.innerHTML = '';
+      if (!orderedList.length) return;
+
+      orderedList.forEach((item, idx) => {
+        const isActive = item.id === activeId;
+        const isBookmarked = savedState.bookmarkedIds.includes(item.id);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `stack-queue-item ${isActive ? 'active' : ''}`;
+        btn.innerHTML = `
+          <span class="queue-index-box">${idx + 1}</span>
+          <div class="queue-content">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-1 flex-wrap">
+              <span class="badge rounded-pill" style="background: ${item.badgeBg}; font-size: 0.66rem;">${item.categoryLabel}</span>
+              <span class="small text-muted flex-shrink-0" style="font-size: 0.7rem;">
+                ${isBookmarked ? '<iconify-icon icon="lucide:bookmark" class="text-warning me-1"></iconify-icon>' : ''}
+                ${item.date}
+              </span>
+            </div>
+            <div class="fw-bold text-navy queue-item-title">${item.title}</div>
+          </div>
+        `;
+        btn.addEventListener('click', () => promoteItem(item.id));
+        stackQueueList.appendChild(btn);
+      });
+    }
+
+    function attachTopCardDrag(card) {
+      let startX = 0;
+      let startY = 0;
+      let dx = 0;
+      let dy = 0;
+      let dragging = false;
+      let pointerId = null;
+      let startTime = 0;
+
+      const nextStamp = card.querySelector('.next-stamp');
+      const prevStamp = card.querySelector('.prev-stamp');
+
+      function onPointerDown(e) {
+        if (isAnimatingFling || deckItems.length <= 1) return;
+        if (e.button !== undefined && e.button !== 0) return;
+
+        pointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        dx = 0;
+        dy = 0;
+        startTime = Date.now();
+        dragging = true;
+        card.classList.add('is-dragging');
+        if (card.setPointerCapture) {
+          try { card.setPointerCapture(pointerId); } catch (_) {}
+        }
+      }
+
+      function onPointerMove(e) {
+        if (!dragging || e.pointerId !== pointerId) return;
+        dx = e.clientX - startX;
+        dy = e.clientY - startY;
+
+        const rotate = dx * 0.045;
+        card.style.transform = `translate3d(${dx}px, ${dy * 0.22}px, 0) rotate(${rotate}deg)`;
+
+        const progress = Math.min(Math.abs(dx) / 95, 1);
+        if (nextStamp) nextStamp.style.opacity = dx < -18 ? String(progress) : '0';
+        if (prevStamp) prevStamp.style.opacity = dx > 18 ? String(progress) : '0';
+
+        // Gently bring layer 1 forward as top card moves aside
+        const secondCard = stackStage.querySelector('.stack-card[data-layer="1"]');
+        if (secondCard) {
+          const s = 0.955 + 0.045 * progress;
+          const y = 14 * (1 - progress);
+          const r = -1.4 * (1 - progress);
+          secondCard.style.transition = 'none';
+          secondCard.style.transform = `translate3d(0, ${y}px, 0) scale(${s}) rotate(${r}deg)`;
+        }
+      }
+
+      function cleanupDrag() {
+        dragging = false;
+        card.classList.remove('is-dragging');
+        if (nextStamp) nextStamp.style.opacity = '0';
+        if (prevStamp) prevStamp.style.opacity = '0';
+
+        const secondCard = stackStage.querySelector('.stack-card[data-layer="1"]');
+        if (secondCard) {
+          secondCard.style.transition = '';
+          secondCard.style.transform = '';
+        }
+      }
+
+      function onPointerUp(e) {
+        if (!dragging || e.pointerId !== pointerId) return;
+        cleanupDrag();
+
+        const elapsed = Math.max(Date.now() - startTime, 1);
+        const velocity = Math.abs(dx) / elapsed;
+        const shouldFling = Math.abs(dx) > 85 || (Math.abs(dx) > 38 && velocity > 0.45);
+
+        if (shouldFling) {
+          if (dx < 0) {
+            stepStack('next', true);
+          } else {
+            stepStack('prev', true);
+          }
+        } else {
+          card.style.transform = '';
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6 && window.innerWidth < 992) {
+            detailReaderCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+
+      card.addEventListener('pointerdown', onPointerDown);
+      card.addEventListener('pointermove', onPointerMove);
+      card.addEventListener('pointerup', onPointerUp);
+      card.addEventListener('pointercancel', () => {
+        if (dragging) {
+          cleanupDrag();
+          card.style.transform = '';
+        }
+      });
+    }
+
+    function stepStack(direction = 'next', animateFling = true) {
+      if (deckItems.length <= 1 || isAnimatingFling) return;
+
+      const topCard = stackStage.querySelector('.stack-card[data-layer="0"]');
+      const commit = () => {
+        if (direction === 'next') {
+          const first = deckItems.shift();
+          deckItems.push(first);
+        } else {
+          const last = deckItems.pop();
+          deckItems.unshift(last);
+        }
+        isAnimatingFling = false;
+        onActiveAnnouncementChanged();
+      };
+
+      if (animateFling && topCard) {
+        isAnimatingFling = true;
+        topCard.style.transform = '';
+        topCard.classList.add(direction === 'next' ? 'fling-left' : 'fling-right');
+        setTimeout(commit, 250);
+      } else {
+        commit();
+      }
+    }
+
+    function promoteItem(id) {
+      if (isAnimatingFling) return;
+      const idx = deckItems.findIndex((i) => i.id === id);
+      if (idx <= 0) return;
+      deckItems = [...deckItems.slice(idx), ...deckItems.slice(0, idx)];
+      onActiveAnnouncementChanged();
+    }
+
+    function shuffleStack() {
+      if (deckItems.length <= 1 || isAnimatingFling) return;
+      const currentId = deckItems[0].id;
+      const rest = [...deckItems.slice(1)];
+      for (let i = rest.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rest[i], rest[j]] = [rest[j], rest[i]];
+      }
+      deckItems = [...rest, deckItems.find(x => x.id === currentId)];
+      onActiveAnnouncementChanged();
+      showToast('Urutan tumpukan pengumuman diacak');
+    }
+
+    function onActiveAnnouncementChanged(skipTransition = false) {
+      const active = getActiveItem();
+      if (active) {
+        markAsRead(active.id);
+        syncUrl(active.id);
+      }
+      updateCounters();
+      renderStack();
+      renderDetailReader(active, skipTransition);
+    }
+
+    function renderDetailReader(item, skipTransition = false) {
+      const readerEmptyState = document.getElementById('readerEmptyState');
+      if (!item) {
+        detailReaderCard.classList.add('d-none');
+        readerEmptyState.classList.remove('d-none');
+        return;
+      }
+
+      detailReaderCard.classList.remove('d-none');
+      readerEmptyState.classList.add('d-none');
+
+      const applyContent = () => {
+        document.getElementById('detail-img').src = item.img;
+        document.getElementById('detail-img').alt = item.title;
+
+        const badge = document.getElementById('detail-badge');
+        badge.textContent = item.categoryLabel;
+        badge.style.background = item.badgeBg;
+
+        document.getElementById('detail-priority').textContent = item.priority;
+        document.getElementById('detail-date').textContent = item.date;
+        document.getElementById('detail-time').textContent = item.time;
+        document.getElementById('detail-title').textContent = item.title;
+        document.getElementById('detail-author').textContent = item.author;
+        document.getElementById('detail-location').textContent = item.location;
+        document.getElementById('detail-impact').textContent = item.impact;
+        document.getElementById('detail-rute').textContent = item.rute;
+        document.getElementById('detail-content').innerHTML = item.content;
+
+        // Bookmark button state
+        const bookmarkBtn = document.getElementById('bookmarkBtn');
+        const bookmarkLabel = document.getElementById('bookmarkBtnLabel');
+        const isSaved = savedState.bookmarkedIds.includes(item.id);
+        bookmarkBtn.classList.toggle('bookmarked', isSaved);
+        bookmarkLabel.textContent = isSaved ? 'Tersimpan' : 'Simpan';
+
+        // Reset route selection to first node for this item
+        activeRouteNodeIdx = 0;
+        renderRouteNodes(item);
+        renderChecklist(item);
+      };
+
+      if (skipTransition) {
+        applyContent();
+        return;
+      }
+
+      detailReaderCard.classList.add('is-switching');
+      setTimeout(() => {
+        applyContent();
+        detailReaderCard.classList.remove('is-switching');
+      }, 150);
+    }
+
+    function renderRouteNodes(item) {
+      const grid = document.getElementById('routeNodesGrid');
+      const detailBox = document.getElementById('routeNodeDetail');
+      grid.innerHTML = '';
+
+      item.nodes.forEach((node, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `route-node-btn ${idx === activeRouteNodeIdx ? 'active' : ''}`;
+        btn.innerHTML = `
+          <span class="route-node-status" style="background: ${node.statusBg}; color: ${node.statusColor};">${node.status}</span>
+          <div class="fw-bold small mb-1">${node.name}</div>
+          <div class="route-node-sub text-muted" style="font-size: 0.74rem;">Klik untuk detail titik</div>
+        `;
+        btn.addEventListener('click', () => {
+          activeRouteNodeIdx = idx;
+          renderRouteNodes(item);
+        });
+        grid.appendChild(btn);
+      });
+
+      const selected = item.nodes[activeRouteNodeIdx] || item.nodes[0];
+      detailBox.innerHTML = `
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+          <strong class="text-navy">${selected.name}</strong>
+          <span class="badge rounded-pill" style="background: ${selected.statusBg}; color: ${selected.statusColor};">${selected.status}</span>
+        </div>
+        <p class="mb-0 small text-secondary" style="line-height: 1.65;">${selected.detail}</p>
+      `;
+    }
+
+    function renderChecklist(item) {
+      const container = document.getElementById('prepChecklist');
+      const progressLabel = document.getElementById('checklistProgressLabel');
+      const progressBar = document.getElementById('checklistProgressBar');
+
+      const checkedIndices = Array.isArray(savedState.checks[item.id]) ? savedState.checks[item.id] : [];
+      container.innerHTML = '';
+
+      item.checklist.forEach((text, idx) => {
+        const isChecked = checkedIndices.includes(idx);
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = `prep-check-item text-start ${isChecked ? 'checked' : ''}`;
+        row.innerHTML = `
+          <span class="prep-check-box">
+            <iconify-icon icon="lucide:check" style="font-size: 0.85rem;"></iconify-icon>
+          </span>
+          <span class="prep-check-label small fw-semibold text-navy">${text}</span>
+        `;
+        row.addEventListener('click', () => {
+          const list = Array.isArray(savedState.checks[item.id]) ? [...savedState.checks[item.id]] : [];
+          const pos = list.indexOf(idx);
+          if (pos === -1) list.push(idx);
+          else list.splice(pos, 1);
+          savedState.checks[item.id] = list;
+          persistState();
+          renderChecklist(item);
+        });
+        container.appendChild(row);
+      });
+
+      const done = checkedIndices.length;
+      const total = item.checklist.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      progressLabel.textContent = `${done} / ${total} selesai`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    document.getElementById('prevStackBtn').addEventListener('click', () => stepStack('prev', true));
+    document.getElementById('nextStackBtn').addEventListener('click', () => stepStack('next', true));
+    document.getElementById('readerPrevBtn').addEventListener('click', () => stepStack('prev', true));
+    document.getElementById('readerNextBtn').addEventListener('click', () => stepStack('next', true));
+
+    // Keyboard navigation (Left / Right arrows)
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') {
+        stepStack('next', true);
+      } else if (e.key === 'ArrowLeft') {
+        stepStack('prev', true);
+      }
+    });
+
+    // Category filter chips
+    document.querySelectorAll('#categoryFilterBar .deck-filter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#categoryFilterBar .deck-filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentFilter = chip.getAttribute('data-filter');
+        const activeId = getActiveItem()?.id || null;
+        deckItems = getFilteredList(activeId);
+        onActiveAnnouncementChanged(true);
+      });
+    });
+
+    // Live search
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      const activeId = getActiveItem()?.id || null;
+      deckItems = getFilteredList(activeId);
+      onActiveAnnouncementChanged(true);
+    });
+
+    function resetAllFilters() {
+      currentFilter = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      document.querySelectorAll('#categoryFilterBar .deck-filter-chip').forEach(c => {
+        c.classList.toggle('active', c.getAttribute('data-filter') === 'all');
+      });
+      deckItems = getFilteredList(null);
+      onActiveAnnouncementChanged(true);
+    }
+
+    document.getElementById('resetFilterBtn').addEventListener('click', resetAllFilters);
+    document.getElementById('readerResetFilterBtn').addEventListener('click', resetAllFilters);
+
+    // Bookmark toggle
+    document.getElementById('bookmarkBtn').addEventListener('click', () => {
+      const active = getActiveItem();
+      if (!active) return;
+      const idx = savedState.bookmarkedIds.indexOf(active.id);
+      if (idx === -1) {
+        savedState.bookmarkedIds.push(active.id);
+        showToast('Pengumuman disimpan ke daftar Tersimpan');
+      } else {
+        savedState.bookmarkedIds.splice(idx, 1);
+        showToast('Pengumuman dihapus dari daftar Tersimpan');
+      }
+      persistState();
+      if (currentFilter === 'saved') {
+        deckItems = getFilteredList(null);
+      }
+      onActiveAnnouncementChanged(true);
+    });
+
+    // Share / copy link
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Tautan pengumuman berhasil disalin');
+      } catch (_) {
+        showToast('Salin tautan dari bilah alamat browser');
+      }
+    });
+
+    // Copy emergency hotline
+    document.getElementById('copyHotlineBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('+62 812-3456-7890');
+        showToast('Nomor Posko Satpam (+62 812-3456-7890) disalin');
+      } catch (_) {
+        showToast('Nomor Posko: +62 812-3456-7890');
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialId = params.get('id') || 'wisuda';
+    deckItems = getFilteredList(initialId);
+    onActiveAnnouncementChanged(true);
   </script>
 </body>
+
 </html>
