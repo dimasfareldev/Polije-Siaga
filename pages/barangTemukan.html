@@ -29,7 +29,7 @@
 
 <body class="bg-light">
   <!-- 1. Sticky Glass Navbar (Persis Landing Page) -->
-  <header class="custom-navbar">
+    <header class="custom-navbar">
     <div class="container d-flex align-items-center justify-content-between">
       <!-- Brand Logo -->
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
@@ -71,18 +71,18 @@
         </div>
 
         <a href="../index.html#alur" class="nav-link">Alur Pelaporan</a>
-        <a href="../index.html#pengumuman" class="nav-link">Pengumuman</a>
+        <a href="detailPengumuman.html" class="nav-link">Pengumuman</a>
       </nav>
 
-      <!-- CTA & Mobile Trigger -->
+      <!-- CTA and Mobile Trigger -->
       <div class="d-flex align-items-center gap-3">
         <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
           <span>Posko 24 Jam</span>
         </a>
-        <a href="formPenemuanBarang.html" class="btn-modern-primary py-2 px-3 small">
-          <iconify-icon icon="lucide:plus-circle"></iconify-icon>
-          <span>Laporkan Temuan</span>
+        <a href="semuaBarang.html" class="btn-modern-primary py-2 px-3 small">
+          <iconify-icon icon="lucide:search"></iconify-icon>
+          <span>Cari Barang</span>
         </a>
 
         <!-- Offcanvas Mobile Button -->
@@ -94,42 +94,39 @@
     </div>
   </header>
 
-  <!-- Mobile Offcanvas Menu -->
-  <div class="offcanvas offcanvas-end text-bg-dark border-0" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+  <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
+  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
+    aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
     <div class="offcanvas-header border-bottom border-secondary pb-3">
-      <div class="d-flex align-items-center gap-2">
-        <img src="../img/logo-polije-siaga.webp" alt="Logo" style="height: 34px;" />
+      <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 38px; width: auto;" />
         <div>
-          <h5 class="offcanvas-title text-white fw-bold mb-0 fs-6" id="mobileMenuLabel">Polije Siaga</h5>
-          <small style="color: #1a5380; font-size: 0.72rem;">Pusat Keamanan Terpadu</small>
+          <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
+          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
         </div>
-      </div>
+      </a>
       <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body d-flex flex-column justify-content-between pt-4">
-      <ul class="navbar-nav gap-3 fs-6">
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
+      <ul class="nav flex-column gap-3 fs-5">
         <li class="nav-item">
-          <a class="nav-link text-white ps-0" href="../index.html">Beranda</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html" data-bs-dismiss="offcanvas">Beranda</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0" href="barangHilang.html">Lapor Barang Hilang</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="barangHilang.html">Lapor Barang Hilang</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-bold" href="barangTemukan.html">Lapor Barang Temuan</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="barangTemukan.html">Lapor Barang Temuan</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0" href="../index.html#alur" data-bs-dismiss="offcanvas">Alur Pelaporan</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur" data-bs-dismiss="offcanvas">Alur Pelaporan</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0" href="../index.html#pengumuman" data-bs-dismiss="offcanvas">Pengumuman</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="detailPengumuman.html">Pengumuman</a>
         </li>
       </ul>
       <div class="pt-4 border-top border-secondary">
-        <a href="formPenemuanBarang.html" class="btn btn-primary w-100 py-2 fw-semibold mb-2"
-          style="background: #1d4ed8; border-color: #1d4ed8;">
-          Laporkan Barang Temuan
-        </a>
-        <a href="../index.html#kontak" class="btn btn-outline-light w-100 py-2 fw-semibold">
+        <a href="../index.html#kontak" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold" data-bs-dismiss="offcanvas">
           Hubungi Posko Satpam
         </a>
       </div>
@@ -809,6 +806,19 @@
         window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
       });
     });
+  
+    // Navbar Solid Background on Scroll (Konsisten dengan index.html)
+    const customNav = document.querySelector('.custom-navbar');
+    if (customNav) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          customNav.classList.add('scrolled');
+        } else {
+          customNav.classList.remove('scrolled');
+        }
+      });
+    }
+
   </script>
 </body>
 

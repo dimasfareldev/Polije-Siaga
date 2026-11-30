@@ -17,7 +17,7 @@
 </head>
 <body>
   <!-- 1. Sticky Glass Navbar (Persis Landing Page) -->
-  <header class="custom-navbar">
+    <header class="custom-navbar">
     <div class="container d-flex align-items-center justify-content-between">
       <!-- Brand Logo -->
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
@@ -59,18 +59,18 @@
         </div>
 
         <a href="../index.html#alur" class="nav-link">Alur Pelaporan</a>
-        <a href="../index.html#pengumuman" class="nav-link">Pengumuman</a>
+        <a href="detailPengumuman.html" class="nav-link">Pengumuman</a>
       </nav>
 
-      <!-- CTA & Mobile Trigger -->
+      <!-- CTA and Mobile Trigger -->
       <div class="d-flex align-items-center gap-3">
         <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
           <span>Posko 24 Jam</span>
         </a>
-        <a href="formLaporanKehilangan.html" class="btn-modern-primary py-2 px-3 small">
-          <iconify-icon icon="lucide:plus-circle"></iconify-icon>
-          <span>Buat Laporan</span>
+        <a href="semuaBarang.html" class="btn-modern-primary py-2 px-3 small">
+          <iconify-icon icon="lucide:search"></iconify-icon>
+          <span>Cari Barang</span>
         </a>
 
         <!-- Offcanvas Mobile Button -->
@@ -83,7 +83,8 @@
   </header>
 
   <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
-  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
+  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
+    aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
     <div class="offcanvas-header border-bottom border-secondary pb-3">
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
         <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 38px; width: auto;" />
@@ -97,10 +98,10 @@
     <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
       <ul class="nav flex-column gap-3 fs-5">
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html">Beranda</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html" data-bs-dismiss="offcanvas">Beranda</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold text-primary" href="barangHilang.html">Lapor Barang Hilang</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="barangHilang.html">Lapor Barang Hilang</a>
         </li>
         <li class="nav-item">
           <a class="nav-link text-white ps-0 fw-semibold" href="barangTemukan.html">Lapor Barang Temuan</a>
@@ -109,21 +110,18 @@
           <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur" data-bs-dismiss="offcanvas">Alur Pelaporan</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#pengumuman" data-bs-dismiss="offcanvas">Pengumuman</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="detailPengumuman.html">Pengumuman</a>
         </li>
       </ul>
       <div class="pt-4 border-top border-secondary">
-        <a href="formLaporanKehilangan.html" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold mb-2">
-          Buat Laporan Hilang
-        </a>
-        <a href="../index.html#kontak" class="btn btn-outline-light w-100 py-2 rounded-pill fw-semibold">
+        <a href="../index.html#kontak" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold" data-bs-dismiss="offcanvas">
           Hubungi Posko Satpam
         </a>
       </div>
     </div>
   </div>
 
-    <main>
+  <main>
         <!-- Hero Section -->
         <section class="hero-laporan">
             <div class="hero-content">
@@ -287,6 +285,19 @@
         if (uploadBox && fileInput) {
             uploadBox.addEventListener('click', () => fileInput.click());
         }
-    </script>
+    
+    // Navbar Solid Background on Scroll (Konsisten dengan index.html)
+    const customNav = document.querySelector('.custom-navbar');
+    if (customNav) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          customNav.classList.add('scrolled');
+        } else {
+          customNav.classList.remove('scrolled');
+        }
+      });
+    }
+
+  </script>
 </body>
 </html>
