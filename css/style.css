@@ -40,6 +40,18 @@
   --glass-shadow: 0 20px 40px -15px rgba(2, 15, 35, 0.5);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 15px;
+}
+
+#kontak {
+  scroll-margin-top: 95px;
+}
+
 *,
 *::before,
 *::after {
