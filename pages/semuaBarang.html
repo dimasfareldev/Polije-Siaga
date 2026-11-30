@@ -978,6 +978,26 @@
         window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
       });
     });
+
+    document.querySelectorAll('a[href*="detailBarangDitemukan.html"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const card = link.closest('.report-item-card');
+        if (!card) return;
+        e.preventDefault();
+        const col = card.closest('.report-card-col');
+        const spans = card.querySelectorAll('.item-meta-clean span');
+        const params = new URLSearchParams({
+          nama: card.querySelector('h5')?.textContent.trim() || '',
+          foto: card.querySelector('.item-photo-img')?.getAttribute('src') || '',
+          desk: card.querySelector('p')?.textContent.trim() || '',
+          lokasi: spans[0]?.textContent.trim() || '',
+          waktu: spans[1]?.textContent.trim() || '',
+          posko: spans[2]?.textContent.trim() || '',
+          kategori: col?.getAttribute('data-category') || ''
+        });
+        window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
+      });
+    });
   
     // Navbar Solid Background on Scroll (Konsisten dengan index.html)
     const customNav = document.querySelector('.custom-navbar');

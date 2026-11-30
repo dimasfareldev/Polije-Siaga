@@ -325,6 +325,27 @@
         const fileInput = document.getElementById('fileInput');
         if (uploadBox && fileInput) {
             uploadBox.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', () => {
+                if (fileInput.files && fileInput.files[0]) {
+                    const title = uploadBox.querySelector('.upload-title');
+                    if (title) title.textContent = fileInput.files[0].name;
+                }
+            });
+        }
+
+        const reportForm = document.querySelector('.report-form');
+        if (reportForm) {
+            reportForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = reportForm.querySelector('.btn-kirim');
+                const orig = btn.textContent;
+                btn.textContent = 'Mengirim Laporan...';
+                btn.disabled = true;
+                setTimeout(() => {
+                    alert('Laporan penemuan barang Anda berhasil dikirim ke Posko Satpam Polije Siaga!');
+                    window.location.href = 'barangTemukan.html';
+                }, 1000);
+            });
         }
     
     // Navbar Solid Background on Scroll (Konsisten dengan index.html)

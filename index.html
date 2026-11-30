@@ -970,7 +970,7 @@
 
                 <textarea class="form-control form-control-glass" rows="3"
                   placeholder="Pesan atau Laporan Singkat Kejadian..." required></textarea>
-                <button type="submit  " class="btn-modern-primary w-100 mt-1 py-3">
+                <button type="submit" class="btn-modern-primary w-100 mt-1 py-3" id="quickReportBtn">
                   <span>Kirim Laporan Cepat</span>
                   <iconify-icon icon="lucide:send"></iconify-icon>
                 </button>
@@ -1297,6 +1297,45 @@
         window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
       });
     });
+
+    // Pass data barang temuan saat diklik klaim
+    document.querySelectorAll('a[href*="detailBarangDitemukan.html"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const card = link.closest('.report-item-card');
+        if (!card) return;
+        e.preventDefault();
+        const col = card.closest('.report-card-col');
+        const spans = card.querySelectorAll('.item-meta-clean span');
+        const params = new URLSearchParams({
+          nama: card.querySelector('h5')?.textContent.trim() || '',
+          foto: card.querySelector('.item-photo-img')?.getAttribute('src') || '',
+          desk: card.querySelector('p')?.textContent.trim() || '',
+          lokasi: spans[0]?.textContent.trim() || '',
+          waktu: spans[1]?.textContent.trim() || '',
+          posko: spans[2]?.textContent.trim() || '',
+          kategori: col?.getAttribute('data-category') || ''
+        });
+        window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
+      });
+    });
+
+    // Handler Form Laporan Cepat
+    const quickReportForm = document.querySelector('section#kontak form');
+    if (quickReportForm) {
+      quickReportForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = quickReportForm.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<iconify-icon icon="lucide:check-circle-2" class="fs-5"></iconify-icon><span>Laporan Berhasil Terkirim!</span>';
+        btn.disabled = true;
+        setTimeout(() => {
+          quickReportForm.reset();
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          alert('Terima kasih! Laporan cepat Anda telah diterima oleh Posko Satpam Polije Siaga.');
+        }, 1200);
+      });
+    }
   </script>
 </body>
 
