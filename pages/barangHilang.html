@@ -182,23 +182,14 @@
           </div>
         </div>
 
-        <!-- Filter 5 Kategori (Semua Kategori, Elektronik, Kunci Kontak, Dompet & KTM, Lain-lain) -->
-        <div class="d-flex flex-wrap gap-2 mb-4" data-aos="fade-up">
-          <button class="filter-btn-pill active" data-filter="all">
-            Semua Kategori (10)
-          </button>
-          <button class="filter-btn-pill" data-filter="elektronik">
-            Elektronik &amp; Gadget
-          </button>
-          <button class="filter-btn-pill" data-filter="kunci">
-            Kunci Kontak
-          </button>
-          <button class="filter-btn-pill" data-filter="dompet">
-            Dompet &amp; KTM
-          </button>
-          <button class="filter-btn-pill" data-filter="lainnya">
-            Lain-lain
-          </button>
+        <!-- Filter Kategori Barang: 5 Kategori Sesuai Permintaan -->
+        <div class="d-flex flex-wrap gap-2 mb-4 pb-2 border-bottom" data-aos="fade-up">
+          <span class="text-muted small align-self-center me-2 fw-semibold">Kategori:</span>
+          <button class="filter-category-badge active" data-category="all">Semua</button>
+          <button class="filter-category-badge" data-category="elektronik">Elektronik &amp; Gadget</button>
+          <button class="filter-category-badge" data-category="kunci">Kunci Kontak</button>
+          <button class="filter-category-badge" data-category="dompet">Dompet &amp; KTM</button>
+          <button class="filter-category-badge" data-category="lainnya">Lain-lain</button>
         </div>
 
         <!-- Items Grid (Struktur Persis Kartu Landing Page) -->
@@ -571,7 +562,7 @@
 
   <!-- Footer Konsisten Sesuai Landing Page -->
   <footer class="footer-executive position-relative">
-    <a href="#daftar-laporan" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
+    <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
       <iconify-icon icon="lucide:arrow-up"></iconify-icon>
     </a>
 
@@ -665,7 +656,7 @@
 
     // Realtime Search, Category Filtering, & Dynamic Pagination (> 8 items)
     const searchInput = document.getElementById('searchInput');
-    const filterButtons = document.querySelectorAll('.filter-btn-pill');
+    const filterButtons = document.querySelectorAll('.filter-category-badge');
     const cardCols = Array.from(document.querySelectorAll('.report-card-col'));
     const paginationWrapper = document.getElementById('paginationWrapper');
     const paginationList = document.getElementById('paginationList');
@@ -782,7 +773,7 @@
       btn.addEventListener('click', () => {
         filterButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        currentFilter = btn.getAttribute('data-filter');
+        currentFilter = btn.getAttribute('data-category');
         currentPage = 1; // Reset to page 1 on filter change
         applyFilterAndSearch();
       });
@@ -797,6 +788,27 @@
 
     // Initial run
     applyFilterAndSearch();
+  </script>
+  <script>
+    document.querySelectorAll('a[href*="DetailBarangHilang.html"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const card = link.closest('.report-item-card');
+        if (!card) return;
+        e.preventDefault();
+        const col = card.closest('.report-card-col');
+        const spans = card.querySelectorAll('.item-meta-clean span');
+        const params = new URLSearchParams({
+          nama: card.querySelector('h5')?.textContent.trim() || '',
+          foto: card.querySelector('.item-photo-img')?.getAttribute('src') || '',
+          desk: card.querySelector('p')?.textContent.trim() || '',
+          lokasi: spans[0]?.textContent.trim() || '',
+          waktu: spans[1]?.textContent.trim() || '',
+          pelapor: spans[2]?.textContent.trim() || '',
+          kategori: col?.getAttribute('data-category') || ''
+        });
+        window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
+      });
+    });
   </script>
 </body>
 
