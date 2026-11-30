@@ -667,6 +667,10 @@
     let currentPage = 1;
 
     function renderPagination(totalFiltered) {
+      if (totalFiltered === 0) {
+        paginationWrapper.style.display = 'none';
+        return;
+      }
       if (totalFiltered <= ITEMS_PER_PAGE) {
         paginationWrapper.style.display = 'none';
         return;

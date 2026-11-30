@@ -183,15 +183,15 @@
         <!-- Filter Status Utama: Semua, Kehilangan, Temuan -->
         <div class="d-flex flex-wrap gap-2 mb-3" data-aos="fade-up">
           <button class="filter-btn-pill active" data-status="all">
-            Semua Laporan (10)
+            Semua Laporan <span class="badge bg-secondary rounded-pill ms-1" id="countAll">15</span>
           </button>
           <button class="filter-btn-pill" data-status="kehilangan">
             <span class="badge bg-danger rounded-circle p-1 me-1"> </span>
-            Barang Hilang (Dicari)
+            Barang Hilang <span class="badge bg-danger bg-opacity-75 rounded-pill ms-1" id="countHilang">5</span>
           </button>
           <button class="filter-btn-pill" data-status="temuan">
             <span class="badge bg-success rounded-circle p-1 me-1"> </span>
-            Barang Temuan (Diamankan)
+            Barang Temuan <span class="badge bg-success bg-opacity-75 rounded-pill ms-1" id="countTemuan">10</span>
           </button>
         </div>
 
@@ -705,6 +705,15 @@
 
         </div>
 
+        <!-- Pesan Tidak Ditemukan -->
+        <div id="noReportsFound" class="text-center py-5 d-none w-100">
+          <div class="p-4 rounded-4 d-inline-block" style="background: rgba(3, 23, 53, 0.03); border: 1.5px dashed rgba(3, 23, 53, 0.15); max-width: 480px;">
+            <iconify-icon icon="lucide:search-x" class="fs-1 text-muted mb-2"></iconify-icon>
+            <h5 class="fw-bold text-navy mb-1">Tidak Ada Laporan yang Cocok</h5>
+            <p class="text-muted small mb-0">Coba ubah kata kunci pencarian atau ganti pilihan filter status dan kategori di atas.</p>
+          </div>
+        </div>
+
         <!-- Pagination Controls (Tampil jika > 8 item) -->
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-5 pt-3" id="paginationWrapper" data-aos="fade-up">
           <div class="text-muted small" id="paginationInfo">
@@ -831,7 +840,30 @@
     let currentCategory = 'all';
     let currentPage = 1;
 
+    function updateStatusCounts() {
+      const countAll = cardCols.length;
+      const countHilang = cardCols.filter(col => col.getAttribute('data-status') === 'kehilangan').length;
+      const countTemuan = cardCols.filter(col => col.getAttribute('data-status') === 'temuan').length;
+
+      const elAll = document.getElementById('countAll');
+      const elHilang = document.getElementById('countHilang');
+      const elTemuan = document.getElementById('countTemuan');
+
+      if (elAll) elAll.textContent = countAll;
+      if (elHilang) elHilang.textContent = countHilang;
+      if (elTemuan) elTemuan.textContent = countTemuan;
+    }
+
     function renderPagination(totalFiltered) {
+      const noReportsFound = document.getElementById('noReportsFound');
+      if (totalFiltered === 0) {
+        paginationWrapper.style.display = 'none';
+        if (noReportsFound) noReportsFound.classList.remove('d-none');
+        return;
+      }
+
+      if (noReportsFound) noReportsFound.classList.add('d-none');
+
       if (totalFiltered <= ITEMS_PER_PAGE) {
         paginationWrapper.style.display = 'none';
         return;
@@ -956,6 +988,7 @@
     }
 
     // Initial run
+    updateStatusCounts();
     applyFilterAndSearch();
   </script>
   <script>
