@@ -1,248 +1,551 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulir Laporan Barang Hilang - Polije Siaga</title>
-    <link rel="icon" type="image/x-icon" href="../favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-    <link rel="stylesheet" href="../css/formLaporanKehilangan.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Laporan Barang Hilang - Polije Siaga</title>
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- AOS Animation -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Iconify Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.0/dist/iconify-icon.min.js"></script>
+
+  <!-- Base & Shared Form CSS -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/formLaporan.css" />
 </head>
-<body>
-    <!-- Navbar Header -->
-    <header>
-        <div class="header-logo">
-            <img src="../img/logo-polije-siaga.webp" alt="Polije Siaga Logo" class="logo">
-            <div>
-                <h1>POLIJE SIAGA</h1>
-                <p>Sistem Informasi Keamanan dan Penjagaan Polije</p>
-            </div>
+
+<body class="form-page-body">
+
+  <!-- 1. Sticky Glass Navbar (Konsisten dengan Landing Page) -->
+  <header class="custom-navbar">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
+        <div>
+          <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
+          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
         </div>
-        <nav>
-            <ul>
-                <li><a href="../index.html">Beranda</a></li>
-                <li class="nav-layanan active">
-                    <a href="javascript:void(0)" class="layanan-toggle">
-                        <span>Layanan Keamanan</span>
-                        <iconify-icon icon="lucide:chevron-down" class="arrow-icon"></iconify-icon>
-                    </a>
-                    <div class="layanan-keamanan-pop-up">
-                        <a href="barangHilang.html">
-                            <iconify-icon icon="solar:bag-cross-linear"></iconify-icon>
-                            <span>Barang Hilang</span>
-                        </a>
-                        <a href="barangTemukan.html">
-                            <iconify-icon icon="solar:bag-check-linear"></iconify-icon>
-                            <span>Barang Ditemukan</span>
-                        </a>
-                    </div>
-                </li>
-                <li><a href="#">Pengumuman</a></li>
-                <li><a href="#">Kontak Darurat</a></li>
-            </ul>
-            <div class="humberger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-    </header>
+      </a>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="hero-laporan">
-            <div class="hero-content">
-                <h1>Formulir Laporan<br>Barang Hilang</h1>
-                <div class="hero-quote">
-                    <p>"Silakan lengkapi formulir berikut dengan informasi barang yang ditemukan di lingkungan Politeknik Negeri Jember. Informasi yang diberikan akan membantu petugas security dalam mengamankan dan mengembalikan barang kepada pemiliknya."</p>
+      <nav class="d-none d-lg-flex align-items-center gap-1">
+        <a href="../index.html" class="nav-link">Beranda</a>
+
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active d-flex align-items-center gap-1" href="#" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            Layanan Keamanan
+          </a>
+          <ul class="dropdown-menu border-0 p-2">
+            <li>
+              <a class="dropdown-item-modern" href="barangHilang.html">
+                <div>
+                  <div class="fw-semibold text-white">Daftar Barang Hilang</div>
+                  <div class="small text-muted" style="font-size: 0.75rem;">Cek laporan kehilangan aktif</div>
                 </div>
-            </div>
-        </section>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item-modern" href="barangTemukan.html">
+                <div>
+                  <div class="fw-semibold text-white">Daftar Barang Temuan</div>
+                  <div class="small text-muted" style="font-size: 0.75rem;">Cek barang diamankan di posko</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
 
-        <!-- Section Formulir Pelaporan -->
-        <section class="form-section">
-            <div class="form-header">
-                <div class="header-line"></div>
-                <h2>Buat Laporan Kehilangan</h2>
-                <div class="header-line"></div>
-            </div>
-            <p class="form-subtitle">"Silakan lengkapi formulir berikut dengan informasi barang yang ditemukan di lingkungan Politeknik Negeri Jember. Informasi yang diberikan akan membantu petugas security dalam mengamankan dan mengembalikan barang kepada pemiliknya."</p>
+        <a href="../index.html#alur" class="nav-link">Alur Pelaporan</a>
+        <a href="detailPengumuman.html" class="nav-link">Pengumuman</a>
+      </nav>
 
-            <!-- Card Container Putih -->
-            <div class="form-card">
-                <form action="#" method="POST" enctype="multipart/form-data" class="report-form">
-                    <!-- Kolom Kiri: Input Fields -->
-                    <div class="form-inputs">
-                        <div class="input-field">
-                            <label for="nama-barang">Nama Barang</label>
-                            <input type="text" id="nama-barang" name="nama_barang" required>
-                        </div>
-
-                        <div class="input-field">
-                            <label for="ciri-barang">Ciri-ciri Barang</label>
-                            <input type="text" id="ciri-barang" name="ciri_barang" required>
-                        </div>
-
-                        <div class="input-field">
-                            <label for="lokasi-terakhir">Lokasi Terakhir Terlihat</label>
-                            <input type="text" id="lokasi-terakhir" name="lokasi_terakhir" required>
-                        </div>
-
-                        <div class="input-field">
-                            <label for="tanggal-kehilangan">Tanggal & Waktu Kehilangan</label>
-                            <input type="text" id="tanggal-kehilangan" name="tanggal_kehilangan" required>
-                        </div>
-
-                        <div class="input-field">
-                            <label for="nama-pelapor">Nama Pelapor</label>
-                            <input type="text" id="nama-pelapor" name="nama_pelapor" required>
-                        </div>
-
-                        <div class="input-field">
-                            <label for="kontak-pelapor">No Handphone / Email</label>
-                            <input type="text" id="kontak-pelapor" name="kontak_pelapor" required>
-                        </div>
-                    </div>
-
-                    <!-- Kolom Kanan: Upload Foto & Tombol Kirim -->
-                    <div class="form-upload-side">
-                        <div class="upload-box" id="uploadBox">
-                            <input type="file" id="fileInput" name="foto_barang" accept="image/*" class="file-hidden">
-                            <div class="upload-content">
-                                <iconify-icon icon="lucide:cloud-upload" width="36" height="36" class="cloud-icon"></iconify-icon>
-                                <span class="upload-title">Unggah Foto</span>
-                                <span class="upload-hint">(opsional tapi membantu)</span>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn-kirim">Kirim Laporan</button>
-                    </div>
-                </form>
-            </div>
-        </section>
-    </main>
-    <!-- Footer Konsisten Sesuai Landing Page -->
-    <footer class="footer-executive position-relative">
-        <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
-            <iconify-icon icon="lucide:arrow-up"></iconify-icon>
+      <div class="d-flex align-items-center gap-3">
+        <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
+          <iconify-icon icon="lucide:phone-call"></iconify-icon>
+          <span>Posko 24 Jam</span>
+        </a>
+        <a href="barangHilang.html" class="btn-modern-primary py-2 px-3 small">
+          <iconify-icon icon="lucide:list"></iconify-icon>
+          <span>Lihat Daftar</span>
         </a>
 
-        <div class="container pt-5 pb-4">
-            <div class="row g-4 pb-5">
-                <div class="col-lg-3 col-md-6">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 44px; width: auto;" />
-                        <div>
-                            <h5 class="text-white fw-bold mb-0">Polije Siaga</h5>
-                            <small class="fw-semibold" style="font-size: 0.75rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
-                        </div>
+        <button class="btn btn-outline-light d-lg-none p-2 border-0" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Buka Menu">
+          <iconify-icon icon="lucide:menu" class="fs-4"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Offcanvas Menu -->
+  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
+    aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
+    <div class="offcanvas-header border-bottom border-secondary pb-3">
+      <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 38px; width: auto;" />
+        <div>
+          <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
+          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
+        </div>
+      </a>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
+      <ul class="nav flex-column gap-3 fs-5">
+        <li class="nav-item"><a class="nav-link text-white ps-0 fw-semibold" href="../index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link text-white ps-0 fw-semibold" href="barangHilang.html">Daftar Barang Hilang</a></li>
+        <li class="nav-item"><a class="nav-link text-white ps-0 fw-semibold" href="barangTemukan.html">Daftar Barang Temuan</a></li>
+        <li class="nav-item"><a class="nav-link text-white ps-0 fw-semibold" href="detailPengumuman.html">Pengumuman</a></li>
+      </ul>
+      <div class="pt-4 border-top border-secondary">
+        <a href="formPenemuanBarang.html" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold mb-2">
+          Pindah ke Form Temuan
+        </a>
+        <a href="../index.html#kontak" class="btn btn-outline-light w-100 py-2 rounded-pill fw-semibold">
+          Hubungi Posko Satpam
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 2. Hero Header Banner + Switcher -->
+    <section class="form-hero-strip">
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="badge-glass-modern mb-3">
+              <iconify-icon icon="lucide:search"></iconify-icon>
+              <span>Formulir Pengajuan Pencarian</span>
+            </span>
+            <h1 class="display-6 fw-bold text-white mb-2">
+              Laporkan Barang Hilang di Kampus
+            </h1>
+            <p class="text-light text-opacity-75 mb-0" style="max-width: 600px; line-height: 1.65;">
+              Isi detail barang yang hilang agar tim Posko Satpam Polije dapat membantu pencocokan dengan barang temuan yang masuk.
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <div class="form-mode-switcher">
+              <a href="formLaporanKehilangan.html" class="form-mode-link active">
+                <iconify-icon icon="lucide:file-warning"></iconify-icon>
+                <span>Form Kehilangan</span>
+              </a>
+              <a href="formPenemuanBarang.html" class="form-mode-link">
+                <iconify-icon icon="lucide:package-check"></iconify-icon>
+                <span>Form Temuan</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Main Form + Live Preview -->
+    <section class="py-4 py-lg-5">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+
+          <!-- KOLOM KIRI: FORMULIR INTERAKTIF -->
+          <div class="col-lg-8" data-aos="fade-up">
+            <div class="form-workspace-card">
+              <form id="reportForm" novalidate>
+
+                <!-- Step 1: Informasi Barang -->
+                <div class="form-section-block">
+                  <div class="section-step-head">
+                    <span class="step-num-badge">1</span>
+                    <div>
+                      <h2 class="h5 fw-bold text-navy mb-1">Informasi Barang Hilang</h2>
+                      <p class="small text-muted mb-0">Pilih kategori dan tuliskan ciri khas yang membedakan barangmu.</p>
                     </div>
-                    <p class="small text-light text-opacity-75 mb-0" style="line-height: 1.6;">
-                        Sistem informasi keamanan dan pengelolaan barang hilang/temuan resmi Politeknik Negeri Jember yang transparan dan sigap 24 jam.
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="ps-field-label">Kategori Barang <span class="text-danger">*</span></label>
+                    <input type="hidden" id="kategoriBarang" name="kategori_barang" value="elektronik" />
+                    <div class="choice-chip-group">
+                      <button type="button" class="choice-chip active" data-category="elektronik" data-label="Elektronik &amp; Gadget">
+                        <iconify-icon icon="lucide:laptop"></iconify-icon>
+                        <span>Elektronik &amp; Gadget</span>
+                      </button>
+                      <button type="button" class="choice-chip" data-category="kunci" data-label="Kunci Kontak">
+                        <iconify-icon icon="lucide:key-round"></iconify-icon>
+                        <span>Kunci Kontak</span>
+                      </button>
+                      <button type="button" class="choice-chip" data-category="dompet" data-label="Dompet &amp; KTM">
+                        <iconify-icon icon="lucide:wallet"></iconify-icon>
+                        <span>Dompet &amp; KTM</span>
+                      </button>
+                      <button type="button" class="choice-chip" data-category="lainnya" data-label="Tas &amp; Lainnya">
+                        <iconify-icon icon="lucide:backpack"></iconify-icon>
+                        <span>Tas &amp; Lainnya</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="namaBarang" class="ps-field-label">
+                      <span>Nama Barang <span class="text-danger">*</span></span>
+                    </label>
+                    <input type="text" id="namaBarang" name="nama_barang" class="form-control ps-input"
+                      placeholder="Contoh: Laptop Asus Vivobook Silver / Dompet Kulit Cokelat" required />
+                  </div>
+
+                  <div>
+                    <label for="ciriBarang" class="ps-field-label">
+                      <span>Ciri-Ciri Khas Barang <span class="text-danger">*</span></span>
+                    </label>
+                    <textarea id="ciriBarang" name="ciri_barang" rows="3" class="form-control ps-input"
+                      placeholder="Contoh: Warna hitam, terdapat stiker HMJ TI di tutup belakang, lecet di sudut kanan..." required></textarea>
+                    <div class="ps-input-hint">
+                      Demi keamanan, hindari menuliskan nomor PIN, password, atau data sensitif secara penuh.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 2: Lokasi & Waktu Kehilangan -->
+                <div class="form-section-block">
+                  <div class="section-step-head">
+                    <span class="step-num-badge">2</span>
+                    <div>
+                      <h2 class="h5 fw-bold text-navy mb-1">Lokasi &amp; Perkiraan Waktu Hilang</h2>
+                      <p class="small text-muted mb-0">Pilih area cepat atau ketik detail ruangan tempat terakhir barang terlihat.</p>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="lokasiKejadian" class="ps-field-label">
+                      <span>Lokasi Terakhir Terlihat <span class="text-danger">*</span></span>
+                    </label>
+                    <input type="text" id="lokasiKejadian" name="lokasi_terakhir" class="form-control ps-input mb-2"
+                      placeholder="Contoh: Lab JTI Lantai 2 / Parkiran Gedung Teknik" required />
+                    <div class="d-flex flex-wrap gap-1 align-items-center">
+                      <span class="small text-muted me-1">Area cepat:</span>
+                      <button type="button" class="location-quick-chip" data-location="Gedung Teknologi Informasi (JTI)">Gedung JTI</button>
+                      <button type="button" class="location-quick-chip" data-location="Gedung Teknik">Gedung Teknik</button>
+                      <button type="button" class="location-quick-chip" data-location="Perpustakaan Polije">Perpustakaan</button>
+                      <button type="button" class="location-quick-chip" data-location="Masjid Kampus Polije">Masjid Kampus</button>
+                      <button type="button" class="location-quick-chip" data-location="Area Parkir Terpadu">Parkir Terpadu</button>
+                      <button type="button" class="location-quick-chip" data-location="Kantin / Pujasera Polije">Kantin</button>
+                    </div>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label for="tanggalKejadian" class="ps-field-label">
+                        <span>Tanggal Kehilangan <span class="text-danger">*</span></span>
+                      </label>
+                      <input type="date" id="tanggalKejadian" name="tanggal_kehilangan" class="form-control ps-input" required />
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="waktuKejadian" class="ps-field-label">
+                        <span>Perkiraan Jam (WIB)</span>
+                      </label>
+                      <input type="time" id="waktuKejadian" name="waktu_kehilangan" class="form-control ps-input" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3: Foto Pendukung & Data Pelapor -->
+                <div class="form-section-block">
+                  <div class="section-step-head">
+                    <span class="step-num-badge">3</span>
+                    <div>
+                      <h2 class="h5 fw-bold text-navy mb-1">Foto Barang &amp; Kontak Pelapor</h2>
+                      <p class="small text-muted mb-0">Data kontak digunakan petugas posko untuk menghubungi Anda jika barang ditemukan.</p>
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="ps-field-label">
+                      <span>Foto Barang / Referensi Serupa</span>
+                      <span class="fw-normal text-muted" style="font-size: 0.76rem;">Opsional, maks. 5 MB</span>
+                    </label>
+                    <input type="file" id="fileInput" name="foto_barang" accept="image/*" class="d-none" />
+                    <div class="photo-dropzone" id="photoDropzone" role="button" tabindex="0" aria-label="Unggah foto barang">
+                      <iconify-icon icon="lucide:image-plus" class="fs-1 text-primary mb-2"></iconify-icon>
+                      <div class="fw-bold text-navy small mb-1">Klik atau seret foto barang ke area ini</div>
+                      <div class="text-muted" style="font-size: 0.78rem;">Format JPG, PNG, atau WebP agar petugas lebih mudah mengenali barang</div>
+                    </div>
+
+                    <div class="photo-preview-box d-none" id="photoPreviewBox">
+                      <img id="photoPreviewImg" src="" alt="Pratinjau foto barang" />
+                      <div class="photo-preview-bar">
+                        <span class="small fw-semibold text-navy text-truncate" id="photoFileName">foto.jpg</span>
+                        <div class="d-flex gap-2 flex-shrink-0">
+                          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="changePhotoBtn">Ganti</button>
+                          <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3" id="removePhotoBtn">Hapus</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="ps-field-label">Status Pelapor</label>
+                    <div class="reporter-segment">
+                      <button type="button" class="reporter-seg-btn active" data-reporter="civitas">Mahasiswa / Dosen / Staf</button>
+                      <button type="button" class="reporter-seg-btn" data-reporter="tamu">Tamu / Umum</button>
+                    </div>
+                  </div>
+
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="namaPelapor" class="ps-field-label">
+                        <span>Nama Lengkap <span class="text-danger">*</span></span>
+                      </label>
+                      <input type="text" id="namaPelapor" name="nama_pelapor" class="form-control ps-input"
+                        placeholder="Masukkan nama lengkap Anda" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="identitasPelapor" class="ps-field-label">
+                        <span id="identitasLabel">NIM / NIP</span>
+                      </label>
+                      <input type="text" id="identitasPelapor" name="identitas_pelapor" class="form-control ps-input"
+                        placeholder="Contoh: E41230123" />
+                    </div>
+                    <div class="col-12">
+                      <label for="kontakPelapor" class="ps-field-label">
+                        <span>No. WhatsApp / Email Aktif <span class="text-danger">*</span></span>
+                      </label>
+                      <input type="text" id="kontakPelapor" name="kontak_pelapor" class="form-control ps-input"
+                        placeholder="Contoh: 081234567890 atau nama@student.polije.ac.id" required />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Submit Bar -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
+                  <a href="barangHilang.html" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                    <span>Cek Daftar Barang Hilang</span>
+                  </a>
+                  <button type="submit" class="btn-submit-report px-4">
+                    <iconify-icon icon="lucide:send"></iconify-icon>
+                    <span>Kirim Laporan Kehilangan</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: PRATINJAU LANGSUNG & PANDUAN -->
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="preview-sticky-col d-flex flex-column gap-3">
+              <div class="preview-shell-card">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="small fw-bold text-navy d-flex align-items-center gap-1">
+                    <iconify-icon icon="lucide:eye" class="text-primary"></iconify-icon>
+                    Pratinjau Kartu Laporan
+                  </span>
+                  <span class="small fw-semibold text-primary" id="formProgressText">0 / 6 bagian wajib terisi</span>
+                </div>
+                <div class="progress custom-progress-bar mb-3">
+                  <div class="progress-bar bg-navy-bar" id="formProgressBar" role="progressbar" style="width: 0%"></div>
+                </div>
+
+                <div class="border rounded-4 overflow-hidden bg-white">
+                  <div class="preview-item-visual">
+                    <span class="preview-status-pill">Kehilangan</span>
+                    <span class="preview-cat-pill" id="cardPreviewCategory">Elektronik &amp; Gadget</span>
+                    <img id="cardPreviewImg" src="" alt="Preview Barang" class="d-none" />
+                    <div class="preview-placeholder-art" id="cardPreviewPlaceholder">
+                      <iconify-icon icon="lucide:image" class="fs-2 mb-1"></iconify-icon>
+                      <div class="small fw-semibold">Foto barang akan tampil di sini</div>
+                    </div>
+                  </div>
+                  <div class="p-3">
+                    <h6 class="fw-bold text-navy mb-2" id="cardPreviewTitle">Nama Barang Hilang...</h6>
+                    <p class="small text-muted mb-3" id="cardPreviewCiri" style="line-height: 1.5;">
+                      Ciri-ciri khusus barang akan muncul di pratinjau kartu ini.
                     </p>
+                    <div class="d-flex flex-column gap-1 border-top pt-2 small text-secondary">
+                      <div class="d-flex align-items-center gap-2">
+                        <iconify-icon icon="lucide:map-pin" class="text-danger flex-shrink-0"></iconify-icon>
+                        <span class="text-truncate" id="cardPreviewLocation">Area Kampus Polije</span>
+                      </div>
+                      <div class="d-flex align-items-center gap-2">
+                        <iconify-icon icon="lucide:calendar" class="text-primary flex-shrink-0"></iconify-icon>
+                        <span id="cardPreviewDate">Hari ini</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
+              </div>
 
-                <div class="col-lg-2 col-md-6 col-6">
-                    <h6 class="text-white fw-bold mb-3">Jelajahi</h6>
-                    <ul class="footer-nav-list">
-                        <li><a href="../index.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Beranda</a></li>
-                        <li><a href="../index.html#layanan"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Layanan</a></li>
-                        <li><a href="../index.html#alur"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Alur Prosedur</a></li>
-                        <li><a href="../index.html#kontak"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Kontak</a></li>
-                    </ul>
+              <div class="preview-shell-card bg-white">
+                <h6 class="fw-bold text-navy mb-2 d-flex align-items-center gap-2">
+                  <iconify-icon icon="lucide:shield-check" class="text-primary"></iconify-icon>
+                  <span>Tips Cepat Pencarian</span>
+                </h6>
+                <ul class="small text-muted ps-3 mb-3 d-flex flex-column gap-1" style="line-height: 1.6;">
+                  <li>Cek dulu halaman <a href="barangTemukan.html" class="fw-semibold text-decoration-none">Barang Ditemukan</a> — barangmu mungkin sudah diamankan di posko.</li>
+                  <li>Bawa KTM / KTP saat mengambil barang di Posko Satpam untuk verifikasi kepemilikan.</li>
+                </ul>
+                <div class="p-2 px-3 rounded-3 bg-light border small text-navy d-flex align-items-center justify-content-between">
+                  <span>Posko Darurat 24 Jam</span>
+                  <strong>+62 812-3456-7890</strong>
                 </div>
-
-                <div class="col-lg-2 col-md-6 col-6">
-                    <h6 class="text-white fw-bold mb-3">Informasi</h6>
-                    <ul class="footer-nav-list">
-                        <li><a href="../index.html#statistik"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Statistik</a></li>
-                        <li><a href="../index.html#pengumuman"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Pengumuman</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-2 col-md-6 col-6">
-                    <h6 class="text-white fw-bold mb-3">Layanan Utama</h6>
-                    <ul class="footer-nav-list">
-                        <li><a href="barangHilang.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Lapor Hilang</a></li>
-                        <li><a href="barangTemukan.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Lapor Temuan</a></li>
-                        <li><a href="../index.html#alur"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Verifikasi &amp; Klaim</a></li>
-                        <li><a href="../index.html#kontak"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Panggilan Darurat</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-3 col-md-6">
-                    <h6 class="text-white fw-bold mb-3">Kontak Posko</h6>
-                    <ul class="footer-contact-list">
-                        <li>
-                            <iconify-icon icon="lucide:map-pin"></iconify-icon>
-                            <span>Jl. Mastrip PO Box 164, Sumbersari, Jember</span>
-                        </li>
-                        <li>
-                            <iconify-icon icon="lucide:phone"></iconify-icon>
-                            <span>+62 812-3456-7890</span>
-                        </li>
-                        <li>
-                            <iconify-icon icon="lucide:mail"></iconify-icon>
-                            <span>security@polije.ac.id</span>
-                        </li>
-                        <li>
-                            <iconify-icon icon="lucide:clock"></iconify-icon>
-                            <span>Siaga 24 Jam Non-Stop</span>
-                        </li>
-                    </ul>
-                </div>
+              </div>
             </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Konfirmasi Laporan Terkirim -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+        <div class="p-4 text-white" style="background: linear-gradient(135deg, #031735 0%, #0a2d64 100%);">
+          <div class="d-flex align-items-center gap-3">
+            <div class="rounded-circle bg-info bg-opacity-25 p-2 d-inline-flex">
+              <iconify-icon icon="lucide:check-circle-2" class="fs-2 text-info"></iconify-icon>
+            </div>
+            <div>
+              <h5 class="modal-title fw-bold mb-0" id="successModalLabel">Laporan Kehilangan Dicatat</h5>
+              <small class="text-white-50">Siap diteruskan ke koordinasi Posko Satpam Polije</small>
+            </div>
+          </div>
+        </div>
+        <div class="modal-body p-4">
+          <div class="p-3 rounded-3 bg-light border d-flex align-items-center justify-content-between mb-3">
+            <div>
+              <div class="text-muted" style="font-size: 0.72rem;">Nomor Tiket Laporan</div>
+              <div class="fs-5 fw-bold text-navy font-monospace" id="modalTicketCode">PS-HLG-2026-0000</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-semibold" id="copyTicketBtn">
+              Salin Kode
+            </button>
+          </div>
+          <div class="small d-flex flex-column gap-2 mb-3">
+            <div><span class="text-muted">Barang:</span> <strong class="text-navy" id="modalSummaryItem">-</strong></div>
+            <div><span class="text-muted">Lokasi &amp; Waktu:</span> <strong class="text-navy" id="modalSummaryLocation">-</strong></div>
+            <div><span class="text-muted">Status:</span> <strong class="text-primary" id="modalSummaryStatus">-</strong></div>
+          </div>
+          <p class="small text-muted mb-0">
+            Simpan kode tiket di atas. Anda juga dapat memeriksa halaman <strong>Daftar Barang Ditemukan</strong> secara berkala atau menghubungi Posko 1 Gerbang Utama.
+          </p>
+        </div>
+        <div class="modal-footer border-top-0 px-4 pb-4 pt-0 d-flex justify-content-between">
+          <button type="button" class="btn btn-light border rounded-pill px-3 fw-semibold" data-bs-dismiss="modal" id="resetFormAfterSubmit">
+            Buat Laporan Baru
+          </button>
+          <a href="barangTemukan.html" class="btn rounded-pill px-4 fw-semibold text-white" style="background: #031735;">
+            Cek Barang Temuan
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="ps-toast-wrap" aria-live="polite" aria-atomic="true">
+    <div class="ps-toast" id="psToast">
+      <iconify-icon icon="lucide:info" class="text-info fs-5"></iconify-icon>
+      <span id="psToastText">Pemberitahuan</span>
+    </div>
+  </div>
+
+  <!-- 4. Executive Footer (Konsisten dengan Landing Page) -->
+  <footer class="footer-executive position-relative">
+    <a href="#" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
+      <iconify-icon icon="lucide:arrow-up"></iconify-icon>
+    </a>
+
+    <div class="container pt-5 pb-4">
+      <div class="row g-4 pb-5">
+        <div class="col-lg-3 col-md-6">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 44px; width: auto;" />
+            <div>
+              <h5 class="text-white fw-bold mb-0">Polije Siaga</h5>
+              <small class="fw-semibold" style="font-size: 0.75rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
+            </div>
+          </div>
+          <p class="small text-light text-opacity-75 mb-0" style="line-height: 1.6;">
+            Sistem informasi keamanan dan pengelolaan barang hilang/temuan resmi Politeknik Negeri Jember yang transparan dan sigap 24 jam.
+          </p>
         </div>
 
-        <div class="footer-bottom-bar">
-            <div class="container text-center">
-                <p class="mb-0 small text-light text-opacity-50">
-                    &copy; 2026 Politeknik Negeri Jember &bull; Polije Siaga. Hak cipta dilindungi undang-undang.
-                </p>
-            </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h6 class="text-white fw-bold mb-3">Jelajahi</h6>
+          <ul class="footer-nav-list">
+            <li><a href="../index.html#beranda"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Beranda</a></li>
+            <li><a href="../index.html#layanan"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Layanan</a></li>
+            <li><a href="../index.html#alur"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Alur Prosedur</a></li>
+            <li><a href="../index.html#kontak"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Kontak</a></li>
+          </ul>
         </div>
-    </footer>
 
-    <script>
-        const header = document.querySelector('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 30) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
+        <div class="col-lg-2 col-md-6 col-6">
+          <h6 class="text-white fw-bold mb-3">Informasi</h6>
+          <ul class="footer-nav-list">
+            <li><a href="../index.html#statistik"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Statistik</a></li>
+            <li><a href="../index.html#laporan"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Daftar Laporan</a></li>
+            <li><a href="detailPengumuman.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Pengumuman</a></li>
+          </ul>
+        </div>
 
-        const navLayanan = document.querySelector('.nav-layanan');
-        const layananToggle = document.querySelector('.layanan-toggle');
-        const layananPopUp = document.querySelector('.layanan-keamanan-pop-up');
+        <div class="col-lg-2 col-md-6 col-6">
+          <h6 class="text-white fw-bold mb-3">Layanan Utama</h6>
+          <ul class="footer-nav-list">
+            <li><a href="barangHilang.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Lapor Hilang</a></li>
+            <li><a href="barangTemukan.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Lapor Temuan</a></li>
+            <li><a href="../index.html#alur"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Verifikasi &amp; Klaim</a></li>
+            <li><a href="../index.html#kontak"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Panggilan Darurat</a></li>
+          </ul>
+        </div>
 
-        if (layananToggle && layananPopUp) {
-            layananToggle.addEventListener('click', function (event) {
-                event.preventDefault();
-                event.stopPropagation();
-                layananPopUp.classList.toggle('show');
-                if (navLayanan) {
-                    navLayanan.classList.toggle('show');
-                }
-            });
+        <div class="col-lg-3 col-md-6">
+          <h6 class="text-white fw-bold mb-3">Kontak Posko</h6>
+          <ul class="footer-contact-list">
+            <li><iconify-icon icon="lucide:map-pin"></iconify-icon><span>Jl. Mastrip PO Box 164, Sumbersari, Jember</span></li>
+            <li><iconify-icon icon="lucide:phone"></iconify-icon><span>+62 812-3456-7890</span></li>
+            <li><iconify-icon icon="lucide:mail"></iconify-icon><span>security@polije.ac.id</span></li>
+            <li><iconify-icon icon="lucide:clock"></iconify-icon><span>Siaga 24 Jam Non-Stop</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
 
-            document.addEventListener('click', function (event) {
-                if (!layananPopUp.contains(event.target) && !layananToggle.contains(event.target)) {
-                    layananPopUp.classList.remove('show');
-                    if (navLayanan) {
-                        navLayanan.classList.remove('show');
-                    }
-                }
-            });
-        }
+    <div class="footer-bottom-bar">
+      <div class="container">
+        <p class="small text-light text-opacity-50 mb-0">&copy; 2026 Politeknik Negeri Jember &bull; Polije Siaga</p>
+      </div>
+    </div>
+  </footer>
 
-        const uploadBox = document.getElementById('uploadBox');
-        const fileInput = document.getElementById('fileInput');
-        uploadBox.addEventListener('click', () => fileInput.click());
-    </script>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 700, once: true, offset: 40, easing: 'ease-out-cubic' });
+    window.POLIJE_FORM_CONFIG = {
+      mode: 'lost',
+      ticketPrefix: 'HLG',
+      defaultStatus: 'Kehilangan'
+    };
+  </script>
+  <script src="../js/formLaporan.js"></script>
 </body>
+
 </html>
