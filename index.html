@@ -807,7 +807,7 @@
                             <div class="col-sm-6" data-aos="fade-up" data-aos-delay="200">
                 <div class="announcement-card-mini h-100 p-0 overflow-hidden d-flex flex-column">
                   <div class="position-relative" style="height: 115px;">
-                    <img src="img/satpam-polije.webp" alt="Penutupan Jalan Gedung Teknik" class="w-100 h-100 object-fit-cover" />
+                    <img src="img/paraSatpam.webp" alt="Penutupan Jalan Gedung Teknik" class="w-100 h-100 object-fit-cover" />
                   </div>
                   <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
                     <div>
@@ -830,7 +830,7 @@
                             <div class="col-sm-6" data-aos="fade-up" data-aos-delay="250">
                 <div class="announcement-card-mini h-100 p-0 overflow-hidden d-flex flex-column">
                   <div class="position-relative" style="height: 115px;">
-                    <img src="img/mencari-barang-2.webp" alt="Konser Inagurasi Polije" class="w-100 h-100 object-fit-cover" />
+                    <img src="img/alur-pemantauan-status.webp" alt="Konser Inagurasi Polije" class="w-100 h-100 object-fit-cover" />
                   </div>
                   <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
                     <div>
@@ -1277,6 +1277,27 @@
         });
       }
     </script>
+  <script>
+    document.querySelectorAll('a[href*="DetailBarangHilang.html"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const card = link.closest('.report-item-card');
+        if (!card) return;
+        e.preventDefault();
+        const col = card.closest('.report-card-col');
+        const spans = card.querySelectorAll('.item-meta-clean span');
+        const params = new URLSearchParams({
+          nama: card.querySelector('h5')?.textContent.trim() || '',
+          foto: card.querySelector('.item-photo-img')?.getAttribute('src') || '',
+          desk: card.querySelector('p')?.textContent.trim() || '',
+          lokasi: spans[0]?.textContent.trim() || '',
+          waktu: spans[1]?.textContent.trim() || '',
+          pelapor: spans[2]?.textContent.trim() || '',
+          kategori: col?.getAttribute('data-category') || ''
+        });
+        window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
+      });
+    });
+  </script>
 </body>
 
 </html>
