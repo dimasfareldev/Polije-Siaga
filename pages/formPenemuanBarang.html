@@ -126,12 +126,15 @@
     <!-- 2. Hero Header Banner + Switcher -->
     <section class="form-hero-strip">
       <div class="container position-relative" style="z-index: 2;">
+        <!-- Tombol Navigasi Kembali -->
+        <div class="mb-3" data-aos="fade-up">
+          <a href="barangTemukan.html" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-2" style="font-size: 0.85rem; border-color: rgba(255, 255, 255, 0.35);">
+            <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+            <span>Kembali ke Daftar Temuan</span>
+          </a>
+        </div>
         <div class="row align-items-center g-4">
           <div class="col-lg-7">
-            <span class="badge-glass-modern mb-3">
-              <iconify-icon icon="lucide:package-check"></iconify-icon>
-              <span>Formulir Penyerahan &amp; Pencatatan</span>
-            </span>
             <h1 class="display-6 fw-bold text-white mb-2">
               Laporkan Barang Temuan di Kampus
             </h1>
@@ -191,9 +194,9 @@
                         <iconify-icon icon="lucide:wallet"></iconify-icon>
                         <span>Dompet &amp; KTM</span>
                       </button>
-                      <button type="button" class="choice-chip" data-category="lainnya" data-label="Tas &amp; Lainnya">
-                        <iconify-icon icon="lucide:backpack"></iconify-icon>
-                        <span>Tas &amp; Lainnya</span>
+                      <button type="button" class="choice-chip" data-category="lainnya" data-label="Lain-lain">
+                        <iconify-icon icon="lucide:more-horizontal"></iconify-icon>
+                        <span>Lain-lain</span>
                       </button>
                     </div>
                   </div>
@@ -499,7 +502,7 @@
 
   <!-- 4. Executive Footer (Konsisten dengan Landing Page) -->
   <footer class="footer-executive position-relative">
-    <a href="#" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
+    <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
       <iconify-icon icon="lucide:arrow-up"></iconify-icon>
     </a>
 
