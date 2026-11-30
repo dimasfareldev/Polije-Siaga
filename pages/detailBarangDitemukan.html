@@ -79,35 +79,34 @@
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
           <span>Posko 24 Jam</span>
         </a>
-        <a href="semuaBarang.html" class="btn-modern-primary py-2 px-3 small">
-          <iconify-icon icon="lucide:search"></iconify-icon>
-          <span>Cari Barang</span>
+        <a href="formLaporanKehilangan.html" class="btn-modern-primary py-2 px-3 small">
+          <iconify-icon icon="lucide:plus-circle"></iconify-icon>
+          <span>Buat Laporan</span>
         </a>
 
         <!-- Mobile Hamburger Trigger -->
         <button class="btn btn-outline-light d-lg-none p-2 border-0" type="button" data-bs-toggle="offcanvas"
-          data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
+          data-bs-target="#mobileMenu" aria-controls="mobileMenu">
           <iconify-icon icon="lucide:menu" class="fs-4"></iconify-icon>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Offcanvas Drawer -->
-  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="mobileSidebar"
-    style="background: #031735 !important; border-left: none !important; box-shadow: -15px 0 40px rgba(0, 0, 0, 0.45);">
-    <div class="offcanvas-header border-bottom border-secondary border-opacity-25 px-4 py-3">
-      <div class="d-flex align-items-center gap-3">
-        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
+  <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
+  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
+    <div class="offcanvas-header border-bottom border-secondary pb-3">
+      <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 38px; width: auto;" />
         <div>
           <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
           <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
         </div>
-      </div>
+      </a>
       <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body p-4 d-flex flex-column justify-content-between">
-      <ul class="navbar-nav gap-2">
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
+      <ul class="nav flex-column gap-3 fs-5">
         <li class="nav-item">
           <a class="nav-link text-white ps-0 fw-semibold" href="../index.html">Beranda</a>
         </li>
@@ -115,18 +114,18 @@
           <a class="nav-link text-white ps-0 fw-semibold" href="barangHilang.html">Lapor Barang Hilang</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="barangTemukan.html">Lapor Barang Temuan</a>
+          <a class="nav-link text-white ps-0 fw-semibold text-primary" href="barangTemukan.html">Lapor Barang Temuan</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur">Alur Pelaporan</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur" data-bs-dismiss="offcanvas">Alur Pelaporan</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#pengumuman">Pengumuman</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#pengumuman" data-bs-dismiss="offcanvas">Pengumuman</a>
         </li>
       </ul>
       <div class="pt-4 border-top border-secondary">
-        <a href="formPenemuanBarang.html" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold mb-2">
-          Lapor Penemuan Barang
+        <a href="formLaporanKehilangan.html" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold mb-2">
+          Buat Laporan Hilang
         </a>
         <a href="../index.html#kontak" class="btn btn-outline-light w-100 py-2 rounded-pill fw-semibold">
           Hubungi Posko Satpam
