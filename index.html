@@ -63,6 +63,7 @@
 
         <a href="#alur" class="nav-link">Alur Pelaporan</a>
         <a href="#pengumuman" class="nav-link">Pengumuman</a>
+        <a href="#galeri" class="nav-link">Dokumentasi</a>
       </nav>
 
             <div class="d-flex align-items-center gap-3">
@@ -111,6 +112,9 @@
         </li>
         <li class="nav-item">
           <a class="nav-link text-white ps-0 fw-semibold" href="#pengumuman" data-bs-dismiss="offcanvas">Pengumuman</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold" href="#galeri" data-bs-dismiss="offcanvas">Dokumentasi</a>
         </li>
       </ul>
       <div class="pt-4 border-top border-secondary">
@@ -267,8 +271,32 @@
       </div>
     </section>
 
-        <section class="py-5 bg-white border-top border-bottom border-light" id="alur">
-      <div class="container py-lg-4">
+        <section class="py-5 bg-white border-top border-bottom border-light position-relative overflow-hidden" id="alur">
+      <style>
+        .ps-alur-lines {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          z-index: 0;
+          background-image: repeating-linear-gradient(
+            125deg,
+            transparent 0px,
+            transparent 44px,
+            rgba(2, 132, 199, 0.06) 44px,
+            rgba(2, 132, 199, 0.06) 45.5px
+          );
+          background-size: 90px 90px;
+          animation: psAlurSlide 16s linear infinite;
+          mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+          -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+        }
+        @keyframes psAlurSlide {
+          from { background-position: 0 0; }
+          to { background-position: 90px 0; }
+        }
+      </style>
+      <div class="ps-alur-lines"></div>
+      <div class="container py-lg-4 position-relative" style="z-index: 2;">
                 <div class="text-center mb-5" data-aos="fade-up">
           <span class="badge-soft-primary mb-2">Standard Operating Procedure</span>
           <h2 class="display-6 fw-bold text-navy">Alur Pelaporan & Pengambilan</h2>
@@ -817,18 +845,32 @@
             0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.35; }
             50% { transform: translateY(-42px) rotate(90deg); opacity: 0.85; }
           }
+          .ps-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(14, 165, 233, 0.22), rgba(2, 132, 199, 0.06));
+            border: 1px solid rgba(2, 132, 199, 0.14);
+            animation: psBubbleFloat 10s ease-in-out infinite;
+          }
+          .ps-bubble.b1 { width: 90px; height: 90px; left: 6%; top: 18%; animation-duration: 9s; }
+          .ps-bubble.b2 { width: 52px; height: 52px; left: 22%; bottom: 14%; animation-duration: 11s; animation-delay: -3s; }
+          .ps-bubble.b3 { width: 120px; height: 120px; right: 8%; top: 16%; animation-duration: 13s; animation-delay: -5s; background: radial-gradient(circle at 30% 30%, rgba(3, 23, 53, 0.1), rgba(2, 132, 199, 0.05)); }
+          .ps-bubble.b4 { width: 64px; height: 64px; right: 24%; bottom: 12%; animation-duration: 10s; animation-delay: -2s; }
+          .ps-bubble.b5 { width: 38px; height: 38px; left: 48%; top: 10%; animation-duration: 8s; animation-delay: -4s; }
+          @keyframes psBubbleFloat {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.65; }
+            50% { transform: translateY(-24px) scale(1.06); opacity: 1; }
+          }
         </style>
 
         <section class="py-5 bg-white border-top border-light position-relative overflow-hidden" id="pengumuman">
       <div class="ps-animated-bg">
         <div class="ps-aurora-layer"></div>
-        <div class="ps-streak s1"></div>
-        <div class="ps-streak s2"></div>
-        <span class="ps-particle p1"></span>
-        <span class="ps-particle p2"></span>
-        <span class="ps-particle p3"></span>
-        <span class="ps-particle p4"></span>
-        <span class="ps-particle p5"></span>
+        <span class="ps-bubble b1"></span>
+        <span class="ps-bubble b2"></span>
+        <span class="ps-bubble b3"></span>
+        <span class="ps-bubble b4"></span>
+        <span class="ps-bubble b5"></span>
       </div>
       <div class="container py-lg-4 position-relative" style="z-index: 2;">
         <div class="row align-items-end g-4 mb-4" data-aos="fade-up">
@@ -987,7 +1029,7 @@
     </section>
 
         <!-- 7. Galeri & Dokumentasi Keamanan Kampus -->
-        <section class="py-5 bg-white position-relative overflow-hidden" id="galeri">
+        <section class="py-5 position-relative overflow-hidden" id="galeri">
           <style>
             .galeri-bg-decor {
               position: absolute;
@@ -1095,14 +1137,8 @@
           </style>
 
           <div class="ps-animated-bg">
-            <div class="ps-aurora-layer"></div>
             <div class="ps-streak s1"></div>
             <div class="ps-streak s2"></div>
-            <span class="ps-particle p1"></span>
-            <span class="ps-particle p2"></span>
-            <span class="ps-particle p3"></span>
-            <span class="ps-particle p4"></span>
-            <span class="ps-particle p5"></span>
           </div>
 
           <div class="container position-relative" style="z-index: 1;">
@@ -1117,52 +1153,38 @@
             <!-- Layered Carousel Stage -->
             <div class="galeri-stage" id="galeriStage" data-aos="fade-up" data-aos-delay="100">
               <div class="galeri-card" data-idx="0">
-                <img src="img/gerbang-utama-wisuda.webp" alt="Gerbang Utama Mastrip" />
+                <img src="img/dokumentasi-ruangan.webp" alt="Pemantauan Setiap Ruangan di Gedung" style="object-position: 78% center;" />
                 <div class="galeri-card-caption">
-                  <div class="small text-info fw-semibold">Posko 1</div>
-                  <div class="fw-bold">Gerbang Utama Mastrip</div>
+                  <div class="small text-info fw-semibold">Patroli Gedung</div>
+                  <div class="fw-bold">Pemantauan Ruangan Gedung</div>
                 </div>
               </div>
               <div class="galeri-card" data-idx="1">
-                <img src="img/penguncian-akses-malam.webp" alt="Patroli & Penguncian Akses Malam" />
+                <img src="img/dokumentasi-stnk.webp" alt="Menjaga Pintu Keluar Menggunakan STNK" />
                 <div class="galeri-card-caption">
-                  <div class="small text-info fw-semibold">Siaga 24 Jam</div>
-                  <div class="fw-bold">Patroli &amp; Akses Malam</div>
+                  <div class="small text-info fw-semibold">Gerbang Keluar</div>
+                  <div class="fw-bold">Penjagaan Pintu Keluar &amp; Cek STNK</div>
                 </div>
               </div>
               <div class="galeri-card" data-idx="2">
-                <img src="img/parkir-pascasarjana-bazar.webp" alt="Area Parkir Pascasarjana" />
+                <img src="img/dokumentasi-parkiran.webp" alt="Pemantauan Parkiran Motor dan Mobil" />
                 <div class="galeri-card-caption">
-                  <div class="small text-info fw-semibold">Pengalihan Parkir</div>
-                  <div class="fw-bold">Gedung Pascasarjana</div>
+                  <div class="small text-info fw-semibold">Area Parkir</div>
+                  <div class="fw-bold">Pemantauan Parkiran Motor &amp; Mobil</div>
                 </div>
               </div>
               <div class="galeri-card" data-idx="3">
-                <img src="img/cctv-gedung-ti.webp" alt="Gedung Teknologi Informasi" />
+                <img src="img/dokumentasi-ketertiban.webp" alt="Menjaga Ketertiban Kendaraan" />
                 <div class="galeri-card-caption">
-                  <div class="small text-info fw-semibold">Pengawasan Area</div>
-                  <div class="fw-bold">Gedung Teknologi Informasi</div>
+                  <div class="small text-info fw-semibold">Lalu Lintas Kampus</div>
+                  <div class="fw-bold">Menjaga Ketertiban Kendaraan</div>
                 </div>
               </div>
               <div class="galeri-card" data-idx="4">
-                <img src="img/pemeriksaan-stnk.webp" alt="Pemeriksaan STNK & Helm SNI" />
+                <img src="img/dokumentasi-penyeberangan.webp" alt="Membantu Penyeberangan Pejalan Kaki" style="object-position: 78% center;" />
                 <div class="galeri-card-caption">
-                  <div class="small text-info fw-semibold">Operasi Ketertiban</div>
-                  <div class="fw-bold">Pemeriksaan STNK &amp; Helm</div>
-                </div>
-              </div>
-              <div class="galeri-card" data-idx="5">
-                <img src="img/gedung-soetrisno-widjaja.webp" alt="Gedung Serba Guna Soetrisno Widjaja" />
-                <div class="galeri-card-caption">
-                  <div class="small text-info fw-semibold">Pengamanan Acara</div>
-                  <div class="fw-bold">Gedung Soetrisno Widjaja</div>
-                </div>
-              </div>
-              <div class="galeri-card" data-idx="6">
-                <img src="img/gedung-peternakan.webp" alt="Gedung Jurusan Peternakan" />
-                <div class="galeri-card-caption">
-                  <div class="small text-info fw-semibold">Patroli Gedung</div>
-                  <div class="fw-bold">Gedung Jurusan Peternakan</div>
+                  <div class="small text-info fw-semibold">Pelayanan Masyarakat</div>
+                  <div class="fw-bold">Membantu Penyeberangan Jalan</div>
                 </div>
               </div>
             </div>
