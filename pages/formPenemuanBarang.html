@@ -127,7 +127,7 @@
     <section class="form-hero-strip">
       <div class="container position-relative" style="z-index: 2;">
         <!-- Tombol Navigasi Kembali -->
-        <div class="mb-3" data-aos="fade-up">
+        <div class="mb-3">
           <a href="barangTemukan.html" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-2" style="font-size: 0.85rem; border-color: rgba(255, 255, 255, 0.35);">
             <iconify-icon icon="lucide:arrow-left"></iconify-icon>
             <span>Kembali ke Daftar Temuan</span>
@@ -451,41 +451,52 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
         <div class="p-4 text-white" style="background: linear-gradient(135deg, #031735 0%, #0a2d64 100%);">
-          <div class="d-flex align-items-center gap-3">
-            <div class="rounded-circle bg-success bg-opacity-25 p-2 d-inline-flex">
-              <iconify-icon icon="lucide:package-check" class="fs-2 text-info"></iconify-icon>
-            </div>
+          <div class="d-flex align-items-center justify-content-between gap-3">
             <div>
-              <h5 class="modal-title fw-bold mb-0" id="successModalLabel">Laporan Temuan Dicatat</h5>
-              <small class="text-white-50">Terima kasih telah membantu menjaga keamanan kampus Polije</small>
+              <h5 class="modal-title fw-bold mb-1" id="successModalLabel">Laporan Temuan Dicatat</h5>
+              <small class="text-light text-opacity-75 d-block" style="line-height: 1.35;">Terima kasih telah membantu menjaga keamanan kampus Polije</small>
             </div>
+            <button type="button" class="btn-close btn-close-white align-self-start" data-bs-dismiss="modal" aria-label="Tutup"></button>
           </div>
         </div>
         <div class="modal-body p-4">
-          <div class="p-3 rounded-3 bg-light border d-flex align-items-center justify-content-between mb-3">
+          <div class="p-3 rounded-3 border d-flex align-items-center justify-content-between gap-3 mb-3" style="background: #f0f9ff; border-color: #bae6fd !important;">
             <div>
-              <div class="text-muted" style="font-size: 0.72rem;">Nomor Tiket Temuan</div>
-              <div class="fs-5 fw-bold text-navy font-monospace" id="modalTicketCode">PS-TMN-2026-0000</div>
+              <div class="text-muted fw-semibold mb-1" style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;">Nomor Tiket Temuan</div>
+              <div class="fs-5 fw-bold text-navy" id="modalTicketCode">PS-TMN-2026-0000</div>
             </div>
-            <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-semibold" id="copyTicketBtn">
-              Salin Kode
+            <button type="button" class="btn btn-sm bg-white rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1" id="copyTicketBtn" style="border: 1.5px solid #cbd5e1; color: #031735;">
+              <iconify-icon icon="lucide:copy" class="fs-6"></iconify-icon>
+              <span>Salin Kode</span>
             </button>
           </div>
-          <div class="small d-flex flex-column gap-2 mb-3">
-            <div><span class="text-muted">Barang:</span> <strong class="text-navy" id="modalSummaryItem">-</strong></div>
-            <div><span class="text-muted">Lokasi &amp; Waktu:</span> <strong class="text-navy" id="modalSummaryLocation">-</strong></div>
-            <div><span class="text-muted">Pengamanan:</span> <strong class="text-success" id="modalSummaryStatus">-</strong></div>
+
+          <div class="p-3 rounded-3 bg-light border d-flex flex-column gap-2 mb-3 small">
+            <div class="d-flex justify-content-between gap-3 pb-2 border-bottom">
+              <span class="text-muted">Barang</span>
+              <strong class="text-navy text-end" id="modalSummaryItem">-</strong>
+            </div>
+            <div class="d-flex justify-content-between gap-3 pb-2 border-bottom">
+              <span class="text-muted">Lokasi &amp; Waktu</span>
+              <strong class="text-navy text-end" id="modalSummaryLocation">-</strong>
+            </div>
+            <div class="d-flex justify-content-between gap-3">
+              <span class="text-muted">Pengamanan</span>
+              <strong class="text-success text-end" id="modalSummaryStatus">-</strong>
+            </div>
           </div>
-          <p class="small text-muted mb-0">
+
+          <p class="small text-muted mb-0" style="line-height: 1.6;">
             Tunjukkan kode tiket di atas kepada petugas saat menitipkan barang di posko agar langsung dicocokkan dengan laporan kehilangan.
           </p>
         </div>
-        <div class="modal-footer border-top-0 px-4 pb-4 pt-0 d-flex justify-content-between">
-          <button type="button" class="btn btn-light border rounded-pill px-3 fw-semibold" data-bs-dismiss="modal" id="resetFormAfterSubmit">
+        <div class="modal-footer border-top-0 px-4 pb-4 pt-0 d-flex flex-wrap justify-content-end align-items-center gap-2">
+          <button type="button" class="btn btn-sm rounded-pill px-3 py-2 fw-semibold m-0" data-bs-dismiss="modal" id="resetFormAfterSubmit" style="background: #ffffff; color: #031735; border: 1.5px solid #cbd5e1;">
             Laporkan Barang Lain
           </button>
-          <a href="barangTemukan.html" class="btn rounded-pill px-4 fw-semibold text-white" style="background: #031735;">
-            Lihat Daftar Temuan
+          <a href="barangTemukan.html" class="btn btn-sm rounded-pill px-3 py-2 fw-semibold text-white d-inline-flex align-items-center gap-1 m-0" style="background: #031735; border: 1.5px solid #031735;">
+            <span>Lihat Daftar Temuan</span>
+            <iconify-icon icon="lucide:arrow-right"></iconify-icon>
           </a>
         </div>
       </div>
