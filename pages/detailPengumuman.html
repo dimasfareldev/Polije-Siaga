@@ -176,43 +176,15 @@
       </div>
     </section>
 
-    <!-- 3. Filter & Search Toolbar -->
+    <!-- 3. Search Toolbar -->
     <section class="pt-4 pb-2">
       <div class="container">
         <div class="deck-toolbar-card" data-aos="fade-up">
-          <div class="row align-items-center g-3">
-            <div class="col-lg-8">
-              <div class="d-flex flex-wrap align-items-center gap-2" id="categoryFilterBar" role="tablist" aria-label="Filter kategori pengumuman">
-                <button type="button" class="deck-filter-chip active" data-filter="all">
-                  <iconify-icon icon="lucide:layers"></iconify-icon>
-                  <span>Semua</span>
-                  <span class="chip-count" id="count-all">0</span>
-                </button>
-                <button type="button" class="deck-filter-chip" data-filter="lalu-lintas">
-                  <iconify-icon icon="lucide:traffic-cone"></iconify-icon>
-                  <span>Lalu Lintas</span>
-                  <span class="chip-count" id="count-lalu-lintas">0</span>
-                </button>
-                <button type="button" class="deck-filter-chip" data-filter="keamanan">
-                  <iconify-icon icon="lucide:shield-alert"></iconify-icon>
-                  <span>Keamanan</span>
-                  <span class="chip-count" id="count-keamanan">0</span>
-                </button>
-                <button type="button" class="deck-filter-chip" data-filter="fasilitas">
-                  <iconify-icon icon="lucide:video-off"></iconify-icon>
-                  <span>Fasilitas</span>
-                  <span class="chip-count" id="count-fasilitas">0</span>
-                </button>
-              </div>
-            </div>
-            <div class="col-lg-4">
-              <div class="position-relative">
-                <iconify-icon icon="lucide:search" class="position-absolute text-muted fs-5"
-                  style="left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none;"></iconify-icon>
-                <input type="search" id="announcementSearch" class="form-control search-input-pill"
-                  placeholder="Cari pengumuman, gedung, atau posko..." aria-label="Cari pengumuman" />
-              </div>
-            </div>
+          <div class="position-relative">
+            <iconify-icon icon="lucide:search" class="position-absolute text-muted fs-5"
+              style="left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none;"></iconify-icon>
+            <input type="search" id="announcementSearch" class="form-control search-input-pill"
+              placeholder="Cari pengumuman, gedung, atau posko..." aria-label="Cari pengumuman" />
           </div>
         </div>
       </div>
@@ -244,22 +216,19 @@
                   style="background: linear-gradient(180deg, rgba(3,23,53,0.18) 0%, rgba(3,23,53,0.45) 45%, rgba(3,23,53,0.92) 100%);"></div>
 
                 <div class="position-relative h-100 d-flex flex-column justify-content-between p-4 p-md-5 text-white" style="z-index: 2;">
-                  <div class="d-flex flex-wrap gap-2">
+                  <div class="d-flex justify-content-end">
                     <span class="badge rounded-pill px-3 py-2 fw-bold text-uppercase" style="background: #dc2626; letter-spacing: 0.04em; font-size: 0.72rem;">
                       Berita Utama
                     </span>
-                    <span class="badge rounded-pill px-3 py-2 fw-semibold bg-white text-dark" style="font-size: 0.72rem;">
-                      Pengalihan Akses
-                    </span>
                   </div>
                   <div>
-                    <div class="small text-info fw-bold text-uppercase mb-1" style="letter-spacing: 0.05em; font-size: 0.75rem;">
-                      Posko Satpam 1 &bull; 26 November 2026
+                    <div class="small text-white text-opacity-75 fw-semibold text-uppercase mb-1" style="letter-spacing: 0.05em; font-size: 0.75rem;">
+                      26 November 2026
                     </div>
                     <h2 class="h2 fw-bold text-white mb-2" style="line-height: 1.25;">
                       Gerbang Masuk Utama Khusus Tamu &amp; Orang Tua Wisudawan
                     </h2>
-                    <p class="text-white text-opacity-75 small mb-3" style="max-width: 580px; line-height: 1.6;">
+                    <p class="text-white text-opacity-90 small mb-3" style="max-width: 580px; line-height: 1.6;">
                       Akses kendaraan melalui Gerbang Depan Jl. Mastrip difokuskan untuk tamu VIP dan keluarga wisudawan; civitas akademika dialihkan melalui Gerbang Timur.
                     </p>
                     <span class="btn btn-light rounded-pill px-4 py-2 fw-bold small d-inline-flex align-items-center gap-2 text-navy">
@@ -272,56 +241,55 @@
             </a>
           </div>
 
-          <!-- Right Dark Navy Panel: Info Barang Hilang & Temuan Terbaru -->
+          <!-- Right Clean White Panel: Info Barang Hilang & Temuan Terbaru -->
           <div class="col-lg-4">
-            <div class="rounded-4 p-4 h-100 text-white shadow-sm d-flex flex-column justify-content-between" style="background: #031735;">
+            <div class="bg-white border rounded-4 p-4 h-100 shadow-sm d-flex flex-column justify-content-between">
               <div>
-                <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary border-opacity-25">
-                  <h3 class="h6 fw-bold text-white mb-0 d-flex align-items-center gap-2">
-                    <iconify-icon icon="lucide:package-search" class="text-info"></iconify-icon>
+                <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom">
+                  <h3 class="h6 fw-bold text-navy mb-0">
                     <span>Barang Hilang &amp; Temuan</span>
                   </h3>
-                  <span class="small text-info fw-semibold" style="font-size: 0.75rem;">Terbaru</span>
+                  <span class="small text-primary fw-semibold" style="font-size: 0.75rem;">Terbaru</span>
                 </div>
 
                 <div class="d-flex flex-column gap-3">
-                  <a href="DetailBarangHilang.html" class="text-decoration-none text-white d-flex align-items-center justify-content-between pb-2 border-bottom border-secondary border-opacity-25">
+                  <a href="DetailBarangHilang.html" class="text-decoration-none d-flex align-items-center justify-content-between pb-2 border-bottom">
                     <div class="min-w-0 me-2">
-                      <div class="text-info" style="font-size: 0.7rem;">Parkir Barat Kampus 1</div>
-                      <div class="fw-semibold small text-truncate">Dompet Kulit Dunhill</div>
+                      <div class="text-muted" style="font-size: 0.72rem;">Parkir Barat Kampus 1</div>
+                      <div class="fw-bold text-navy small text-truncate">Dompet Kulit Dunhill</div>
                     </div>
-                    <span class="badge rounded-pill flex-shrink-0" style="background: rgba(220,38,38,0.22); color: #fca5a5; font-size: 0.7rem;">Dicari</span>
+                    <span class="badge rounded-pill bg-danger bg-opacity-10 text-danger flex-shrink-0" style="font-size: 0.7rem;">Dicari</span>
                   </a>
 
-                  <a href="barangTemukan.html" class="text-decoration-none text-white d-flex align-items-center justify-content-between pb-2 border-bottom border-secondary border-opacity-25">
+                  <a href="barangTemukan.html" class="text-decoration-none d-flex align-items-center justify-content-between pb-2 border-bottom">
                     <div class="min-w-0 me-2">
-                      <div class="text-info" style="font-size: 0.7rem;">Posko Satpam 1</div>
-                      <div class="fw-semibold small text-truncate">Earphone Wireless Putih</div>
+                      <div class="text-muted" style="font-size: 0.72rem;">Posko Satpam 1</div>
+                      <div class="fw-bold text-navy small text-truncate">Earphone Wireless Putih</div>
                     </div>
-                    <span class="badge rounded-pill flex-shrink-0" style="background: rgba(34,197,94,0.22); color: #86efac; font-size: 0.7rem;">Diamankan</span>
+                    <span class="badge rounded-pill bg-success bg-opacity-10 text-success flex-shrink-0" style="font-size: 0.7rem;">Diamankan</span>
                   </a>
 
-                  <a href="barangHilang.html" class="text-decoration-none text-white d-flex align-items-center justify-content-between pb-2 border-bottom border-secondary border-opacity-25">
+                  <a href="barangHilang.html" class="text-decoration-none d-flex align-items-center justify-content-between pb-2 border-bottom">
                     <div class="min-w-0 me-2">
-                      <div class="text-info" style="font-size: 0.7rem;">Gedung TI Lantai 2</div>
-                      <div class="fw-semibold small text-truncate">Kunci Motor Honda Vario</div>
+                      <div class="text-muted" style="font-size: 0.72rem;">Gedung TI Lantai 2</div>
+                      <div class="fw-bold text-navy small text-truncate">Kunci Motor Honda Vario</div>
                     </div>
-                    <span class="badge rounded-pill flex-shrink-0" style="background: rgba(220,38,38,0.22); color: #fca5a5; font-size: 0.7rem;">Dicari</span>
+                    <span class="badge rounded-pill bg-danger bg-opacity-10 text-danger flex-shrink-0" style="font-size: 0.7rem;">Dicari</span>
                   </a>
 
-                  <a href="barangTemukan.html" class="text-decoration-none text-white d-flex align-items-center justify-content-between">
+                  <a href="barangTemukan.html" class="text-decoration-none d-flex align-items-center justify-content-between">
                     <div class="min-w-0 me-2">
-                      <div class="text-info" style="font-size: 0.7rem;">Kantin Pusat Polije</div>
-                      <div class="fw-semibold small text-truncate">Kartu Tanda Mahasiswa (KTM)</div>
+                      <div class="text-muted" style="font-size: 0.72rem;">Kantin Pusat Polije</div>
+                      <div class="fw-bold text-navy small text-truncate">Kartu Tanda Mahasiswa (KTM)</div>
                     </div>
-                    <span class="badge rounded-pill flex-shrink-0" style="background: rgba(34,197,94,0.22); color: #86efac; font-size: 0.7rem;">Diamankan</span>
+                    <span class="badge rounded-pill bg-success bg-opacity-10 text-success flex-shrink-0" style="font-size: 0.7rem;">Diamankan</span>
                   </a>
                 </div>
               </div>
 
-              <div class="pt-3 mt-3 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
-                <small class="text-white-50" style="font-size: 0.74rem;">Cek seluruh daftar barang</small>
-                <a href="semuaBarang.html" class="small text-info fw-semibold text-decoration-none">Lihat Semua &rarr;</a>
+              <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between">
+                <small class="text-muted" style="font-size: 0.74rem;">Cek seluruh daftar barang</small>
+                <a href="semuaBarang.html" class="small text-primary fw-bold text-decoration-none">Lihat Semua &rarr;</a>
               </div>
             </div>
           </div>
@@ -342,9 +310,6 @@
                   <div class="position-relative" style="height: 190px; overflow: hidden;">
                     <img src="../img/paraSatpam.webp" alt="Jalan Gedung Teknik Ditutup Sementara"
                       class="w-100 h-100" style="object-fit: cover;" />
-                    <div class="position-absolute top-0 start-0 p-3">
-                      <span class="badge rounded-pill px-2 py-1" style="background: #ea580c;">Penutupan Jalan</span>
-                    </div>
                   </div>
                   <div class="card-body p-4 d-flex flex-column justify-content-between">
                     <div>
@@ -376,9 +341,6 @@
                   <div class="position-relative" style="height: 190px; overflow: hidden;">
                     <img src="../img/alur-pemantauan-status.webp" alt="Jaga Barang Bawaanmu Saat Konser Inagurasi Kampus"
                       class="w-100 h-100" style="object-fit: cover;" />
-                    <div class="position-absolute top-0 start-0 p-3">
-                      <span class="badge rounded-pill px-2 py-1" style="background: #0284c7;">Himbauan Keamanan</span>
-                    </div>
                   </div>
                   <div class="card-body p-4 d-flex flex-column justify-content-between">
                     <div>
@@ -410,9 +372,6 @@
                   <div class="position-relative" style="height: 190px; overflow: hidden;">
                     <img src="../img/mencari-barang-1.webp" alt="CCTV Nonaktif Sementara di Gedung Teknologi Informasi"
                       class="w-100 h-100" style="object-fit: cover;" />
-                    <div class="position-absolute top-0 start-0 p-3">
-                      <span class="badge rounded-pill px-2 py-1" style="background: #d97706;">Gangguan Fasilitas</span>
-                    </div>
                   </div>
                   <div class="card-body p-4 d-flex flex-column justify-content-between">
                     <div>
@@ -444,9 +403,6 @@
                   <div class="position-relative" style="height: 190px; overflow: hidden;">
                     <img src="../img/earphone-putih.webp" alt="Pemeriksaan Kelengkapan STNK &amp; Helm Standar SNI"
                       class="w-100 h-100" style="object-fit: cover;" />
-                    <div class="position-absolute top-0 start-0 p-3">
-                      <span class="badge rounded-pill px-2 py-1" style="background: #7c3aed;">Operasi Ketertiban</span>
-                    </div>
                   </div>
                   <div class="card-body p-4 d-flex flex-column justify-content-between">
                     <div>
@@ -478,9 +434,6 @@
                   <div class="position-relative" style="height: 190px; overflow: hidden;">
                     <img src="../img/alur-verifikasi-posko.webp" alt="Penguncian Akses Gedung Kuliah &amp; Patroli Jam Malam"
                       class="w-100 h-100" style="object-fit: cover;" />
-                    <div class="position-absolute top-0 start-0 p-3">
-                      <span class="badge rounded-pill px-2 py-1" style="background: #0f172a;">Jam Operasional</span>
-                    </div>
                   </div>
                   <div class="card-body p-4 d-flex flex-column justify-content-between">
                     <div>
@@ -651,15 +604,8 @@
     let searchQuery = '';
 
     function updateCounts() {
-      const uniqueByCategory = (cat) => new Set(
-        cards.filter(c => !cat || c.dataset.category === cat).map(c => c.dataset.id)
-      ).size;
-
-      document.getElementById('hero-total-count').textContent = uniqueByCategory(null);
-      document.getElementById('count-all').textContent = uniqueByCategory(null);
-      document.getElementById('count-lalu-lintas').textContent = uniqueByCategory('lalu-lintas');
-      document.getElementById('count-keamanan').textContent = uniqueByCategory('keamanan');
-      document.getElementById('count-fasilitas').textContent = uniqueByCategory('fasilitas');
+      const uniqueCount = new Set(cards.map(c => c.dataset.id)).size;
+      document.getElementById('hero-total-count').textContent = uniqueCount;
     }
 
     function applyFilters() {
