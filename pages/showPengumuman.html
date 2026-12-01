@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Pengumuman &amp; Berita - Polije Siaga</title>
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- AOS Animation -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Iconify Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.0/dist/iconify-icon.min.js"></script>
+
+  <!-- Base & Page CSS -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/detailPengumuman.css" />
+</head>
+
+<body class="announcement-page-body">
+
+  <!-- 1. Sticky Glass Navbar (Konsisten dengan Landing Page & Layanan) -->
+  <header class="custom-navbar scrolled">
+    <div class="container d-flex align-items-center justify-content-between">
+      <!-- Brand Logo -->
+      <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
+        <div>
+          <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
+          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Items -->
+      <nav class="d-none d-lg-flex align-items-center gap-1">
+        <a href="../index.html" class="nav-link">Beranda</a>
+
+        <!-- Dropdown Layanan -->
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            Layanan Keamanan
+          </a>
+          <ul class="dropdown-menu border-0 p-2">
+            <li>
+              <a class="dropdown-item-modern" href="barangHilang.html">
+                <div>
+                  <div class="fw-semibold text-white">Lapor Barang Hilang</div>
+                  <div class="small text-muted" style="font-size: 0.75rem;">Buat pengajuan pencarian barang</div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item-modern" href="barangTemukan.html">
+                <div>
+                  <div class="fw-semibold text-white">Lapor Barang Temuan</div>
+                  <div class="small text-muted" style="font-size: 0.75rem;">Serahkan barang ke posko satpam</div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <a href="../index.html#alur" class="nav-link">Alur Pelaporan</a>
+        <a href="detailPengumuman.html" class="nav-link active">Pengumuman</a>
+      </nav>
+
+      <!-- CTA & Mobile Trigger -->
+      <div class="d-flex align-items-center gap-3">
+        <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
+          <iconify-icon icon="lucide:phone-call"></iconify-icon>
+          <span>Posko 24 Jam</span>
+        </a>
+        <a href="semuaBarang.html" class="btn-modern-primary py-2 px-3 small">
+          <iconify-icon icon="lucide:search"></iconify-icon>
+          <span>Cari Barang</span>
+        </a>
+
+        <!-- Offcanvas Mobile Button -->
+        <button class="btn btn-outline-light d-lg-none p-2 border-0" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#mobileMenu" aria-controls="mobileMenu">
+          <iconify-icon icon="lucide:menu" class="fs-4"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
+  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
+    aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
+    <div class="offcanvas-header border-bottom border-secondary pb-3">
+      <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 38px; width: auto;" />
+        <div>
+          <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
+          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
+        </div>
+      </a>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body pt-3">
+      <ul class="navbar-nav gap-2">
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html">Beranda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold" href="barangHilang.html">Lapor Barang Hilang</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold" href="barangTemukan.html">Lapor Barang Temuan</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur" data-bs-dismiss="offcanvas">Alur Pelaporan</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white ps-0 fw-semibold active" href="detailPengumuman.html">Pengumuman</a>
+        </li>
+      </ul>
+      <div class="pt-4 border-top border-secondary">
+        <a href="../index.html#kontak" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold" data-bs-dismiss="offcanvas">
+          Hubungi Posko Satpam
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="py-5" style="margin-top: 84px; min-height: 75vh; background: #f8fafc;">
+    <div class="container">
+      <!-- Tombol Kembali -->
+      <div class="mb-4">
+        <a href="detailPengumuman.html" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 fw-semibold text-decoration-none">
+          <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+          <span>Kembali ke Daftar Pengumuman</span>
+        </a>
+      </div>
+
+      <!-- Card Utama Detail Pengumuman (Konsisten dengan DetailBarangHilang.html) -->
+      <div class="bg-white rounded-4 shadow-sm border p-4 p-lg-5" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4 g-lg-5 align-items-start">
+          <!-- Kolom Kiri: Foto & Info Arahan -->
+          <div class="col-lg-5">
+            <div class="position-relative rounded-4 overflow-hidden bg-light border" style="aspect-ratio: 4/3;">
+              <span id="detailPriorityBadge" class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 fw-semibold text-white" style="background: #dc2626; z-index: 2;">Berlaku Hari Ini</span>
+              <img id="detailImg" src="../img/paraSatpam.webp" alt="Ilustrasi Pengumuman" class="w-100 h-100 object-fit-cover" />
+            </div>
+
+            <!-- Info Keamanan / Arahan Singkat -->
+            <div class="mt-3 p-3 rounded-3 bg-light border d-flex align-items-start gap-3">
+              <iconify-icon icon="lucide:shield-check" class="text-navy fs-4 flex-shrink-0 mt-1"></iconify-icon>
+              <div class="small text-muted">
+                <strong class="text-navy d-block mb-1">Arahan Lapangan Posko</strong>
+                <span id="detailRute">Gerbang Utama Jl. Mastrip difokuskan untuk drop-off tamu VIP dan orang tua wisudawan.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Rincian & Aksi -->
+          <div class="col-lg-7">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span id="detailKategori" class="badge-soft-primary">Pengalihan Akses</span>
+                <span id="detailImpactBadge" class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-2 fw-semibold">
+                  <iconify-icon icon="lucide:info" class="me-1"></iconify-icon>
+                  <span id="detailImpact">Pengalihan Wajib</span>
+                </span>
+              </div>
+              <span id="detailDateTop" class="text-muted small fw-semibold">26 November 2026</span>
+            </div>
+
+            <h1 id="detailTitle" class="h2 fw-bold text-navy mb-3">
+              Gerbang Masuk Utama Khusus Tamu &amp; Orang Tua Wisudawan
+            </h1>
+
+            <div id="detailContent" class="text-muted mb-4" style="line-height: 1.75;"></div>
+
+            <!-- Grid Informasi Metadata 2x2 -->
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                  <div class="text-muted small mb-1 d-flex align-items-center gap-1">
+                    <iconify-icon icon="lucide:map-pin" class="text-navy"></iconify-icon>
+                    <span>Area Terdampak</span>
+                  </div>
+                  <div id="detailLocation" class="fw-bold text-navy">Gerbang Utama Mastrip</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                  <div class="text-muted small mb-1 d-flex align-items-center gap-1">
+                    <iconify-icon icon="lucide:clock" class="text-navy"></iconify-icon>
+                    <span>Waktu Berlaku</span>
+                  </div>
+                  <div id="detailTime" class="fw-bold text-navy">06:00 – 16:00 WIB</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                  <div class="text-muted small mb-1 d-flex align-items-center gap-1">
+                    <iconify-icon icon="lucide:user-check" class="text-navy"></iconify-icon>
+                    <span>Penanggung Jawab</span>
+                  </div>
+                  <div id="detailAuthor" class="fw-bold text-navy">Posko Satpam 1</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                  <div class="text-muted small mb-1 d-flex align-items-center gap-1">
+                    <iconify-icon icon="lucide:phone" class="text-navy"></iconify-icon>
+                    <span>Kontak Posko 24 Jam</span>
+                  </div>
+                  <div class="fw-bold text-navy">+62 812-3456-7890</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tombol Aksi Konsisten -->
+            <div class="d-flex flex-wrap align-items-center gap-2 pt-2">
+              <a id="waPoskoBtn" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="btn rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm" style="background: #031735; color: #ffffff; border: 1.5px solid #031735;">
+                <iconify-icon icon="lucide:message-circle" class="fs-5"></iconify-icon>
+                <span>Hubungi Posko</span>
+              </a>
+              <button type="button" id="copyLinkBtn" class="btn rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2" style="background: #f8fafc; color: #031735; border: 1.5px solid #cbd5e1;">
+                <iconify-icon icon="lucide:share-2" class="fs-5"></iconify-icon>
+                <span>Salin Link</span>
+              </button>
+              <a href="detailPengumuman.html" class="btn rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2" style="background: #ffffff; color: #031735; border: 1.5px solid #031735;">
+                <iconify-icon icon="lucide:newspaper" class="fs-5"></iconify-icon>
+                <span>Pengumuman Lainnya</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Feedback -->
+  <div class="ps-toast-wrap" aria-live="polite" aria-atomic="true">
+    <div class="ps-toast" id="psToast">
+      <iconify-icon icon="lucide:check-circle-2" class="text-info fs-5"></iconify-icon>
+      <span id="psToastText">Berhasil disalin</span>
+    </div>
+  </div>
+
+  <!-- Footer Konsisten Sesuai Landing Page -->
+  <footer class="footer-executive position-relative">
+    <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
+      <iconify-icon icon="lucide:arrow-up"></iconify-icon>
+    </a>
+
+    <div class="container pt-5 pb-4">
+      <div class="row g-4 pb-5">
+        <div class="col-lg-3 col-md-6">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 44px; width: auto;" />
+            <div>
+              <h5 class="text-white fw-bold mb-0">Polije Siaga</h5>
+              <small class="fw-semibold" style="font-size: 0.75rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
+            </div>
+          </div>
+          <p class="small text-light text-opacity-75 mb-0" style="line-height: 1.6;">
+            Sistem informasi keamanan dan pengelolaan barang hilang/temuan resmi Politeknik Negeri Jember yang transparan dan sigap 24 jam.
+          </p>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h6 class="text-white fw-bold mb-3">Jelajahi</h6>
+          <ul class="footer-nav-list">
+            <li><a href="../index.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Beranda</a></li>
+            <li><a href="../index.html#layanan"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Layanan</a></li>
+            <li><a href="../index.html#alur"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Alur Prosedur</a></li>
+            <li><a href="../index.html#kontak"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h6 class="text-white fw-bold mb-3">Informasi</h6>
+          <ul class="footer-nav-list">
+            <li><a href="../index.html#statistik"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Statistik</a></li>
+            <li><a href="detailPengumuman.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Pengumuman</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h6 class="text-white fw-bold mb-3">Layanan Utama</h6>
+          <ul class="footer-nav-list">
+            <li><a href="barangHilang.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Lapor Hilang</a></li>
+            <li><a href="barangTemukan.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Lapor Temuan</a></li>
+            <li><a href="../index.html#alur"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Verifikasi &amp; Klaim</a></li>
+            <li><a href="../index.html#kontak"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Panggilan Darurat</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h6 class="text-white fw-bold mb-3">Kontak Posko</h6>
+          <ul class="footer-contact-list">
+            <li><iconify-icon icon="lucide:map-pin"></iconify-icon><span>Jl. Mastrip PO Box 164, Sumbersari, Jember</span></li>
+            <li><iconify-icon icon="lucide:phone"></iconify-icon><span>+62 812-3456-7890</span></li>
+            <li><iconify-icon icon="lucide:mail"></iconify-icon><span>security@polije.ac.id</span></li>
+            <li><iconify-icon icon="lucide:clock"></iconify-icon><span>Siaga 24 Jam Non-Stop</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="container text-center">
+        <p class="mb-0 small text-light text-opacity-50">
+          &copy; 2026 Politeknik Negeri Jember &bull; Polije Siaga. Hak cipta dilindungi undang-undang.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap & AOS Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    AOS.init({ duration: 700, once: true, offset: 40, easing: 'ease-out-cubic' });
+
+    const navbar = document.querySelector('.custom-navbar');
+    if (navbar) {
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 20);
+      });
+    }
+
+    const ANNOUNCEMENTS = [
+      {
+        id: "wisuda",
+        category: "lalu-lintas",
+        categoryLabel: "Pengalihan Akses",
+        priority: "Berlaku Hari Ini",
+        badgeBg: "#dc2626",
+        title: "Gerbang Masuk Utama Khusus Tamu & Orang Tua Wisudawan",
+        excerpt: "Akses kendaraan melalui Gerbang Depan Jl. Mastrip difokuskan untuk tamu VIP dan keluarga wisudawan; civitas dialihkan via Gerbang Timur.",
+        date: "26 November 2026",
+        time: "06:00 – 16:00 WIB",
+        author: "Posko Satpam 1 (Gerbang Utama)",
+        location: "Gerbang Utama Mastrip",
+        impact: "Pengalihan Wajib",
+        img: "../img/gerbang-utama-wisuda.webp",
+        rute: "Gerbang Utama Jl. Mastrip difokuskan untuk drop-off tamu VIP dan orang tua wisudawan. Mahasiswa, dosen, dan staf diarahkan masuk melalui Gerbang Timur (Area Parkir Terpadu).",
+        content: `
+          <p>Diberitahukan kepada seluruh civitas akademika Politeknik Negeri Jember, sehubungan dengan diselenggarakannya prosesi <strong>Wisuda Periode Semester Ganjil</strong>, diberlakukan rekayasa lalu lintas dan pengalihan gerbang masuk kampus.</p>
+          <p>Akses kendaraan roda dua maupun roda empat melalui Gerbang Depan (Jl. Mastrip) ditutup sementara untuk aktivitas reguler demi mengurai kepadatan serta memberi kenyamanan bagi keluarga wisudawan.</p>
+          <p>Petugas Satuan Pengamanan (Satpam) bersiaga di seluruh persimpangan utama kampus untuk memandu laju kendaraan. Harap selalu membawa KTM atau kartu identitas pegawai selama kegiatan berlangsung.</p>
+        `,
+        nodes: [
+          {
+            name: "Gerbang Utama Mastrip",
+            status: "VIP & Orang Tua",
+            detail: "Hanya melayani drop-off undangan wisuda dan tamu VIP. Dilarang parkir di bahu jalan depan gerbang agar antrean tidak meluber ke Jl. Mastrip."
+          },
+          {
+            name: "Gerbang Timur (Parkir Terpadu)",
+            status: "Akses Civitas",
+            detail: "Jalur masuk & keluar resmi bagi mahasiswa, dosen, dan staf Polije. Area parkir terpadu menampung hingga 600 kendaraan roda dua."
+          },
+          {
+            name: "Posko Satpam 1",
+            status: "Koordinasi Pusat",
+            detail: "Pusat informasi tamu, penukaran kartu akses sementara, serta penanganan darurat medis dan barang tertinggal selama prosesi wisuda."
+          }
+        ],
+        checklist: [
+          "Siapkan KTM / ID Card Pegawai sebelum memasuki gerbang alternatif",
+          "Gunakan Gerbang Timur menuju Area Parkir Terpadu",
+          "Pastikan kendaraan terkunci stang & tidak meninggalkan helm tanpa pengaman"
+        ]
+      },
+      {
+        id: "bazar",
+        category: "lalu-lintas",
+        categoryLabel: "Pengalihan Parkir",
+        priority: "3 Hari Berlaku",
+        badgeBg: "#ea580c",
+        title: "Bazar Gedung Teknik: Parkiran Dipindah ke Gedung Pascasarjana",
+        excerpt: "Sehubungan dengan adanya bazar di area Gedung Teknik, seluruh parkiran kendaraan sementara dipindahkan ke Gedung Pascasarjana.",
+        date: "26 – 28 November 2026",
+        time: "07:00 – 21:00 WIB",
+        author: "Posko Satpam 2",
+        location: "Gedung Pascasarjana",
+        impact: "Parkir Dialihkan",
+        img: "../img/parkir-pascasarjana-bazar.webp",
+        rute: "Ruas jalan lingkar gedung teknik ditutup total untuk stand pameran & bazar kewirausahaan mahasiswa. Seluruh parkir roda 2 dan roda 4 dialihkan ke kantong parkir Gedung Pascasarjana.",
+        content: `
+          <p>Sehubungan dengan pelaksanaan agenda tahunan <strong>Bazar Kreatif &amp; Kewirausahaan Mahasiswa Teknik</strong>, jalur penghubung menuju Gedung Teknik tidak dapat dilalui kendaraan bermotor selama tiga hari pelaksanaan acara.</p>
+          <p>Pengunjung maupun peserta pameran dipersilakan memarkir kendaraan pada kantong parkir <strong>Gedung Pascasarjana</strong>. Petugas pengamanan akan membantu mengatur alur keluar-masuk agar tetap tertib dan aman.</p>
+          <p>Hindari meninggalkan barang berharga di dasbor maupun bagasi motor saat menikmati area bazar yang ramai.</p>
+        `,
+        nodes: [
+          {
+            name: "Lingkar Gedung Teknik",
+            status: "Ditutup Total",
+            detail: "Steril dari kendaraan bermotor pukul 07:00 – 21:00 WIB untuk deretan stan pameran dan jalur pejalan kaki."
+          },
+          {
+            name: "Parkir Gedung Pascasarjana",
+            status: "Kantong Parkir",
+            detail: "Dialokasikan sebagai lokasi parkir resmi bagi pengunjung bazar dan mahasiswa jurusan teknik."
+          },
+          {
+            name: "Posko Satpam 2",
+            status: "Pengawasan Area",
+            detail: "Petugas berpatroli setiap 20 menit di zona bazar dan area parkir pengalihan."
+          }
+        ],
+        checklist: [
+          "Parkirkan kendaraan di area Gedung Pascasarjana",
+          "Simpan barang berharga di tas pribadi, jangan di jok motor",
+          "Ikuti rambu pembatas dan arahan petugas Posko 2"
+        ]
+      },
+      {
+        id: "parkir",
+        category: "keamanan",
+        categoryLabel: "Himbauan Keamanan",
+        priority: "Malam Ini",
+        badgeBg: "#0284c7",
+        title: "Jaga Barang Bawaanmu Saat Konser Inagurasi Kampus",
+        excerpt: "Tingkatkan kewaspadaan terhadap ponsel, dompet, dan kunci kendaraan di tengah keramaian lapangan terbuka malam ini.",
+        date: "26 November 2026",
+        time: "18:00 – Selesai",
+        author: "Posko Satpam Utama & Panitia Inagurasi",
+        location: "Lapangan Terbuka Kampus Polije",
+        impact: "Pengawasan Ketat",
+        img: "../img/konser-inagurasi.webp",
+        rute: "Posko Satpam darurat didirikan di sisi barat panggung inagurasi untuk penitipan darurat dan penanganan cepat barang hilang/tercecer.",
+        content: `
+          <p>Dalam rangka memeriahkan malam <strong>Konser Inagurasi Mahasiswa Baru</strong> di lapangan terbuka kampus Politeknik Negeri Jember, kami menghimbau seluruh penonton untuk ekstra waspada terhadap barang bawaan pribadi.</p>
+          <p>Di tengah padatnya kerumunan penonton, barang kecil seperti <em>smartphone</em>, dompet, kunci motor, dan kartu identitas berisiko tinggi terjatuh atau berpindah tangan tanpa disadari.</p>
+          <p>Jika menemukan atau kehilangan barang selama acara, segera laporkan ke <strong>Posko Satpam Siaga</strong> di sisi barat panggung.</p>
+        `,
+        nodes: [
+          {
+            name: "Lapangan Terbuka",
+            status: "Zona Padat",
+            detail: "Area konser utama dengan kepadatan tinggi. Jaga tas di bagian depan tubuh dan tetap bersama rombongan."
+          },
+          {
+            name: "Posko Barat Panggung",
+            status: "Posko Darurat",
+            detail: "Melayani laporan cepat kehilangan, penyerahan barang temuan, dan pertolongan pertama."
+          }
+        ],
+        checklist: [
+          "Taruh ponsel & dompet di tas depan (jangan di saku belakang)",
+          "Foto atau catat lokasi parkir kendaraan sebelum masuk lapangan",
+          "Simpan nomor posko siaga (+62 812-3456-7890) untuk laporan cepat"
+        ]
+      },
+      {
+        id: "cctv",
+        category: "fasilitas",
+        categoryLabel: "Gangguan Fasilitas",
+        priority: "Perlu Perhatian",
+        badgeBg: "#d97706",
+        title: "CCTV Nonaktif Sementara di Gedung Teknologi Informasi",
+        excerpt: "Kamera pengawas Gedung TI sedang dalam perbaikan teknis. Frekuensi patroli fisik satpam diperketat 24 jam.",
+        date: "26 November 2026",
+        time: "Mulai 07:00 WIB – Selesai",
+        author: "Posko Keamanan Gedung TI",
+        location: "Gedung Teknologi Informasi",
+        impact: "Patroli Diperketat",
+        img: "../img/cctv-gedung-ti.webp",
+        rute: "Patroli fisik satpam diperketat di koridor, laboratorium, dan area parkir Gedung TI selama proses perbaikan kamera pengawas berlangsung.",
+        content: `
+          <p>Kami informasikan bahwa beberapa unit kamera CCTV di lingkungan <strong>Gedung Teknologi Informasi</strong> Politeknik Negeri Jember saat ini mengalami gangguan jaringan dan belum merekam secara optimal.</p>
+          <p>Menyikapi kondisi ini, pihak keamanan kampus telah meningkatkan frekuensi patroli fisik oleh petugas jaga yang berkeliling secara berkala di koridor, ruang laboratorium, dan area parkir sekitar Gedung TI.</p>
+        `,
+        nodes: [
+          {
+            name: "Koridor & Lab Gedung TI",
+            status: "CCTV Perbaikan",
+            detail: "Jangan tinggalkan tas atau laptop di meja koridor maupun ruang kelas saat ditinggal keluar sebentar."
+          },
+          {
+            name: "Posko Keamanan TI",
+            status: "Siaga Lapor",
+            detail: "Segera lapor ke petugas meja posko lantai dasar bila melihat aktivitas mencurigakan."
+          }
+        ],
+        checklist: [
+          "Selalu bawa laptop dan barang berharga saat keluar ruang lab",
+          "Kunci loker atau kendaraan dengan pengaman tambahan",
+          "Laporkan segera aktivitas mencurigakan ke Posko Gedung TI"
+        ]
+      },
+      {
+        id: "razia",
+        category: "keamanan",
+        categoryLabel: "Operasi Ketertiban",
+        priority: "Pemeriksaan Rutin",
+        badgeBg: "#7c3aed",
+        title: "Pemeriksaan Kelengkapan STNK & Helm Standar SNI",
+        excerpt: "Operasi tertib berkendara rutin dilaksanakan di Gate 1, 2, dan 3 pada jam sibuk masuk dan pulang kuliah.",
+        date: "Pemeriksaan Rutin",
+        time: "Setiap Jam Masuk Kampus",
+        author: "Divisi Ketertiban Kampus",
+        location: "Gate 1, 2, dan 3 Polije",
+        impact: "Wajib Bawa STNK",
+        img: "../img/pemeriksaan-stnk.webp",
+        rute: "Pemeriksaan acak dilakukan di gerbang masuk. Harap selalu menyiapkan STNK asli/fotokopi legal, helm berstandar SNI, dan kartu identitas mahasiswa (KTM).",
+        content: `
+          <p>Guna menciptakan budaya tertib berlalu lintas sekaligus memastikan keabsahan kepemilikan kendaraan di lingkungan Politeknik Negeri Jember, petugas satpam menyelenggarakan pemeriksaan rutin kelengkapan surat kendaraan (STNK) dan penggunaan helm berstandar SNI.</p>
+        `,
+        nodes: [
+          {
+            name: "Gate 1 (Jl. Mastrip)",
+            status: "Pemeriksaan Acak",
+            detail: "Pemeriksaan difokuskan pada pukul 07:00 – 08:30 WIB saat arus masuk perkuliahan pagi."
+          },
+          {
+            name: "Posko 1 Verifikasi",
+            status: "Pendataan",
+            detail: "Tempat verifikasi KTM dan surat kendaraan bagi pengendara yang lupa membawa STNK."
+          }
+        ],
+        checklist: [
+          "Pastikan STNK kendaraan ada di dompet atau tas sebelum berangkat",
+          "Gunakan helm SNI terkunci dengan benar (pengendara & pembonceng)"
+        ]
+      },
+      {
+        id: "malam",
+        category: "fasilitas",
+        categoryLabel: "Jam Operasional",
+        priority: "Mulai 21:00 WIB",
+        badgeBg: "#0f172a",
+        title: "Penguncian Akses Gedung Kuliah & Patroli Jam Malam",
+        excerpt: "Seluruh gedung perkuliahan dikunci pukul 21:00 WIB. Kegiatan mahasiswa malam wajib melapor izin lembur ke Posko Pusat.",
+        date: "Berlaku Setiap Hari",
+        time: "21:00 – 05:30 WIB",
+        author: "Regu Patroli Malam Polije",
+        location: "Seluruh Gedung Kuliah Kampus",
+        impact: "Izin Kegiatan Malam",
+        img: "../img/penguncian-akses-malam.webp",
+        rute: "Akses kampus malam hari hanya dibuka melalui Gerbang Utama Mastrip dengan pencatatan identitas di Posko 1.",
+        content: `
+          <p>Untuk menjaga keamanan aset kampus dan keselamatan mahasiswa yang beraktivitas hingga malam hari, seluruh gedung perkuliahan dan laboratorium mulai dikunci secara bertahap pada pukul <strong>21:00 WIB</strong>.</p>
+          <p>Organisasi mahasiswa atau tim proyek yang memiliki agenda lembur di atas pukul 21:00 WIB wajib menyerahkan surat izin kegiatan atau melapor langsung ke <strong>Posko Satpam 1</strong> sebelum pukul 20:30 WIB.</p>
+        `,
+        nodes: [
+          {
+            name: "Gerbang Utama (24 Jam)",
+            status: "Akses Tunggal Malam",
+            detail: "Gerbang Timur dan gerbang samping ditutup pukul 21:00 WIB. Akses keluar-masuk malam terpusat di Gerbang Utama."
+          },
+          {
+            name: "Posko Pusat Siaga",
+            status: "Izin Lembur",
+            detail: "Pendataan penanggung jawab kegiatan malam beserta estimasi jam selesai aktivitas."
+          }
+        ],
+        checklist: [
+          "Laporkan agenda kegiatan malam ke Posko 1 sebelum 20:30 WIB",
+          "Gunakan Gerbang Utama saat pulang di atas pukul 21:00 WIB"
+        ]
+      },
+      {
+        id: "soetrisno",
+        category: "lalu-lintas",
+        categoryLabel: "Himbauan Lalu Lintas",
+        priority: "Akhir Pekan Ini",
+        badgeBg: "#d97706",
+        title: "Hati-Hati Melintasi Area Gedung Soetrisno Widjaja",
+        excerpt: "Gedung digunakan untuk acara pernikahan sehingga banyak pejalan kaki melintas dan parkiran dekat lapangan basket penuh.",
+        date: "Akhir Pekan Ini",
+        time: "08:00 – 17:00 WIB",
+        author: "Posko Satpam Utama",
+        location: "Gedung Soetrisno Widjaja & Lapangan Basket",
+        impact: "Kepadatan Area",
+        img: "../img/gedung-soetrisno-widjaja.webp",
+        rute: "Kurangi kecepatan saat melintasi area Gedung Soetrisno Widjaja karena banyaknya tamu undangan yang menyeberang, dan gunakan kantong parkir alternatif karena area parkir dekat lapangan basket dalam kondisi penuh.",
+        content: `
+          <p>Diberitahukan kepada seluruh civitas akademika dan pengguna jalan di lingkungan Politeknik Negeri Jember agar lebih berhati-hati saat melintasi kawasan <strong>Gedung Serba Guna Soetrisno Widjaja</strong>.</p>
+          <p>Saat ini gedung tersebut sedang digunakan untuk acara resepsi pernikahan, sehingga arus pejalan kaki dan tamu undangan yang menyeberang cukup padat. Selain itu, area parkir di sekitar <strong>lapangan basket</strong> terpantau penuh.</p>
+          <p>Pengendara diharapkan menurunkan kecepatan, mengutamakan keselamatan pejalan kaki, serta mengikuti arahan petugas keamanan di lokasi.</p>
+        `
+      },
+      {
+        id: "peternakan",
+        category: "keamanan",
+        categoryLabel: "Himbauan Keamanan",
+        priority: "Berlaku Harian",
+        badgeBg: "#0284c7",
+        title: "Waspada Keamanan Parkir & Barang di Jurusan Peternakan",
+        excerpt: "Mahasiswa dihimbau mengunci ganda kendaraan, tidak meninggalkan helm atau tas tanpa pengawasan, terutama saat kegiatan sore hingga malam.",
+        date: "Himbauan Keamanan",
+        time: "07:00 – 21:00 WIB",
+        author: "Posko Keamanan Kampus",
+        location: "Gedung Jurusan Peternakan",
+        impact: "Kewaspadaan Mandiri",
+        img: "../img/gedung-peternakan.webp",
+        rute: "Pastikan kendaraan terkunci stang dan gunakan kunci ganda saat parkir di area Gedung Jurusan Peternakan. Jangan tinggalkan barang berharga di jok motor atau ruang kelas yang kosong.",
+        content: `
+          <p>Dalam rangka menjaga kondusivitas dan keamanan barang milik mahasiswa maupun staf di lingkungan <strong>Gedung Jurusan Peternakan</strong> Politeknik Negeri Jember, pihak keamanan kampus menyampaikan himbauan kewaspadaan mandiri.</p>
+          <p>Seluruh civitas akademika dihimbau untuk selalu mengunci ganda kendaraan yang terparkir, mengamankan helm dengan pengunci, serta tidak meninggalkan laptop, tas, maupun barang berharga lainnya di area koridor atau ruang kuliah tanpa pengawasan.</p>
+          <p>Apabila melihat aktivitas mencurigakan atau kehilangan barang di sekitar gedung, segera laporkan ke petugas patroli atau hubungi <strong>Posko Satpam 24 Jam</strong>.</p>
+        `
+      }
+    ];
+
+    function renderArticle(id) {
+      const idx = ANNOUNCEMENTS.findIndex(a => a.id === id);
+      const activeIdx = idx === -1 ? 0 : idx;
+      const item = ANNOUNCEMENTS[activeIdx];
+
+      document.title = `${item.title} - Polije Siaga`;
+      document.getElementById('detailImg').src = item.img;
+      document.getElementById('detailImg').alt = item.title;
+
+      const prioBadge = document.getElementById('detailPriorityBadge');
+      prioBadge.textContent = item.priority;
+      prioBadge.style.background = item.badgeBg;
+
+      document.getElementById('detailKategori').textContent = item.categoryLabel;
+      document.getElementById('detailImpact').textContent = item.impact;
+      document.getElementById('detailDateTop').textContent = item.date;
+      document.getElementById('detailTitle').textContent = item.title;
+      document.getElementById('detailContent').innerHTML = item.content;
+      document.getElementById('detailRute').textContent = item.rute;
+      document.getElementById('detailLocation').textContent = item.location;
+      document.getElementById('detailTime').textContent = item.time;
+      document.getElementById('detailAuthor').textContent = item.author;
+
+      const waBtn = document.getElementById('waPoskoBtn');
+      if (waBtn) {
+        waBtn.href = `https://wa.me/6281234567890?text=${encodeURIComponent('Halo Posko Polije Siaga, saya ingin bertanya terkait pengumuman: ' + item.title)}`;
+      }
+    }
+
+    const copyBtn = document.getElementById('copyLinkBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.innerHTML = '<iconify-icon icon="lucide:check" class="fs-5"></iconify-icon><span>Tersalin!</span>';
+          setTimeout(() => {
+            copyBtn.innerHTML = '<iconify-icon icon="lucide:share-2" class="fs-5"></iconify-icon><span>Salin Link</span>';
+          }, 2000);
+        } catch (_) {}
+      });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    renderArticle(params.get('id') || 'wisuda');
+  </script>
+</body>
+
+</html>

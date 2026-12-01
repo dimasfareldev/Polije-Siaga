@@ -29,7 +29,7 @@
 
 <body class="bg-light">
   <!-- 1. Sticky Glass Navbar -->
-  <header class="custom-navbar">
+    <header class="custom-navbar">
     <div class="container d-flex align-items-center justify-content-between">
       <!-- Brand Logo -->
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
@@ -44,6 +44,7 @@
       <nav class="d-none d-lg-flex align-items-center gap-1">
         <a href="../index.html" class="nav-link">Beranda</a>
 
+        <!-- Dropdown Layanan -->
         <div class="nav-item dropdown">
           <a class="nav-link dropdown-toggle active d-flex align-items-center gap-1" href="#" role="button"
             data-bs-toggle="dropdown" aria-expanded="false">
@@ -70,10 +71,10 @@
         </div>
 
         <a href="../index.html#alur" class="nav-link">Alur Pelaporan</a>
-        <a href="../index.html#pengumuman" class="nav-link">Pengumuman</a>
+        <a href="detailPengumuman.html" class="nav-link">Pengumuman</a>
       </nav>
 
-      <!-- Desktop Action CTA -->
+      <!-- CTA and Mobile Trigger -->
       <div class="d-flex align-items-center gap-3">
         <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
@@ -84,32 +85,32 @@
           <span>Cari Barang</span>
         </a>
 
-        <!-- Mobile Hamburger Trigger -->
+        <!-- Offcanvas Mobile Button -->
         <button class="btn btn-outline-light d-lg-none p-2 border-0" type="button" data-bs-toggle="offcanvas"
-          data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
+          data-bs-target="#mobileMenu" aria-controls="mobileMenu">
           <iconify-icon icon="lucide:menu" class="fs-4"></iconify-icon>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Offcanvas Drawer -->
-  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="mobileSidebar"
-    style="background: #031735 !important; border-left: none !important; box-shadow: -15px 0 40px rgba(0, 0, 0, 0.45);">
-    <div class="offcanvas-header border-bottom border-secondary border-opacity-25 px-4 py-3">
-      <div class="d-flex align-items-center gap-3">
-        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
+  <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
+  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
+    aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
+    <div class="offcanvas-header border-bottom border-secondary pb-3">
+      <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+        <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 38px; width: auto;" />
         <div>
           <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
           <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
         </div>
-      </div>
+      </a>
       <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body p-4 d-flex flex-column justify-content-between">
-      <ul class="navbar-nav gap-2">
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
+      <ul class="nav flex-column gap-3 fs-5">
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html">Beranda</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html" data-bs-dismiss="offcanvas">Beranda</a>
         </li>
         <li class="nav-item">
           <a class="nav-link text-white ps-0 fw-semibold" href="barangHilang.html">Lapor Barang Hilang</a>
@@ -118,17 +119,14 @@
           <a class="nav-link text-white ps-0 fw-semibold" href="barangTemukan.html">Lapor Barang Temuan</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur">Alur Pelaporan</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur" data-bs-dismiss="offcanvas">Alur Pelaporan</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#pengumuman">Pengumuman</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="detailPengumuman.html">Pengumuman</a>
         </li>
       </ul>
       <div class="pt-4 border-top border-secondary">
-        <a href="formPenemuanBarang.html" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold mb-2">
-          Lapor Penemuan Barang
-        </a>
-        <a href="../index.html#kontak" class="btn btn-outline-light w-100 py-2 rounded-pill fw-semibold">
+        <a href="../index.html#kontak" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold" data-bs-dismiss="offcanvas">
           Hubungi Posko Satpam
         </a>
       </div>
@@ -138,7 +136,7 @@
   <main class="pb-5" style="padding-top: 110px;">
     <div class="container py-lg-3">
       <!-- Tombol Kembali -->
-      <div class="mb-4" data-aos="fade-up">
+      <div class="mb-4">
         <a href="barangTemukan.html" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 fw-semibold text-decoration-none">
           <iconify-icon icon="lucide:arrow-left"></iconify-icon>
           <span>Kembali ke Daftar Barang Temuan</span>
@@ -384,6 +382,19 @@
         });
       });
     }
+  
+    // Navbar Solid Background on Scroll (Konsisten dengan index.html)
+    const customNav = document.querySelector('.custom-navbar');
+    if (customNav) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          customNav.classList.add('scrolled');
+        } else {
+          customNav.classList.remove('scrolled');
+        }
+      });
+    }
+
   </script>
 </body>
 

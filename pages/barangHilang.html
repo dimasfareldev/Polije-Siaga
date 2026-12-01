@@ -36,7 +36,8 @@
         <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
         <div>
           <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
-          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
+          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan
+            Terpadu</small>
         </div>
       </a>
 
@@ -52,7 +53,7 @@
           </a>
           <ul class="dropdown-menu border-0 p-2">
             <li>
-              <a class="dropdown-item-modern active" href="barangHilang.html">
+              <a class="dropdown-item-modern" href="barangHilang.html">
                 <div>
                   <div class="fw-semibold text-white">Lapor Barang Hilang</div>
                   <div class="small text-muted" style="font-size: 0.75rem;">Buat pengajuan pencarian barang</div>
@@ -71,18 +72,18 @@
         </div>
 
         <a href="../index.html#alur" class="nav-link">Alur Pelaporan</a>
-        <a href="../index.html#pengumuman" class="nav-link">Pengumuman</a>
+        <a href="detailPengumuman.html" class="nav-link">Pengumuman</a>
       </nav>
 
-      <!-- CTA & Mobile Trigger -->
+      <!-- CTA and Mobile Trigger -->
       <div class="d-flex align-items-center gap-3">
         <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
           <span>Posko 24 Jam</span>
         </a>
-        <a href="formLaporanKehilangan.html" class="btn-modern-primary py-2 px-3 small">
-          <iconify-icon icon="lucide:plus-circle"></iconify-icon>
-          <span>Buat Laporan</span>
+        <a href="semuaBarang.html" class="btn-modern-primary py-2 px-3 small">
+          <iconify-icon icon="lucide:search"></iconify-icon>
+          <span>Cari Barang</span>
         </a>
 
         <!-- Offcanvas Mobile Button -->
@@ -95,13 +96,16 @@
   </header>
 
   <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
-  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
+  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
+    aria-labelledby="mobileMenuLabel"
+    style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
     <div class="offcanvas-header border-bottom border-secondary pb-3">
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
         <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 38px; width: auto;" />
         <div>
           <span class="d-block text-white fw-bold fs-5 lh-1 mb-1">Polije Siaga</span>
-          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan Terpadu</small>
+          <small class="d-block fw-semibold lh-1" style="font-size: 0.72rem; color: #1a5380;">Pusat Keamanan
+            Terpadu</small>
         </div>
       </a>
       <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -109,26 +113,25 @@
     <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
       <ul class="nav flex-column gap-3 fs-5">
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html">Beranda</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html" data-bs-dismiss="offcanvas">Beranda</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold text-primary" href="barangHilang.html">Lapor Barang Hilang</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="barangHilang.html">Lapor Barang Hilang</a>
         </li>
         <li class="nav-item">
           <a class="nav-link text-white ps-0 fw-semibold" href="barangTemukan.html">Lapor Barang Temuan</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur" data-bs-dismiss="offcanvas">Alur Pelaporan</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur" data-bs-dismiss="offcanvas">Alur
+            Pelaporan</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#pengumuman" data-bs-dismiss="offcanvas">Pengumuman</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="detailPengumuman.html">Pengumuman</a>
         </li>
       </ul>
       <div class="pt-4 border-top border-secondary">
-        <a href="formLaporanKehilangan.html" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold mb-2">
-          Buat Laporan Hilang
-        </a>
-        <a href="../index.html#kontak" class="btn btn-outline-light w-100 py-2 rounded-pill fw-semibold">
+        <a href="../index.html#kontak" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold"
+          data-bs-dismiss="offcanvas">
           Hubungi Posko Satpam
         </a>
       </div>
@@ -137,21 +140,34 @@
 
   <main>
     <!-- Hero Banner / Page Intro -->
-    <section class="py-5" style="background: linear-gradient(135deg, #031735 0%, #072554 100%); position: relative; overflow: hidden;">
+    <section class="py-5"
+      style="background: linear-gradient(135deg, #031735 0%, #072554 100%); position: relative; overflow: hidden; padding-top: 6rem !important;">
       <div class="container py-lg-4 position-relative" style="z-index: 2;">
         <div class="row align-items-center g-4">
           <div class="col-lg-10" data-aos="fade-up">
-            <span class="badge-soft-primary mb-3">Layanan Posko Keamanan</span>
+            <!-- Tombol Navigasi Kembali -->
+            <div class="mb-3">
+              <a href="../index.html"
+                class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-2"
+                style="font-size: 0.85rem; border-color: rgba(255, 255, 255, 0.35);">
+                <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                <span>Kembali ke Beranda</span>
+              </a>
+            </div>
             <h1 class="display-6 fw-bold text-white mb-3">Pusat Pelaporan &amp; Pencarian Barang Hilang</h1>
             <p class="text-light text-opacity-75 mb-4 fs-6" style="max-width: 680px; line-height: 1.7;">
-              Kehilangan barang di lingkungan kampus Politeknik Negeri Jember? Buat laporan resmi secara online untuk mempercepat koordinasi dengan posko pengamanan dan petugas patroli kampus.
+              Kehilangan barang di lingkungan kampus Politeknik Negeri Jember? Buat laporan resmi secara online untuk
+              mempercepat koordinasi dengan posko pengamanan dan petugas patroli kampus.
             </p>
             <div class="d-flex flex-wrap align-items-center gap-3">
-              <a href="formLaporanKehilangan.html" class="btn btn-light rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm" style="color: #031735;">
+              <a href="formLaporanKehilangan.html"
+                class="btn btn-light rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm"
+                style="color: #031735;">
                 <iconify-icon icon="lucide:file-plus" class="fs-5"></iconify-icon>
                 <span>Laporkan Barang Hilang</span>
               </a>
-              <a href="#daftar-laporan" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+              <a href="#daftar-laporan"
+                class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
                 <span>Lihat Barang Dicari</span>
                 <iconify-icon icon="lucide:arrow-down"></iconify-icon>
               </a>
@@ -164,15 +180,28 @@
     <!-- Section Daftar Barang Hilang (Katalog Card Sesuai Landing Page) -->
     <section class="py-5" id="daftar-laporan">
       <div class="container py-lg-4">
-        <!-- Section Header + Search Filter -->
-        <div class="row align-items-end g-4 mb-4" data-aos="fade-up">
-          <div class="col-lg-7">
-            <h2 class="display-6 fw-bold text-navy mb-2">Daftar Barang Hilang Sedang Dicari</h2>
-            <p class="text-muted mb-0">
-              Berikut daftar barang milik mahasiswa atau civitas akademika yang dilaporkan hilang dan dalam proses penelusuran posko.
-            </p>
+        <!-- Section Header -->
+        <div class="mb-4" data-aos="fade-up">
+          <h2 class="display-6 fw-bold text-navy mb-2">Daftar Barang Hilang Sedang Dicari</h2>
+          <p class="text-muted mb-0">
+            Berikut daftar barang milik mahasiswa atau civitas akademika yang dilaporkan hilang dan dalam proses
+            penelusuran posko.
+          </p>
+        </div>
+
+        <!-- Filter Kategori & Search Bar Berjejeran Sejajar -->
+        <div class="row align-items-center g-3 mb-4 pb-2 border-bottom" data-aos="fade-up">
+          <div class="col-lg-8">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="text-muted small align-self-center me-2 fw-semibold">Kategori:</span>
+              <button class="filter-category-badge active" data-category="all">Semua</button>
+              <button class="filter-category-badge" data-category="elektronik">Elektronik &amp; Gadget</button>
+              <button class="filter-category-badge" data-category="kunci">Kunci Kontak</button>
+              <button class="filter-category-badge" data-category="dompet">Dompet &amp; KTM</button>
+              <button class="filter-category-badge" data-category="lainnya">Lain-lain</button>
+            </div>
           </div>
-          <div class="col-lg-5">
+          <div class="col-lg-4">
             <div class="position-relative">
               <iconify-icon icon="lucide:search" class="position-absolute text-muted fs-5"
                 style="left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none;"></iconify-icon>
@@ -180,16 +209,6 @@
                 placeholder="Cari nama barang atau lokasi..." />
             </div>
           </div>
-        </div>
-
-        <!-- Filter Kategori Barang: 5 Kategori Sesuai Permintaan -->
-        <div class="d-flex flex-wrap gap-2 mb-4 pb-2 border-bottom" data-aos="fade-up">
-          <span class="text-muted small align-self-center me-2 fw-semibold">Kategori:</span>
-          <button class="filter-category-badge active" data-category="all">Semua</button>
-          <button class="filter-category-badge" data-category="elektronik">Elektronik &amp; Gadget</button>
-          <button class="filter-category-badge" data-category="kunci">Kunci Kontak</button>
-          <button class="filter-category-badge" data-category="dompet">Dompet &amp; KTM</button>
-          <button class="filter-category-badge" data-category="lainnya">Lain-lain</button>
         </div>
 
         <!-- Items Grid (Struktur Persis Kartu Landing Page) -->
@@ -261,7 +280,8 @@
           </div>
 
           <!-- Item 3: Earphone Kabel Putih (Kategori: Elektronik & Gadget) -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up"
+            data-aos-delay="200">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
@@ -294,7 +314,8 @@
           </div>
 
           <!-- Item 4: Mouse Olike Wireless (Kategori: Elektronik & Gadget) -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up" data-aos-delay="250">
+          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up"
+            data-aos-delay="250">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
@@ -327,7 +348,8 @@
           </div>
 
           <!-- Item 5: Laptop Acer Swift Rose Gold (Kategori: Elektronik & Gadget) -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up" data-aos-delay="300">
+          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up"
+            data-aos-delay="300">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
@@ -336,7 +358,8 @@
               <div class="p-4 d-flex flex-column flex-grow-1">
                 <h5 class="fw-bold text-navy mb-2">Laptop Acer Swift</h5>
                 <p class="text-muted small mb-3">
-                  Laptop Acer warna rose gold dengan stiker motif macan tutul di sudut kanan bawah, tertinggal di ruang kuliah.
+                  Laptop Acer warna rose gold dengan stiker motif macan tutul di sudut kanan bawah, tertinggal di ruang
+                  kuliah.
                 </p>
                 <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
                   <div class="d-flex align-items-center gap-2">
@@ -360,7 +383,8 @@
           </div>
 
           <!-- Item 6: Smartphone Samsung Galaxy Burgundy (Kategori: Elektronik & Gadget) -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up" data-aos-delay="350">
+          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up"
+            data-aos-delay="350">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
@@ -369,7 +393,8 @@
               <div class="p-4 d-flex flex-column flex-grow-1">
                 <h5 class="fw-bold text-navy mb-2">Samsung Galaxy A14</h5>
                 <p class="text-muted small mb-3">
-                  Smartphone Samsung warna merah marun (burgundy) dengan bekas stiker putih di punggung hp, tercecer di perpustakaan.
+                  Smartphone Samsung warna merah marun (burgundy) dengan bekas stiker putih di punggung hp, tercecer di
+                  perpustakaan.
                 </p>
                 <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
                   <div class="d-flex align-items-center gap-2">
@@ -402,7 +427,8 @@
               <div class="p-4 d-flex flex-column flex-grow-1">
                 <h5 class="fw-bold text-navy mb-2">Kunci Motor Honda Tasbih</h5>
                 <p class="text-muted small mb-3">
-                  Kunci motor Honda dengan gantungan tasbih butiran kayu coklat dan gantungan plat persegi, tertinggal di area parkir.
+                  Kunci motor Honda dengan gantungan tasbih butiran kayu coklat dan gantungan plat persegi, tertinggal
+                  di area parkir.
                 </p>
                 <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
                   <div class="d-flex align-items-center gap-2">
@@ -426,7 +452,8 @@
           </div>
 
           <!-- Item 8: TWS Earbuds Oppo Enco Buds Putih (Kategori: Elektronik & Gadget) -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up" data-aos-delay="450">
+          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up"
+            data-aos-delay="450">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
@@ -435,7 +462,8 @@
               <div class="p-4 d-flex flex-column flex-grow-1">
                 <h5 class="fw-bold text-navy mb-2">TWS Earbuds Oppo</h5>
                 <p class="text-muted small mb-3">
-                  Charging case TWS bluetooth merk Oppo warna putih polos dengan indikator lampu kecil, tertinggal di meja kantin.
+                  Charging case TWS bluetooth merk Oppo warna putih polos dengan indikator lampu kecil, tertinggal di
+                  meja kantin.
                 </p>
                 <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
                   <div class="d-flex align-items-center gap-2">
@@ -459,7 +487,8 @@
           </div>
 
           <!-- Item 9: Kotak Pensil Jaring Transparan Kenko (Kategori: Lain-lain) -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-category="lainnya" data-aos="fade-up" data-aos-delay="500">
+          <div class="col-md-6 col-lg-3 report-card-col" data-category="lainnya" data-aos="fade-up"
+            data-aos-delay="500">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
@@ -468,7 +497,8 @@
               <div class="p-4 d-flex flex-column flex-grow-1">
                 <h5 class="fw-bold text-navy mb-2">Kotak Pensil Kenko Jaring</h5>
                 <p class="text-muted small mb-3">
-                  Tempat pensil bahan mesh/jaring transparan putih merk Kenko berisikan pulpen, penghapus, dan correction tape.
+                  Tempat pensil bahan mesh/jaring transparan putih merk Kenko berisikan pulpen, penghapus, dan
+                  correction tape.
                 </p>
                 <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
                   <div class="d-flex align-items-center gap-2">
@@ -492,16 +522,19 @@
           </div>
 
           <!-- Item 10: Keyboard Wireless Bluetooth Mini Hitam (Kategori: Elektronik & Gadget) -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up" data-aos-delay="550">
+          <div class="col-md-6 col-lg-3 report-card-col" data-category="elektronik" data-aos="fade-up"
+            data-aos-delay="550">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
-                <img src="../img/keyboard-wireless.webp" alt="Keyboard Wireless Bluetooth Hitam" class="item-photo-img" />
+                <img src="../img/keyboard-wireless.webp" alt="Keyboard Wireless Bluetooth Hitam"
+                  class="item-photo-img" />
               </div>
               <div class="p-4 d-flex flex-column flex-grow-1">
                 <h5 class="fw-bold text-navy mb-2">Keyboard Wireless Mini</h5>
                 <p class="text-muted small mb-3">
-                  Keyboard bluetooth portable warna hitam layout QWERTY dengan switch on/off di pojok kanan atas untuk tablet/laptop.
+                  Keyboard bluetooth portable warna hitam layout QWERTY dengan switch on/off di pojok kanan atas untuk
+                  tablet/laptop.
                 </p>
                 <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
                   <div class="d-flex align-items-center gap-2">
@@ -526,9 +559,11 @@
         </div>
 
         <!-- Pagination Controls (Tampil jika > 8 item) -->
-        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-5 pt-3" id="paginationWrapper" data-aos="fade-up">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-5 pt-3"
+          id="paginationWrapper" data-aos="fade-up">
           <div class="text-muted small" id="paginationInfo">
-            Menampilkan <span class="fw-bold text-navy" id="pageStart">1</span> - <span class="fw-bold text-navy" id="pageEnd">8</span> dari <span class="fw-bold text-navy" id="totalItems">10</span> laporan
+            Menampilkan <span class="fw-bold text-navy" id="pageStart">1</span> - <span class="fw-bold text-navy"
+              id="pageEnd">8</span> dari <span class="fw-bold text-navy" id="totalItems">10</span> laporan
           </div>
           <nav aria-label="Navigasi Halaman Laporan">
             <ul class="pagination pagination-modern mb-0 gap-1" id="paginationList">
@@ -538,17 +573,20 @@
         </div>
 
         <!-- Banner Panduan Cepat Menemukan Barang -->
-        <div class="p-4 p-lg-5 rounded-4 mt-5 border text-white position-relative overflow-hidden" 
+        <div class="p-4 p-lg-5 rounded-4 mt-5 border text-white position-relative overflow-hidden"
           style="background: linear-gradient(135deg, #031735 0%, #0e3d6b 100%);" data-aos="fade-up">
           <div class="row align-items-center g-4 position-relative" style="z-index: 2;">
             <div class="col-lg-8">
               <h3 class="fw-bold mb-2">Merasa Barang Anda Telah Ditemukan Seseorang?</h3>
               <p class="text-light text-opacity-75 mb-0" style="line-height: 1.6;">
-                Cek juga daftar barang temuan yang telah diserahkan mahasiswa atau petugas ke posko keamanan. Anda dapat langsung mengklaimnya dengan menunjukkan bukti kepemilikan sah.
+                Cek juga daftar barang temuan yang telah diserahkan mahasiswa atau petugas ke posko keamanan. Anda dapat
+                langsung mengklaimnya dengan menunjukkan bukti kepemilikan sah.
               </p>
             </div>
             <div class="col-lg-4 text-lg-end">
-              <a href="barangTemukan.html" class="btn btn-light rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm" style="color: #031735;">
+              <a href="barangTemukan.html"
+                class="btn btn-light rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm"
+                style="color: #031735;">
                 <span>Lihat Barang Temuan</span>
                 <iconify-icon icon="lucide:arrow-right"></iconify-icon>
               </a>
@@ -562,7 +600,9 @@
 
   <!-- Footer Konsisten Sesuai Landing Page -->
   <footer class="footer-executive position-relative">
-    <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
+    <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+      class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;"
+      title="Kembali ke Atas" aria-label="Kembali ke Atas">
       <iconify-icon icon="lucide:arrow-up"></iconify-icon>
     </a>
 
@@ -577,7 +617,8 @@
             </div>
           </div>
           <p class="small text-light text-opacity-75 mb-0" style="line-height: 1.6;">
-            Sistem informasi keamanan dan pengelolaan barang hilang/temuan resmi Politeknik Negeri Jember yang transparan dan sigap 24 jam.
+            Sistem informasi keamanan dan pengelolaan barang hilang/temuan resmi Politeknik Negeri Jember yang
+            transparan dan sigap 24 jam.
           </p>
         </div>
 
@@ -585,8 +626,10 @@
           <h6 class="text-white fw-bold mb-3">Jelajahi</h6>
           <ul class="footer-nav-list">
             <li><a href="../index.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Beranda</a></li>
-            <li><a href="../index.html#layanan"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Layanan</a></li>
-            <li><a href="../index.html#alur"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Alur Prosedur</a></li>
+            <li><a href="../index.html#layanan"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Layanan</a>
+            </li>
+            <li><a href="../index.html#alur"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Alur Prosedur</a>
+            </li>
             <li><a href="../index.html#kontak"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Kontak</a></li>
           </ul>
         </div>
@@ -594,18 +637,24 @@
         <div class="col-lg-2 col-md-6 col-6">
           <h6 class="text-white fw-bold mb-3">Informasi</h6>
           <ul class="footer-nav-list">
-            <li><a href="../index.html#statistik"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Statistik</a></li>
-            <li><a href="../index.html#pengumuman"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Pengumuman</a></li>
+            <li><a href="../index.html#statistik"><iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                Statistik</a></li>
+            <li><a href="../index.html#pengumuman"><iconify-icon icon="lucide:chevron-right"></iconify-icon>
+                Pengumuman</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-6 col-6">
           <h6 class="text-white fw-bold mb-3">Layanan Utama</h6>
           <ul class="footer-nav-list">
-            <li><a href="barangHilang.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Lapor Hilang</a></li>
-            <li><a href="barangTemukan.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Lapor Temuan</a></li>
-            <li><a href="../index.html#alur"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Verifikasi &amp; Klaim</a></li>
-            <li><a href="../index.html#kontak"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Panggilan Darurat</a></li>
+            <li><a href="barangHilang.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Lapor Hilang</a>
+            </li>
+            <li><a href="barangTemukan.html"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Lapor Temuan</a>
+            </li>
+            <li><a href="../index.html#alur"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Verifikasi &amp;
+                Klaim</a></li>
+            <li><a href="../index.html#kontak"><iconify-icon icon="lucide:chevron-right"></iconify-icon> Panggilan
+                Darurat</a></li>
           </ul>
         </div>
 
@@ -669,6 +718,10 @@
     let currentPage = 1;
 
     function renderPagination(totalFiltered) {
+      if (totalFiltered === 0) {
+        paginationWrapper.style.display = 'none';
+        return;
+      }
       if (totalFiltered <= ITEMS_PER_PAGE) {
         paginationWrapper.style.display = 'none';
         return;
@@ -809,6 +862,19 @@
         window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
       });
     });
+
+    // Navbar Solid Background on Scroll (Konsisten dengan index.html)
+    const customNav = document.querySelector('.custom-navbar');
+    if (customNav) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          customNav.classList.add('scrolled');
+        } else {
+          customNav.classList.remove('scrolled');
+        }
+      });
+    }
+
   </script>
 </body>
 

@@ -29,7 +29,7 @@
 
 <body class="bg-light">
   <!-- 1. Sticky Glass Navbar -->
-  <header class="custom-navbar">
+    <header class="custom-navbar">
     <div class="container d-flex align-items-center justify-content-between">
       <!-- Brand Logo -->
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
@@ -46,7 +46,7 @@
 
         <!-- Dropdown Layanan -->
         <div class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle active d-flex align-items-center gap-1" href="#" role="button"
+          <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button"
             data-bs-toggle="dropdown" aria-expanded="false">
             Layanan Keamanan
           </a>
@@ -71,18 +71,18 @@
         </div>
 
         <a href="../index.html#alur" class="nav-link">Alur Pelaporan</a>
-        <a href="../index.html#pengumuman" class="nav-link">Pengumuman</a>
+        <a href="detailPengumuman.html" class="nav-link">Pengumuman</a>
       </nav>
 
-      <!-- CTA & Mobile Trigger -->
+      <!-- CTA and Mobile Trigger -->
       <div class="d-flex align-items-center gap-3">
         <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
           <span>Posko 24 Jam</span>
         </a>
-        <a href="formLaporanKehilangan.html" class="btn-modern-primary py-2 px-3 small">
-          <iconify-icon icon="lucide:plus-circle"></iconify-icon>
-          <span>Buat Laporan</span>
+        <a href="semuaBarang.html" class="btn-modern-primary py-2 px-3 small">
+          <iconify-icon icon="lucide:search"></iconify-icon>
+          <span>Cari Barang</span>
         </a>
 
         <!-- Offcanvas Mobile Button -->
@@ -94,8 +94,9 @@
     </div>
   </header>
 
-  <!-- Mobile Offcanvas Menu (Floating with Shadow) -->
-  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
+  <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
+  <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
+    aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
     <div class="offcanvas-header border-bottom border-secondary pb-3">
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
         <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" style="height: 38px; width: auto;" />
@@ -109,7 +110,7 @@
     <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
       <ul class="nav flex-column gap-3 fs-5">
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html">Beranda</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html" data-bs-dismiss="offcanvas">Beranda</a>
         </li>
         <li class="nav-item">
           <a class="nav-link text-white ps-0 fw-semibold" href="barangHilang.html">Lapor Barang Hilang</a>
@@ -121,14 +122,11 @@
           <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#alur" data-bs-dismiss="offcanvas">Alur Pelaporan</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#pengumuman" data-bs-dismiss="offcanvas">Pengumuman</a>
+          <a class="nav-link text-white ps-0 fw-semibold" href="detailPengumuman.html">Pengumuman</a>
         </li>
       </ul>
       <div class="pt-4 border-top border-secondary">
-        <a href="formLaporanKehilangan.html" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold mb-2">
-          Buat Laporan Hilang
-        </a>
-        <a href="../index.html#kontak" class="btn btn-outline-light w-100 py-2 rounded-pill fw-semibold">
+        <a href="../index.html#kontak" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold" data-bs-dismiss="offcanvas">
           Hubungi Posko Satpam
         </a>
       </div>
@@ -137,10 +135,17 @@
 
   <main>
     <!-- Hero Banner / Page Intro -->
-    <section class="py-5" style="background: linear-gradient(135deg, #031735 0%, #072554 100%); position: relative; overflow: hidden;">
+    <section class="py-5" style="background: linear-gradient(135deg, #031735 0%, #072554 100%); position: relative; overflow: hidden; padding-top: 6rem !important;">
       <div class="container py-lg-4 position-relative" style="z-index: 2;">
         <div class="row align-items-center g-4">
           <div class="col-lg-10" data-aos="fade-up">
+            <!-- Tombol Navigasi Kembali -->
+            <div class="mb-3">
+              <a href="../index.html" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-2" style="font-size: 0.85rem; border-color: rgba(255, 255, 255, 0.35);">
+                <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                <span>Kembali ke Beranda</span>
+              </a>
+            </div>
             <span class="badge-soft-primary mb-3">Pusat Data Terpadu</span>
             <h1 class="display-6 fw-bold text-white mb-3">Katalog Semua Laporan Barang Kampus</h1>
             <p class="text-light text-opacity-75 mb-4 fs-6" style="max-width: 680px; line-height: 1.7;">
@@ -185,15 +190,15 @@
         <!-- Filter Status Utama: Semua, Kehilangan, Temuan -->
         <div class="d-flex flex-wrap gap-2 mb-3" data-aos="fade-up">
           <button class="filter-btn-pill active" data-status="all">
-            Semua Laporan (10)
+            Semua Laporan <span class="badge bg-secondary rounded-pill ms-1" id="countAll">20</span>
           </button>
           <button class="filter-btn-pill" data-status="kehilangan">
             <span class="badge bg-danger rounded-circle p-1 me-1"> </span>
-            Barang Hilang (Dicari)
+            Barang Hilang <span class="badge bg-danger bg-opacity-75 rounded-pill ms-1" id="countHilang">10</span>
           </button>
           <button class="filter-btn-pill" data-status="temuan">
             <span class="badge bg-success rounded-circle p-1 me-1"> </span>
-            Barang Temuan (Diamankan)
+            Barang Temuan <span class="badge bg-success bg-opacity-75 rounded-pill ms-1" id="countTemuan">10</span>
           </button>
         </div>
 
@@ -210,7 +215,7 @@
         <!-- Grid 10 Barang Lengkap (Hilang & Temuan) -->
         <div class="row g-4" id="allReportsGrid">
 
-          <!-- Item 1: Kehilangan Dompet Dunhill -->
+          <!-- Item 1: [HILANG] Dompet Kulit Dunhill (Kategori: Dompet & KTM) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="dompet" data-aos="fade-up" data-aos-delay="100">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -243,17 +248,17 @@
             </div>
           </div>
 
-          <!-- Item 2: Temuan Kunci Motor Honda -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="kunci" data-aos="fade-up" data-aos-delay="150">
+          <!-- Item 2: [HILANG] Kunci Motor Honda (Kategori: Kunci Kontak) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="kunci" data-aos="fade-up" data-aos-delay="150">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
-                <span class="item-badge-status found">Temuan Posko</span>
-                <img src="../img/kunci-honda.webp" alt="Kunci Motor Honda Gantungan Karakter" class="item-photo-img" />
+                <span class="item-badge-status loss">Kehilangan</span>
+                <img src="../img/kunci-honda.webp" alt="Kunci Motor Honda" class="item-photo-img" />
               </div>
               <div class="p-4 d-flex flex-column flex-grow-1">
                 <h5 class="fw-bold text-navy mb-2">Kunci Motor Honda</h5>
                 <p class="text-muted small mb-3">
-                  Kunci kontak Honda beserta 2 gantungan karakter (Patrick Star &amp; Baby Shark).
+                  Kunci kontak motor Honda hitam beserta 2 gantungan karakter (Patrick Star &amp; Baby Shark).
                 </p>
                 <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
                   <div class="d-flex align-items-center gap-2">
@@ -265,52 +270,19 @@
                     <span>24 Okt 2026, 10:15 WIB</span>
                   </div>
                   <div class="d-flex align-items-center gap-2">
-                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
-                    <span>Diamankan: Pos Satpam 1</span>
+                    <iconify-icon icon="lucide:user" class="meta-icon"></iconify-icon>
+                    <span>Pelapor: Ahmad Fauzi</span>
                   </div>
                 </div>
-                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
-                  <span>Klaim di Posko</span>
+                <a href="DetailBarangHilang.html" class="btn btn-action-card danger-card w-100 mt-auto fw-semibold">
+                  <span>Lihat Detail Laporan</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- Item 3: Temuan Mouse Olike Wireless -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="elektronik" data-aos="fade-up" data-aos-delay="200">
-            <div class="report-item-card">
-              <div class="item-visual-photo-wrap">
-                <span class="item-badge-status found">Temuan Posko</span>
-                <img src="../img/mouse-olike.webp" alt="Mouse Wireless Olike Pink" class="item-photo-img" />
-              </div>
-              <div class="p-4 d-flex flex-column flex-grow-1">
-                <h5 class="fw-bold text-navy mb-2">Mouse Olike Wireless</h5>
-                <p class="text-muted small mb-3">
-                  Mouse tanpa kabel merk Olike warna pink dengan tombol scroll oranye dan tombol DPI.
-                </p>
-                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
-                  <div class="d-flex align-items-center gap-2">
-                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
-                    <span>Ruang Kuliah TI Gedung A</span>
-                  </div>
-                  <div class="d-flex align-items-center gap-2">
-                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
-                    <span>24 Okt 2026, 11:45 WIB</span>
-                  </div>
-                  <div class="d-flex align-items-center gap-2">
-                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
-                    <span>Diamankan: Pos Satpam 2</span>
-                  </div>
-                </div>
-                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
-                  <span>Klaim di Posko</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 4: Kehilangan Earphone Putih -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="250">
+          <!-- Item 3: [HILANG] Earphone Kabel Putih (Kategori: Elektronik & Gadget) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="200">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
@@ -342,8 +314,41 @@
             </div>
           </div>
 
-          <!-- Item 5: Kehilangan Laptop Acer Swift Rose Gold -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="300">
+          <!-- Item 4: [HILANG] Mouse Olike Wireless (Kategori: Elektronik & Gadget) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="250">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status loss">Kehilangan</span>
+                <img src="../img/mouse-olike.webp" alt="Mouse Wireless Olike Pink" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">Mouse Olike Wireless</h5>
+                <p class="text-muted small mb-3">
+                  Mouse tanpa kabel merk Olike warna pink dengan tombol scroll oranye dan tombol DPI.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Ruang Kuliah TI Gedung A</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>24 Okt 2026, 11:45 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:user" class="meta-icon"></iconify-icon>
+                    <span>Pelapor: Nabila Putri</span>
+                  </div>
+                </div>
+                <a href="DetailBarangHilang.html" class="btn btn-action-card danger-card w-100 mt-auto fw-semibold">
+                  <span>Lihat Detail Laporan</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5: [HILANG] Laptop Acer Swift Rose Gold (Kategori: Elektronik & Gadget) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="100">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
@@ -375,8 +380,8 @@
             </div>
           </div>
 
-          <!-- Item 6: Kehilangan Smartphone Samsung Galaxy Burgundy -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="350">
+          <!-- Item 6: [HILANG] Smartphone Samsung Galaxy Burgundy (Kategori: Elektronik & Gadget) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="150">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
@@ -408,8 +413,8 @@
             </div>
           </div>
 
-          <!-- Item 7: Kehilangan Kunci Kontak Honda Gantungan Tasbih -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="kunci" data-aos="fade-up" data-aos-delay="400">
+          <!-- Item 7: [HILANG] Kunci Kontak Honda Gantungan Tasbih Kayu (Kategori: Kunci Kontak) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="kunci" data-aos="fade-up" data-aos-delay="200">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
                 <span class="item-badge-status loss">Kehilangan</span>
@@ -441,11 +446,11 @@
             </div>
           </div>
 
-          <!-- Item 8: Temuan TWS Earbuds Oppo Putih -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="elektronik" data-aos="fade-up" data-aos-delay="450">
+          <!-- Item 8: [HILANG] TWS Earbuds Oppo Enco Buds Putih (Kategori: Elektronik & Gadget) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="250">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
-                <span class="item-badge-status found">Temuan Posko</span>
+                <span class="item-badge-status loss">Kehilangan</span>
                 <img src="../img/tws-oppo.webp" alt="TWS Earphone Oppo Putih" class="item-photo-img" />
               </div>
               <div class="p-4 d-flex flex-column flex-grow-1">
@@ -463,22 +468,22 @@
                     <span>26 Okt 2026, 12:45 WIB</span>
                   </div>
                   <div class="d-flex align-items-center gap-2">
-                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
-                    <span>Diamankan: Pos Satpam 1</span>
+                    <iconify-icon icon="lucide:user" class="meta-icon"></iconify-icon>
+                    <span>Pelapor: Riska Amelia</span>
                   </div>
                 </div>
-                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
-                  <span>Klaim di Posko</span>
+                <a href="DetailBarangHilang.html" class="btn btn-action-card danger-card w-100 mt-auto fw-semibold">
+                  <span>Lihat Detail Laporan</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- Item 9: Temuan Kotak Pensil Kenko Jaring -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="lainnya" data-aos="fade-up" data-aos-delay="500">
+          <!-- Item 9: [HILANG] Kotak Pensil Jaring Transparan Kenko (Kategori: Lain-lain) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="lainnya" data-aos="fade-up" data-aos-delay="100">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
-                <span class="item-badge-status found">Temuan Posko</span>
+                <span class="item-badge-status loss">Kehilangan</span>
                 <img src="../img/kotak-pensil.webp" alt="Kotak Pensil Transparan Kenko" class="item-photo-img" />
               </div>
               <div class="p-4 d-flex flex-column flex-grow-1">
@@ -496,22 +501,22 @@
                     <span>26 Okt 2026, 14:10 WIB</span>
                   </div>
                   <div class="d-flex align-items-center gap-2">
-                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
-                    <span>Diamankan: Pos Satpam 2</span>
+                    <iconify-icon icon="lucide:user" class="meta-icon"></iconify-icon>
+                    <span>Pelapor: Dwi Lestari</span>
                   </div>
                 </div>
-                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
-                  <span>Klaim di Posko</span>
+                <a href="DetailBarangHilang.html" class="btn btn-action-card danger-card w-100 mt-auto fw-semibold">
+                  <span>Lihat Detail Laporan</span>
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- Item 10: Temuan Keyboard Wireless Mini -->
-          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="elektronik" data-aos="fade-up" data-aos-delay="550">
+          <!-- Item 10: [HILANG] Keyboard Wireless Bluetooth Mini Hitam (Kategori: Elektronik & Gadget) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="150">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
-                <span class="item-badge-status found">Temuan Posko</span>
+                <span class="item-badge-status loss">Kehilangan</span>
                 <img src="../img/keyboard-wireless.webp" alt="Keyboard Wireless Bluetooth Hitam" class="item-photo-img" />
               </div>
               <div class="p-4 d-flex flex-column flex-grow-1">
@@ -529,6 +534,72 @@
                     <span>26 Okt 2026, 16:30 WIB</span>
                   </div>
                   <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:user" class="meta-icon"></iconify-icon>
+                    <span>Pelapor: Bagas Prakoso</span>
+                  </div>
+                </div>
+                <a href="DetailBarangHilang.html" class="btn btn-action-card danger-card w-100 mt-auto fw-semibold">
+                  <span>Lihat Detail Laporan</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 11: [TEMUAN] Charger Adaptor Robot Putih (Kategori: Elektronik & Gadget) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="elektronik" data-aos="fade-up" data-aos-delay="200">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status found">Temuan Posko</span>
+                <img src="../img/charger-robot.webp" alt="Charger Adaptor Robot Putih" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">Charger Adaptor Robot</h5>
+                <p class="text-muted small mb-3">
+                  Kepala charger adaptor merk ROBOT warna putih lengkap dengan kabel lightning, tertinggal di colokan meja.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Lab Jaringan Gedung TI Lt. 3</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>28 Nov 2026, 09:30 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
+                    <span>Diamankan: Pos Satpam 2</span>
+                  </div>
+                </div>
+                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
+                  <span>Klaim di Posko</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 12: [TEMUAN] Binder Note A5 Hitam (Kategori: Lain-lain) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="lainnya" data-aos="fade-up" data-aos-delay="250">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status found">Temuan Posko</span>
+                <img src="../img/binder-hitam.webp" alt="Binder Note A5 Hitam" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">Binder Note A5 Hitam</h5>
+                <p class="text-muted small mb-3">
+                  Binder note ukuran A5 warna hitam dengan kancing karet tali dan stiker oranye bertuliskan Inspire Your Writing.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Perpustakaan Pusat Lt. 1</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>28 Nov 2026, 11:15 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
                     <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
                     <span>Diamankan: Pos Satpam 1</span>
                   </div>
@@ -540,12 +611,285 @@
             </div>
           </div>
 
+          <!-- Item 13: [TEMUAN] Wearpack / Kemeja Jurusan TI Hijau Army (Kategori: Lain-lain) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="lainnya" data-aos="fade-up" data-aos-delay="100">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status found">Temuan Posko</span>
+                <img src="../img/wearpack-ti.webp" alt="Wearpack Jurusan TI Hijau Army" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">Wearpack Jurusan TI</h5>
+                <p class="text-muted small mb-3">
+                  Kemeja seragam praktik warna hijau army bordir Jurusan Teknologi Informasi Teknik Informatika.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Ruang Seminar Gedung TI</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>28 Nov 2026, 13:40 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
+                    <span>Diamankan: Pos Satpam 2</span>
+                  </div>
+                </div>
+                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
+                  <span>Klaim di Posko</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 14: [TEMUAN] Buku Catatan Folio Batik (Kategori: Lain-lain) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="lainnya" data-aos="fade-up" data-aos-delay="150">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status found">Temuan Posko</span>
+                <img src="../img/buku-batik.webp" alt="Buku Catatan Hardcover Batik" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">Buku Catatan Batik Hardcover</h5>
+                <p class="text-muted small mb-3">
+                  Buku catatan ukuran folio bersampul motif batik coklat merk Paperline berisi berkas lembar tugas kuliah.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Auditorium Gedung As-Salam</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>28 Nov 2026, 15:20 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
+                    <span>Diamankan: Pos Satpam 1</span>
+                  </div>
+                </div>
+                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
+                  <span>Klaim di Posko</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 15: [TEMUAN] HP Samsung Galaxy Case Silver Metallic (Kategori: Elektronik & Gadget) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="elektronik" data-aos="fade-up" data-aos-delay="200">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status found">Temuan Posko</span>
+                <img src="../img/hp-samsung-silver.webp" alt="HP Samsung Case Silver Metallic" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">HP Samsung Triple Camera</h5>
+                <p class="text-muted small mb-3">
+                  Smartphone Samsung dengan tiga kamera belakang dan casing pelindung tekstur silver metallic bergores pemakaian.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Kantin Utama Polije</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>29 Nov 2026, 10:10 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
+                    <span>Diamankan: Pos Satpam 1</span>
+                  </div>
+                </div>
+                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
+                  <span>Klaim di Posko</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 16: [TEMUAN] HP dengan Flip Wallet Case Hitam (Kategori: Elektronik & Gadget) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="elektronik" data-aos="fade-up" data-aos-delay="250">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status found">Temuan Posko</span>
+                <img src="../img/hp-flip-cover.webp" alt="HP Flip Wallet Case Hitam" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">HP Flip Case Kulit Hitam</h5>
+                <p class="text-muted small mb-3">
+                  Unit smartphone layar sentuh terpasang casing dompet flip kulit hitam dengan slot kartu bertuliskan One Way.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Masjid Al-Istiqomah Kampus</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>29 Nov 2026, 12:40 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
+                    <span>Diamankan: Pos Satpam 2</span>
+                  </div>
+                </div>
+                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
+                  <span>Klaim di Posko</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 17: [TEMUAN] Dompet Kulit Hitam dengan Rantai (Kategori: Dompet & KTM) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="dompet" data-aos="fade-up" data-aos-delay="100">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status found">Temuan Posko</span>
+                <img src="../img/dompet-rantai.webp" alt="Dompet Kulit Hitam Rantai" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">Dompet Kulit Hitam Berantai</h5>
+                <p class="text-muted small mb-3">
+                  Dompet lipat bahan kulit sintetis warna hitam dengan jahitan coklat tepi dan cantolan rantai besi pendek.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Parkir Barat Kampus 1</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>29 Nov 2026, 14:15 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
+                    <span>Diamankan: Pos Satpam 1</span>
+                  </div>
+                </div>
+                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
+                  <span>Klaim di Posko</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 18: [TEMUAN] Gantungan Kunci Rantai Besi Carabiner (Kategori: Kunci Kontak) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="kunci" data-aos="fade-up" data-aos-delay="150">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status found">Temuan Posko</span>
+                <img src="../img/kunci-rantai.webp" alt="Gantungan Kunci Motor Rantai Carabiner" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">Kunci Motor Rantai Carabiner</h5>
+                <p class="text-muted small mb-3">
+                  Set 3 buah anak kunci (kunci motor Yamaha dan kunci gembok) dengan pengait carabiner perak serta rantai besi.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Area Parkir Terpadu Timur</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>29 Nov 2026, 16:50 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
+                    <span>Diamankan: Pos Satpam 2</span>
+                  </div>
+                </div>
+                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
+                  <span>Klaim di Posko</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 19: [TEMUAN] Dompet Lipat Wanita Croco Hitam (Kategori: Dompet & KTM) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="dompet" data-aos="fade-up" data-aos-delay="200">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status found">Temuan Posko</span>
+                <img src="../img/dompet-croco.webp" alt="Dompet Wanita Croco Hitam" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">Dompet Wanita Croco Hitam</h5>
+                <p class="text-muted small mb-3">
+                  Dompet wanita motif kulit buaya (croco texture) warna hitam dengan kancing kancing logam keemasan dan resleting.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Gazebo Gedung Pascasarjana</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>30 Nov 2026, 08:20 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
+                    <span>Diamankan: Pos Satpam 1</span>
+                  </div>
+                </div>
+                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
+                  <span>Klaim di Posko</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 20: [TEMUAN] Kertas Loose Leaf Binder Pack (Kategori: Lain-lain) -->
+          <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="lainnya" data-aos="fade-up" data-aos-delay="250">
+            <div class="report-item-card">
+              <div class="item-visual-photo-wrap">
+                <span class="item-badge-status found">Temuan Posko</span>
+                <img src="../img/kertas-loose-leaf.webp" alt="Kertas Loose Leaf Binder Orenji" class="item-photo-img" />
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <h5 class="fw-bold text-navy mb-2">Kertas Loose Leaf Orenji</h5>
+                <p class="text-muted small mb-3">
+                  Satu pak kertas refill binder loose leaf bergaris merk Orenji masih dalam kemasan plastik transparan.
+                </p>
+                <div class="small text-muted mb-4 d-flex flex-column gap-2 item-meta-clean">
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:map-pin" class="meta-icon"></iconify-icon>
+                    <span>Ruang Baca Gedung Kuliah Bersama</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:clock" class="meta-icon"></iconify-icon>
+                    <span>30 Nov 2026, 10:45 WIB</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <iconify-icon icon="lucide:shield" class="meta-icon"></iconify-icon>
+                    <span>Diamankan: Pos Satpam 2</span>
+                  </div>
+                </div>
+                <a href="detailBarangDitemukan.html" class="btn btn-action-card success-card w-100 mt-auto fw-semibold">
+                  <span>Klaim di Posko</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pesan Tidak Ditemukan -->
+        <div id="noReportsFound" class="text-center py-5 d-none w-100">
+          <div class="p-4 rounded-4 d-inline-block" style="background: rgba(3, 23, 53, 0.03); border: 1.5px dashed rgba(3, 23, 53, 0.15); max-width: 480px;">
+            <iconify-icon icon="lucide:search-x" class="fs-1 text-muted mb-2"></iconify-icon>
+            <h5 class="fw-bold text-navy mb-1">Tidak Ada Laporan yang Cocok</h5>
+            <p class="text-muted small mb-0">Coba ubah kata kunci pencarian atau ganti pilihan filter status dan kategori di atas.</p>
+          </div>
         </div>
 
         <!-- Pagination Controls (Tampil jika > 8 item) -->
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-5 pt-3" id="paginationWrapper" data-aos="fade-up">
           <div class="text-muted small" id="paginationInfo">
-            Menampilkan <span class="fw-bold text-navy" id="pageStart">1</span> - <span class="fw-bold text-navy" id="pageEnd">8</span> dari <span class="fw-bold text-navy" id="totalItems">10</span> laporan
+            Menampilkan <span class="fw-bold text-navy" id="pageStart">1</span> - <span class="fw-bold text-navy" id="pageEnd">8</span> dari <span class="fw-bold text-navy" id="totalItems">20</span> laporan
           </div>
           <nav aria-label="Navigasi Halaman Laporan">
             <ul class="pagination pagination-modern mb-0 gap-1" id="paginationList">
@@ -668,7 +1012,30 @@
     let currentCategory = 'all';
     let currentPage = 1;
 
+    function updateStatusCounts() {
+      const countAll = cardCols.length;
+      const countHilang = cardCols.filter(col => col.getAttribute('data-status') === 'kehilangan').length;
+      const countTemuan = cardCols.filter(col => col.getAttribute('data-status') === 'temuan').length;
+
+      const elAll = document.getElementById('countAll');
+      const elHilang = document.getElementById('countHilang');
+      const elTemuan = document.getElementById('countTemuan');
+
+      if (elAll) elAll.textContent = countAll;
+      if (elHilang) elHilang.textContent = countHilang;
+      if (elTemuan) elTemuan.textContent = countTemuan;
+    }
+
     function renderPagination(totalFiltered) {
+      const noReportsFound = document.getElementById('noReportsFound');
+      if (totalFiltered === 0) {
+        paginationWrapper.style.display = 'none';
+        if (noReportsFound) noReportsFound.classList.remove('d-none');
+        return;
+      }
+
+      if (noReportsFound) noReportsFound.classList.add('d-none');
+
       if (totalFiltered <= ITEMS_PER_PAGE) {
         paginationWrapper.style.display = 'none';
         return;
@@ -793,6 +1160,7 @@
     }
 
     // Initial run
+    updateStatusCounts();
     applyFilterAndSearch();
   </script>
   <script>
@@ -815,6 +1183,39 @@
         window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
       });
     });
+
+    document.querySelectorAll('a[href*="detailBarangDitemukan.html"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const card = link.closest('.report-item-card');
+        if (!card) return;
+        e.preventDefault();
+        const col = card.closest('.report-card-col');
+        const spans = card.querySelectorAll('.item-meta-clean span');
+        const params = new URLSearchParams({
+          nama: card.querySelector('h5')?.textContent.trim() || '',
+          foto: card.querySelector('.item-photo-img')?.getAttribute('src') || '',
+          desk: card.querySelector('p')?.textContent.trim() || '',
+          lokasi: spans[0]?.textContent.trim() || '',
+          waktu: spans[1]?.textContent.trim() || '',
+          posko: spans[2]?.textContent.trim() || '',
+          kategori: col?.getAttribute('data-category') || ''
+        });
+        window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
+      });
+    });
+  
+    // Navbar Solid Background on Scroll (Konsisten dengan index.html)
+    const customNav = document.querySelector('.custom-navbar');
+    if (customNav) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          customNav.classList.add('scrolled');
+        } else {
+          customNav.classList.remove('scrolled');
+        }
+      });
+    }
+
   </script>
 </body>
 
