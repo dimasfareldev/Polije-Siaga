@@ -6,24 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Detail Barang Hilang - Polije Siaga</title>
 
-  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
-  <!-- Bootstrap 5.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
 
-  <!-- AOS Animation -->
   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 
-  <!-- Iconify Icons -->
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.0/dist/iconify-icon.min.js"></script>
 
-  <!-- Custom CSS -->
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     .ps-animated-bg {
@@ -70,10 +65,8 @@
 </head>
 
 <body class="bg-light">
-  <!-- 1. Sticky Glass Navbar -->
     <header class="custom-navbar">
     <div class="container d-flex align-items-center justify-content-between">
-      <!-- Brand Logo -->
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
         <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
         <div>
@@ -82,11 +75,9 @@
         </div>
       </a>
 
-      <!-- Desktop Nav Items -->
       <nav class="d-none d-lg-flex align-items-center gap-1">
         <a href="../index.html" class="nav-link">Beranda</a>
 
-        <!-- Dropdown Layanan -->
         <div class="nav-item dropdown">
           <a class="nav-link dropdown-toggle active d-flex align-items-center gap-1" href="#" role="button"
             data-bs-toggle="dropdown" aria-expanded="false">
@@ -116,7 +107,6 @@
         <a href="detailPengumuman.html" class="nav-link">Pengumuman</a>
       </nav>
 
-      <!-- CTA and Mobile Trigger -->
       <div class="d-flex align-items-center gap-3">
         <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
@@ -127,7 +117,6 @@
           <span>Cari Barang</span>
         </a>
 
-        <!-- Offcanvas Mobile Button -->
         <button class="btn btn-outline-light d-lg-none p-2 border-0" type="button" data-bs-toggle="offcanvas"
           data-bs-target="#mobileMenu" aria-controls="mobileMenu">
           <iconify-icon icon="lucide:menu" class="fs-4"></iconify-icon>
@@ -136,7 +125,6 @@
     </div>
   </header>
 
-  <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
   <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
     aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
     <div class="offcanvas-header border-bottom border-secondary pb-3">
@@ -185,7 +173,6 @@
       <span class="ps-bubble b5"></span>
     </div>
     <div class="container py-lg-3 position-relative" style="z-index: 2;">
-      <!-- Tombol Kembali -->
       <div class="mb-4">
         <a href="barangHilang.html" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 fw-semibold text-decoration-none">
           <iconify-icon icon="lucide:arrow-left"></iconify-icon>
@@ -193,17 +180,14 @@
         </a>
       </div>
 
-      <!-- Card Utama Detail Barang -->
       <div class="bg-white rounded-4 shadow-sm border p-4 p-lg-5" data-aos="fade-up" data-aos-delay="100">
         <div class="row g-4 g-lg-5 align-items-start">
-          <!-- Kolom Kiri: Foto Barang -->
           <div class="col-lg-5">
             <div class="position-relative rounded-4 overflow-hidden bg-light border" style="aspect-ratio: 4/3;">
               <span class="item-badge-status loss">Kehilangan</span>
               <img id="detailImg" src="../img/dompet-dunhill.webp" alt="Dompet Kulit Dunhill" class="w-100 h-100 object-fit-cover" />
             </div>
 
-            <!-- Info Keamanan Singkat -->
             <div class="mt-3 p-3 rounded-3 bg-light border d-flex align-items-start gap-3">
               <iconify-icon icon="lucide:shield-check" class="text-navy fs-4 flex-shrink-0 mt-1"></iconify-icon>
               <div class="small text-muted">
@@ -213,7 +197,6 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan: Rincian & Aksi -->
           <div class="col-lg-7">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
               <div class="d-flex flex-wrap align-items-center gap-2">
@@ -232,7 +215,6 @@
               Dompet lipat kulit tekstur warna coklat tan merk Dunhill. Di dalamnya berisi Kartu Tanda Mahasiswa (KTM) Politeknik Negeri Jember atas nama Dimas Farel, SIM C, serta beberapa kartu akses penting lainnya. Terakhir kali terlihat saat memarkirkan kendaraan di area kampus.
             </p>
 
-            <!-- Grid Informasi Metadata -->
             <div class="row g-3 mb-4">
               <div class="col-sm-6">
                 <div class="p-3 rounded-3 bg-light border h-100">
@@ -272,7 +254,6 @@
               </div>
             </div>
 
-            <!-- Tombol Aksi yang Berguna & Konsisten -->
             <div class="d-flex flex-wrap align-items-center gap-2 pt-2">
               <a href="formPenemuanBarang.html" class="btn rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm" style="background: #031735; color: #ffffff; border: 1.5px solid #031735;">
                 <iconify-icon icon="lucide:package-check" class="fs-5"></iconify-icon>
@@ -293,7 +274,6 @@
     </div>
   </main>
 
-  <!-- Footer Konsisten Sesuai Landing Page -->
   <footer class="footer-executive position-relative">
     <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
       <iconify-icon icon="lucide:arrow-up"></iconify-icon>
@@ -375,18 +355,15 @@
     </div>
   </footer>
 
-  <!-- Bootstrap 5.3 JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>
 
-  <!-- AOS JS -->
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 
   <script>
     AOS.init({ duration: 750, once: true, offset: 50 });
 
-    // Muat data barang sesuai parameter URL yang diklik
     const params = new URLSearchParams(window.location.search);
     const nama = params.get('nama');
     const foto = params.get('foto');
@@ -421,7 +398,6 @@
       document.getElementById('detailKategori').textContent = mapKat[kategori] || kategori;
     }
 
-    // Salin tautan laporan ke clipboard dengan feedback visual
     const copyLinkBtn = document.getElementById('copyLinkBtn');
     if (copyLinkBtn) {
       copyLinkBtn.addEventListener('click', () => {
@@ -434,8 +410,7 @@
         });
       });
     }
-  
-    // Navbar Solid Background on Scroll (Konsisten dengan index.html)
+
     const customNav = document.querySelector('.custom-navbar');
     if (customNav) {
       window.addEventListener('scroll', () => {

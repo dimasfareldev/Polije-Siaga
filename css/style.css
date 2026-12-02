@@ -1553,9 +1553,6 @@ h6 {
   }
 }
 
-/* ==========================================================================
-   PAGINATION MODERN COMPONENT (NAVY THEME)
-   ========================================================================== */
 .pagination-modern .page-link {
   color: var(--ps-navy-900);
   background-color: #ffffff;
@@ -1588,7 +1585,6 @@ h6 {
   box-shadow: none;
 }
 
-/* Offcanvas Drawer Soft Deep Shadow (No Hard Border) */
 .offcanvas.offcanvas-end {
   border-left: none !important;
   box-shadow: -15px 0 40px rgba(0, 0, 0, 0.45) !important;
