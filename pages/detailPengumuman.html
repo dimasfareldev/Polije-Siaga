@@ -15,34 +15,27 @@
     })();
   </script>
 
-  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
-  <!-- Bootstrap 5.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
 
-  <!-- AOS Animation -->
   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 
-  <!-- Iconify Icons -->
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.0/dist/iconify-icon.min.js"></script>
 
-  <!-- Base & Page CSS -->
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/detailPengumuman.css" />
 </head>
 
 <body class="announcement-page-body">
 
-  <!-- 1. Sticky Glass Navbar (Konsisten dengan Landing Page & Layanan) -->
     <header class="custom-navbar">
     <div class="container d-flex align-items-center justify-content-between">
-      <!-- Brand Logo -->
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
         <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
         <div>
@@ -51,11 +44,9 @@
         </div>
       </a>
 
-      <!-- Desktop Nav Items -->
       <nav class="d-none d-lg-flex align-items-center gap-1">
         <a href="../index.html" class="nav-link">Beranda</a>
 
-        <!-- Dropdown Layanan -->
         <div class="nav-item dropdown">
           <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button"
             data-bs-toggle="dropdown" aria-expanded="false">
@@ -85,7 +76,6 @@
         <a href="detailPengumuman.html" class="nav-link active">Pengumuman</a>
       </nav>
 
-      <!-- CTA and Mobile Trigger -->
       <div class="d-flex align-items-center gap-3">
         <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
@@ -96,7 +86,6 @@
           <span>Cari Barang</span>
         </a>
 
-        <!-- Offcanvas Mobile Button -->
         <button class="btn btn-outline-light d-lg-none p-2 border-0" type="button" data-bs-toggle="offcanvas"
           data-bs-target="#mobileMenu" aria-controls="mobileMenu">
           <iconify-icon icon="lucide:menu" class="fs-4"></iconify-icon>
@@ -105,7 +94,6 @@
     </div>
   </header>
 
-  <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
   <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
     aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
     <div class="offcanvas-header border-bottom border-secondary pb-3">
@@ -145,10 +133,8 @@
   </div>
 
   <main>
-    <!-- 2. Header Banner Modern & Jelas -->
     <section class="announcement-hero-strip" style="padding-top: 6rem !important;">
       <div class="container position-relative" style="z-index: 2;">
-        <!-- Tombol Navigasi Kembali -->
         <div class="mb-3">
           <a href="../index.html#pengumuman" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-2" style="font-size: 0.85rem; border-color: rgba(255, 255, 255, 0.35);">
             <iconify-icon icon="lucide:arrow-left"></iconify-icon>
@@ -176,7 +162,6 @@
       </div>
     </section>
 
-    <!-- 3. Search Toolbar -->
     <section class="pt-4 pb-2">
       <div class="container">
         <div class="deck-toolbar-card" data-aos="fade-up">
@@ -190,11 +175,9 @@
       </div>
     </section>
 
-    <!-- 4. News Portal Layout (Bersih, Jelas, Tanpa Duplikasi) -->
     <section class="py-4 pb-5">
       <div class="container">
 
-        <!-- Empty Filter State -->
         <div class="bg-white border rounded-4 p-5 text-center mb-4 d-none shadow-sm" id="newsEmptyState">
           <iconify-icon icon="lucide:inbox" class="fs-1 text-muted mb-2"></iconify-icon>
           <h5 class="fw-bold text-navy mb-2">Berita Tidak Ditemukan</h5>
@@ -204,9 +187,7 @@
           </button>
         </div>
 
-        <!-- A. Hero Showcase: Berita Utama (Left 8 cols) + Agenda Posko (Right 4 cols) -->
         <div class="row g-4 mb-5" id="newsFeaturedRow" data-aos="fade-up">
-          <!-- Featured Headline: wisuda -->
           <div class="col-lg-8 news-card-col" data-id="wisuda" data-category="lalu-lintas">
             <a href="showPengumuman.html?id=wisuda" class="text-decoration-none d-block h-100">
               <article class="position-relative rounded-4 overflow-hidden shadow-sm h-100" style="min-height: 380px;">
@@ -241,7 +222,6 @@
             </a>
           </div>
 
-          <!-- Right Clean White Panel: Info Barang Hilang & Temuan Terbaru -->
           <div class="col-lg-4">
             <div class="bg-white border rounded-4 p-4 h-100 shadow-sm d-flex flex-column justify-content-between">
               <div>
@@ -295,7 +275,6 @@
           </div>
         </div>
 
-        <!-- B. Daftar Berita & Pengumuman Lainnya (5 Kartu Bersih Tanpa Duplikasi) -->
         <div class="mb-5" id="newsSecondaryRow" data-aos="fade-up" data-aos-delay="50">
           <div class="d-flex align-items-center gap-2 mb-3">
             <span class="d-inline-block rounded-pill" style="width: 4px; height: 22px; background: #0284c7;"></span>
@@ -303,7 +282,6 @@
           </div>
 
           <div class="row g-4">
-            <!-- Card: bazar -->
             <div class="col-md-6 col-lg-4 news-card-col" data-id="bazar" data-category="lalu-lintas">
               <a href="showPengumuman.html?id=bazar" class="text-decoration-none d-block h-100">
                 <article class="card border rounded-4 overflow-hidden shadow-sm h-100 bg-white">
@@ -334,7 +312,6 @@
               </a>
             </div>
 
-            <!-- Card: parkir -->
             <div class="col-md-6 col-lg-4 news-card-col" data-id="parkir" data-category="keamanan">
               <a href="showPengumuman.html?id=parkir" class="text-decoration-none d-block h-100">
                 <article class="card border rounded-4 overflow-hidden shadow-sm h-100 bg-white">
@@ -365,7 +342,6 @@
               </a>
             </div>
 
-            <!-- Card: cctv -->
             <div class="col-md-6 col-lg-4 news-card-col" data-id="cctv" data-category="fasilitas">
               <a href="showPengumuman.html?id=cctv" class="text-decoration-none d-block h-100">
                 <article class="card border rounded-4 overflow-hidden shadow-sm h-100 bg-white">
@@ -396,7 +372,6 @@
               </a>
             </div>
 
-            <!-- Card: razia -->
             <div class="col-md-6 col-lg-4 news-card-col" data-id="razia" data-category="keamanan">
               <a href="showPengumuman.html?id=razia" class="text-decoration-none d-block h-100">
                 <article class="card border rounded-4 overflow-hidden shadow-sm h-100 bg-white">
@@ -427,7 +402,6 @@
               </a>
             </div>
 
-            <!-- Card: malam -->
             <div class="col-md-6 col-lg-4 news-card-col" data-id="malam" data-category="fasilitas">
               <a href="showPengumuman.html?id=malam" class="text-decoration-none d-block h-100">
                 <article class="card border rounded-4 overflow-hidden shadow-sm h-100 bg-white">
@@ -458,7 +432,6 @@
               </a>
             </div>
 
-            <!-- Card: soetrisno -->
             <div class="col-md-6 col-lg-4 news-card-col" data-id="soetrisno" data-category="lalu-lintas">
               <a href="showPengumuman.html?id=soetrisno" class="text-decoration-none d-block h-100">
                 <article class="card border rounded-4 overflow-hidden shadow-sm h-100 bg-white">
@@ -489,7 +462,6 @@
               </a>
             </div>
 
-            <!-- Card: peternakan -->
             <div class="col-md-6 col-lg-4 news-card-col" data-id="peternakan" data-category="keamanan">
               <a href="showPengumuman.html?id=peternakan" class="text-decoration-none d-block h-100">
                 <article class="card border rounded-4 overflow-hidden shadow-sm h-100 bg-white">
@@ -521,7 +493,6 @@
             </div>
           </div>
 
-          <!-- Pagination (Konsisten dengan halaman lain) -->
           <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-5 pt-3" id="newsPaginationWrap">
             <div class="text-muted small" id="paginationInfo">
               Menampilkan <span class="fw-bold text-navy" id="pageStart">1</span> - <span class="fw-bold text-navy" id="pageEnd">6</span> dari <span class="fw-bold text-navy" id="totalItems">7</span> pengumuman
@@ -551,7 +522,6 @@
           </div>
         </div>
 
-        <!-- C. Bottom Info Banner -->
         <div class="rounded-4 p-4 p-md-5 d-flex flex-wrap align-items-center justify-content-between gap-4 border"
           style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);" data-aos="fade-up">
           <div class="d-flex align-items-center gap-3">
@@ -577,7 +547,6 @@
     </section>
   </main>
 
-  <!-- Footer Konsisten Sesuai Landing Page -->
   <footer class="footer-executive position-relative">
     <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
       <iconify-icon icon="lucide:arrow-up"></iconify-icon>
@@ -659,7 +628,6 @@
     </div>
   </footer>
 
-  <!-- Bootstrap & AOS Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>

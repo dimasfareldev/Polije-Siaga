@@ -6,31 +6,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Formulir Laporan Barang Hilang - Polije Siaga</title>
 
-  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
-  <!-- Bootstrap 5.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
 
-  <!-- AOS Animation -->
   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 
-  <!-- Iconify Icons -->
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.0/dist/iconify-icon.min.js"></script>
 
-  <!-- Base & Shared Form CSS -->
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/formLaporan.css" />
+  <style>
+    .ps-animated-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 82%, transparent 100%);
+    }
+    .ps-streak {
+      position: absolute;
+      width: 180%;
+      height: 2px;
+      left: -40%;
+      background: linear-gradient(90deg, transparent 0%, rgba(2, 132, 199, 0.25) 50%, transparent 100%);
+      transform: rotate(-14deg);
+      animation: psStreak 8s linear infinite;
+    }
+    .ps-streak.s1 { top: 28%; }
+    .ps-streak.s2 {
+      top: 62%;
+      animation-delay: -4s;
+      background: linear-gradient(90deg, transparent 0%, rgba(3, 23, 53, 0.16) 50%, transparent 100%);
+    }
+    @keyframes psStreak {
+      0% { transform: translateX(-25%) rotate(-14deg); opacity: 0; }
+      25% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translateX(25%) rotate(-14deg); opacity: 0; }
+    }
+  </style>
 </head>
 
 <body class="form-page-body">
 
-  <!-- 1. Sticky Glass Navbar (Konsisten dengan Landing Page) -->
   <header class="custom-navbar">
     <div class="container d-flex align-items-center justify-content-between">
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
@@ -91,7 +117,6 @@
     </div>
   </header>
 
-  <!-- Mobile Offcanvas Menu -->
   <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
     aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
     <div class="offcanvas-header border-bottom border-secondary pb-3">
@@ -122,11 +147,13 @@
     </div>
   </div>
 
-  <main>
-    <!-- 2. Hero Header Banner + Switcher -->
+  <main class="position-relative overflow-hidden">
+    <div class="ps-animated-bg">
+      <div class="ps-streak s1"></div>
+      <div class="ps-streak s2"></div>
+    </div>
     <section class="form-hero-strip">
       <div class="container position-relative" style="z-index: 2;">
-        <!-- Tombol Navigasi Kembali -->
         <div class="mb-3">
           <a href="barangHilang.html" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-2" style="font-size: 0.85rem; border-color: rgba(255, 255, 255, 0.35);">
             <iconify-icon icon="lucide:arrow-left"></iconify-icon>
@@ -158,17 +185,14 @@
       </div>
     </section>
 
-    <!-- 3. Main Form + Live Preview -->
     <section class="py-4 py-lg-5">
       <div class="container">
         <div class="row g-4 align-items-start">
 
-          <!-- KOLOM KIRI: FORMULIR INTERAKTIF -->
           <div class="col-lg-8" data-aos="fade-up">
             <div class="form-workspace-card">
               <form id="reportForm" novalidate>
 
-                <!-- Step 1: Informasi Barang -->
                 <div class="form-section-block">
                   <div class="section-step-head">
                     <span class="step-num-badge">1</span>
@@ -179,7 +203,7 @@
                   </div>
 
                   <div class="mb-3">
-                    <label class="ps-field-label">Kategori Barang <span class="text-danger">*</span></label>
+                    <label class="ps-field-label"><span>Kategori Barang <span class="text-danger">*</span></span></label>
                     <input type="hidden" id="kategoriBarang" name="kategori_barang" value="elektronik" />
                     <div class="choice-chip-group">
                       <button type="button" class="choice-chip active" data-category="elektronik" data-label="Elektronik &amp; Gadget">
@@ -221,7 +245,6 @@
                   </div>
                 </div>
 
-                <!-- Step 2: Lokasi & Waktu Kehilangan -->
                 <div class="form-section-block">
                   <div class="section-step-head">
                     <span class="step-num-badge">2</span>
@@ -264,7 +287,6 @@
                   </div>
                 </div>
 
-                <!-- Step 3: Foto Pendukung & Data Pelapor -->
                 <div class="form-section-block">
                   <div class="section-step-head">
                     <span class="step-num-badge">3</span>
@@ -331,7 +353,6 @@
                   </div>
                 </div>
 
-                <!-- Submit Bar -->
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
                   <a href="barangHilang.html" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
                     <iconify-icon icon="lucide:arrow-left"></iconify-icon>
@@ -346,7 +367,6 @@
             </div>
           </div>
 
-          <!-- KOLOM KANAN: PRATINJAU LANGSUNG & PANDUAN -->
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
             <div class="preview-sticky-col d-flex flex-column gap-3">
               <div class="preview-shell-card">
@@ -412,7 +432,6 @@
     </section>
   </main>
 
-  <!-- Modal Konfirmasi Laporan Terkirim -->
   <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
@@ -458,7 +477,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="ps-toast-wrap" aria-live="polite" aria-atomic="true">
     <div class="ps-toast" id="psToast">
       <iconify-icon icon="lucide:info" class="text-info fs-5"></iconify-icon>
@@ -466,7 +484,6 @@
     </div>
   </div>
 
-  <!-- 4. Executive Footer (Konsisten dengan Landing Page) -->
   <footer class="footer-executive position-relative">
     <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
       <iconify-icon icon="lucide:arrow-up"></iconify-icon>
@@ -535,7 +552,6 @@
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>
@@ -551,7 +567,6 @@
   <script src="../js/formLaporan.js"></script>
 
   <script>
-    // Navbar Solid Background on Scroll (Konsisten dengan index.html)
     const customNav = document.querySelector('.custom-navbar');
     if (customNav) {
       window.addEventListener('scroll', () => {

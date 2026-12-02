@@ -6,32 +6,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Semua Laporan Barang - Polije Siaga</title>
 
-  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
-  <!-- Bootstrap 5.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
 
-  <!-- AOS Animation -->
   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 
-  <!-- Iconify Icons -->
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.0/dist/iconify-icon.min.js"></script>
 
-  <!-- Custom CSS -->
   <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .ps-animated-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 82%, transparent 100%);
+    }
+    .ps-streak {
+      position: absolute;
+      width: 180%;
+      height: 2px;
+      left: -40%;
+      background: linear-gradient(90deg, transparent 0%, rgba(2, 132, 199, 0.25) 50%, transparent 100%);
+      transform: rotate(-14deg);
+      animation: psStreak 8s linear infinite;
+    }
+    .ps-streak.s1 { top: 28%; }
+    .ps-streak.s2 {
+      top: 62%;
+      animation-delay: -4s;
+      background: linear-gradient(90deg, transparent 0%, rgba(3, 23, 53, 0.16) 50%, transparent 100%);
+    }
+    @keyframes psStreak {
+      0% { transform: translateX(-25%) rotate(-14deg); opacity: 0; }
+      25% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translateX(25%) rotate(-14deg); opacity: 0; }
+    }
+  </style>
 </head>
 
 <body class="bg-light">
-  <!-- 1. Sticky Glass Navbar -->
     <header class="custom-navbar">
     <div class="container d-flex align-items-center justify-content-between">
-      <!-- Brand Logo -->
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
         <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
         <div>
@@ -40,11 +65,9 @@
         </div>
       </a>
 
-      <!-- Desktop Nav Items -->
       <nav class="d-none d-lg-flex align-items-center gap-1">
         <a href="../index.html" class="nav-link">Beranda</a>
 
-        <!-- Dropdown Layanan -->
         <div class="nav-item dropdown">
           <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button"
             data-bs-toggle="dropdown" aria-expanded="false">
@@ -74,7 +97,6 @@
         <a href="detailPengumuman.html" class="nav-link">Pengumuman</a>
       </nav>
 
-      <!-- CTA and Mobile Trigger -->
       <div class="d-flex align-items-center gap-3">
         <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
@@ -85,7 +107,6 @@
           <span>Cari Barang</span>
         </a>
 
-        <!-- Offcanvas Mobile Button -->
         <button class="btn btn-outline-light d-lg-none p-2 border-0" type="button" data-bs-toggle="offcanvas"
           data-bs-target="#mobileMenu" aria-controls="mobileMenu">
           <iconify-icon icon="lucide:menu" class="fs-4"></iconify-icon>
@@ -94,7 +115,6 @@
     </div>
   </header>
 
-  <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
   <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
     aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
     <div class="offcanvas-header border-bottom border-secondary pb-3">
@@ -133,13 +153,15 @@
     </div>
   </div>
 
-  <main>
-    <!-- Hero Banner / Page Intro -->
+  <main class="position-relative overflow-hidden">
+    <div class="ps-animated-bg">
+      <div class="ps-streak s1"></div>
+      <div class="ps-streak s2"></div>
+    </div>
     <section class="py-5" style="background: linear-gradient(135deg, #031735 0%, #072554 100%); position: relative; overflow: hidden; padding-top: 6rem !important;">
       <div class="container py-lg-4 position-relative" style="z-index: 2;">
         <div class="row align-items-center g-4">
           <div class="col-lg-10" data-aos="fade-up">
-            <!-- Tombol Navigasi Kembali -->
             <div class="mb-3">
               <a href="../index.html" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-2" style="font-size: 0.85rem; border-color: rgba(255, 255, 255, 0.35);">
                 <iconify-icon icon="lucide:arrow-left"></iconify-icon>
@@ -166,10 +188,8 @@
       </div>
     </section>
 
-    <!-- Section Katalog Lengkap Semua Barang -->
     <section class="py-5" id="daftar-laporan">
       <div class="container py-lg-4">
-        <!-- Header & Search -->
         <div class="row align-items-end g-4 mb-4" data-aos="fade-up">
           <div class="col-lg-7">
             <h2 class="display-6 fw-bold text-navy mb-2">Semua Laporan Barang Kampus</h2>
@@ -187,7 +207,6 @@
           </div>
         </div>
 
-        <!-- Filter Status Utama: Semua, Kehilangan, Temuan -->
         <div class="d-flex flex-wrap gap-2 mb-3" data-aos="fade-up">
           <button class="filter-btn-pill active" data-status="all">
             Semua Laporan <span class="badge bg-secondary rounded-pill ms-1" id="countAll">20</span>
@@ -202,7 +221,6 @@
           </button>
         </div>
 
-        <!-- Filter Kategori Barang: 5 Kategori Sesuai Permintaan -->
         <div class="d-flex flex-wrap gap-2 mb-4 pb-2 border-bottom" data-aos="fade-up">
           <span class="text-muted small align-self-center me-2 fw-semibold">Kategori:</span>
           <button class="filter-category-badge active" data-category="all">Semua</button>
@@ -212,10 +230,8 @@
           <button class="filter-category-badge" data-category="lainnya">Lain-lain</button>
         </div>
 
-        <!-- Grid 10 Barang Lengkap (Hilang & Temuan) -->
         <div class="row g-4" id="allReportsGrid">
 
-          <!-- Item 1: [HILANG] Dompet Kulit Dunhill (Kategori: Dompet & KTM) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="dompet" data-aos="fade-up" data-aos-delay="100">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -248,7 +264,6 @@
             </div>
           </div>
 
-          <!-- Item 2: [HILANG] Kunci Motor Honda (Kategori: Kunci Kontak) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="kunci" data-aos="fade-up" data-aos-delay="150">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -281,7 +296,6 @@
             </div>
           </div>
 
-          <!-- Item 3: [HILANG] Earphone Kabel Putih (Kategori: Elektronik & Gadget) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="200">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -314,7 +328,6 @@
             </div>
           </div>
 
-          <!-- Item 4: [HILANG] Mouse Olike Wireless (Kategori: Elektronik & Gadget) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="250">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -347,7 +360,6 @@
             </div>
           </div>
 
-          <!-- Item 5: [HILANG] Laptop Acer Swift Rose Gold (Kategori: Elektronik & Gadget) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="100">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -380,7 +392,6 @@
             </div>
           </div>
 
-          <!-- Item 6: [HILANG] Smartphone Samsung Galaxy Burgundy (Kategori: Elektronik & Gadget) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="150">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -413,7 +424,6 @@
             </div>
           </div>
 
-          <!-- Item 7: [HILANG] Kunci Kontak Honda Gantungan Tasbih Kayu (Kategori: Kunci Kontak) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="kunci" data-aos="fade-up" data-aos-delay="200">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -446,7 +456,6 @@
             </div>
           </div>
 
-          <!-- Item 8: [HILANG] TWS Earbuds Oppo Enco Buds Putih (Kategori: Elektronik & Gadget) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="250">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -479,7 +488,6 @@
             </div>
           </div>
 
-          <!-- Item 9: [HILANG] Kotak Pensil Jaring Transparan Kenko (Kategori: Lain-lain) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="lainnya" data-aos="fade-up" data-aos-delay="100">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -512,7 +520,6 @@
             </div>
           </div>
 
-          <!-- Item 10: [HILANG] Keyboard Wireless Bluetooth Mini Hitam (Kategori: Elektronik & Gadget) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="kehilangan" data-category="elektronik" data-aos="fade-up" data-aos-delay="150">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -545,7 +552,6 @@
             </div>
           </div>
 
-          <!-- Item 11: [TEMUAN] Charger Adaptor Robot Putih (Kategori: Elektronik & Gadget) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="elektronik" data-aos="fade-up" data-aos-delay="200">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -578,7 +584,6 @@
             </div>
           </div>
 
-          <!-- Item 12: [TEMUAN] Binder Note A5 Hitam (Kategori: Lain-lain) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="lainnya" data-aos="fade-up" data-aos-delay="250">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -611,7 +616,6 @@
             </div>
           </div>
 
-          <!-- Item 13: [TEMUAN] Wearpack / Kemeja Jurusan TI Hijau Army (Kategori: Lain-lain) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="lainnya" data-aos="fade-up" data-aos-delay="100">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -644,7 +648,6 @@
             </div>
           </div>
 
-          <!-- Item 14: [TEMUAN] Buku Catatan Folio Batik (Kategori: Lain-lain) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="lainnya" data-aos="fade-up" data-aos-delay="150">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -677,7 +680,6 @@
             </div>
           </div>
 
-          <!-- Item 15: [TEMUAN] HP Samsung Galaxy Case Silver Metallic (Kategori: Elektronik & Gadget) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="elektronik" data-aos="fade-up" data-aos-delay="200">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -710,7 +712,6 @@
             </div>
           </div>
 
-          <!-- Item 16: [TEMUAN] HP dengan Flip Wallet Case Hitam (Kategori: Elektronik & Gadget) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="elektronik" data-aos="fade-up" data-aos-delay="250">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -743,7 +744,6 @@
             </div>
           </div>
 
-          <!-- Item 17: [TEMUAN] Dompet Kulit Hitam dengan Rantai (Kategori: Dompet & KTM) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="dompet" data-aos="fade-up" data-aos-delay="100">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -776,7 +776,6 @@
             </div>
           </div>
 
-          <!-- Item 18: [TEMUAN] Gantungan Kunci Rantai Besi Carabiner (Kategori: Kunci Kontak) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="kunci" data-aos="fade-up" data-aos-delay="150">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -809,7 +808,6 @@
             </div>
           </div>
 
-          <!-- Item 19: [TEMUAN] Dompet Lipat Wanita Croco Hitam (Kategori: Dompet & KTM) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="dompet" data-aos="fade-up" data-aos-delay="200">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -842,7 +840,6 @@
             </div>
           </div>
 
-          <!-- Item 20: [TEMUAN] Kertas Loose Leaf Binder Pack (Kategori: Lain-lain) -->
           <div class="col-md-6 col-lg-3 report-card-col" data-status="temuan" data-category="lainnya" data-aos="fade-up" data-aos-delay="250">
             <div class="report-item-card">
               <div class="item-visual-photo-wrap">
@@ -877,7 +874,6 @@
 
         </div>
 
-        <!-- Pesan Tidak Ditemukan -->
         <div id="noReportsFound" class="text-center py-5 d-none w-100">
           <div class="p-4 rounded-4 d-inline-block" style="background: rgba(3, 23, 53, 0.03); border: 1.5px dashed rgba(3, 23, 53, 0.15); max-width: 480px;">
             <iconify-icon icon="lucide:search-x" class="fs-1 text-muted mb-2"></iconify-icon>
@@ -886,14 +882,12 @@
           </div>
         </div>
 
-        <!-- Pagination Controls (Tampil jika > 8 item) -->
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mt-5 pt-3" id="paginationWrapper" data-aos="fade-up">
           <div class="text-muted small" id="paginationInfo">
             Menampilkan <span class="fw-bold text-navy" id="pageStart">1</span> - <span class="fw-bold text-navy" id="pageEnd">8</span> dari <span class="fw-bold text-navy" id="totalItems">20</span> laporan
           </div>
           <nav aria-label="Navigasi Halaman Laporan">
             <ul class="pagination pagination-modern mb-0 gap-1" id="paginationList">
-              <!-- Rendered dynamically by JavaScript -->
             </ul>
           </nav>
         </div>
@@ -902,7 +896,6 @@
     </section>
   </main>
 
-  <!-- Footer Konsisten Sesuai Landing Page -->
   <footer class="footer-executive position-relative">
     <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
       <iconify-icon icon="lucide:arrow-up"></iconify-icon>
@@ -984,10 +977,8 @@
     </div>
   </footer>
 
-  <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- AOS JS -->
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
   <script>
     AOS.init({
@@ -996,7 +987,6 @@
       easing: 'ease-out-cubic'
     });
 
-    // Realtime Search, Status Filtering, Category Filtering, & Pagination
     const searchInput = document.getElementById('searchInput');
     const statusButtons = document.querySelectorAll('[data-status]');
     const categoryButtons = document.querySelectorAll('[data-category]');
@@ -1055,7 +1045,6 @@
 
       let html = '';
 
-      // Prev Button
       html += `
         <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
           <button class="page-link rounded-pill px-3 py-1 fw-semibold d-flex align-items-center gap-1" data-page="${currentPage - 1}" aria-label="Sebelumnya">
@@ -1065,7 +1054,6 @@
         </li>
       `;
 
-      // Page Numbers
       for (let i = 1; i <= totalPages; i++) {
         html += `
           <li class="page-item ${i === currentPage ? 'active' : ''}">
@@ -1076,7 +1064,6 @@
         `;
       }
 
-      // Next Button
       html += `
         <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
           <button class="page-link rounded-pill px-3 py-1 fw-semibold d-flex align-items-center gap-1" data-page="${currentPage + 1}" aria-label="Berikutnya">
@@ -1130,7 +1117,6 @@
       renderPagination(totalFiltered);
     }
 
-    // Status filter buttons
     statusButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         statusButtons.forEach(b => b.classList.remove('active'));
@@ -1141,7 +1127,6 @@
       });
     });
 
-    // Category filter buttons
     categoryButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         categoryButtons.forEach(b => b.classList.remove('active'));
@@ -1159,7 +1144,6 @@
       });
     }
 
-    // Initial run
     updateStatusCounts();
     applyFilterAndSearch();
   </script>
@@ -1203,8 +1187,7 @@
         window.location.href = `${link.getAttribute('href').split('?')[0]}?${params.toString()}`;
       });
     });
-  
-    // Navbar Solid Background on Scroll (Konsisten dengan index.html)
+
     const customNav = document.querySelector('.custom-navbar');
     if (customNav) {
       window.addEventListener('scroll', () => {

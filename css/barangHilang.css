@@ -3,7 +3,6 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
-    /* border: 1px solid #FFFFFF; */
 }
 
 body {
@@ -330,9 +329,6 @@ footer {
     transform: translateY(-2px);
 }
 
-
-
-/* Pop up Layanan Keamanan */
 nav ul li.nav-layanan:hover {
     border-bottom: none;
     transform: none;

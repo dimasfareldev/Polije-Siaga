@@ -6,34 +6,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Detail Pengumuman &amp; Berita - Polije Siaga</title>
 
-  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
-  <!-- Bootstrap 5.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
 
-  <!-- AOS Animation -->
   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
 
-  <!-- Iconify Icons -->
   <script src="https://cdn.jsdelivr.net/npm/iconify-icon@3.0.0/dist/iconify-icon.min.js"></script>
 
-  <!-- Base & Page CSS -->
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/detailPengumuman.css" />
+  <style>
+    .ps-animated-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 82%, transparent 100%);
+    }
+    .ps-aurora-layer {
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(ellipse 45% 35% at 20% 30%, rgba(2, 132, 199, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(14, 165, 233, 0.12), transparent 70%),
+        radial-gradient(ellipse 40% 35% at 55% 20%, rgba(3, 23, 53, 0.08), transparent 70%);
+      filter: blur(28px);
+      animation: psAurora 14s ease-in-out infinite alternate;
+    }
+    .ps-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(14, 165, 233, 0.22), rgba(2, 132, 199, 0.06));
+      border: 1px solid rgba(2, 132, 199, 0.14);
+      animation: psBubbleFloat 10s ease-in-out infinite;
+    }
+    .ps-bubble.b1 { width: 90px; height: 90px; left: 6%; top: 18%; animation-duration: 9s; }
+    .ps-bubble.b2 { width: 52px; height: 52px; left: 22%; bottom: 14%; animation-duration: 11s; animation-delay: -3s; }
+    .ps-bubble.b3 { width: 120px; height: 120px; right: 8%; top: 16%; animation-duration: 13s; animation-delay: -5s; background: radial-gradient(circle at 30% 30%, rgba(3, 23, 53, 0.1), rgba(2, 132, 199, 0.05)); }
+    .ps-bubble.b4 { width: 64px; height: 64px; right: 24%; bottom: 12%; animation-duration: 10s; animation-delay: -2s; }
+    .ps-bubble.b5 { width: 38px; height: 38px; left: 48%; top: 10%; animation-duration: 8s; animation-delay: -4s; }
+    @keyframes psAurora {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(3%, -2%) scale(1.06); }
+      100% { transform: translate(-3%, 2%) scale(1.02); }
+    }
+    @keyframes psBubbleFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.65; }
+      50% { transform: translateY(-24px) scale(1.06); opacity: 1; }
+    }
+  </style>
 </head>
 
 <body class="announcement-page-body">
 
-  <!-- 1. Sticky Glass Navbar (Konsisten dengan Landing Page & Layanan) -->
   <header class="custom-navbar scrolled">
     <div class="container d-flex align-items-center justify-content-between">
-      <!-- Brand Logo -->
       <a href="../index.html" class="d-flex align-items-center gap-3 text-decoration-none">
         <img src="../img/logo-polije-siaga.webp" alt="Logo Polije Siaga" class="brand-logo-img" />
         <div>
@@ -42,11 +77,9 @@
         </div>
       </a>
 
-      <!-- Desktop Nav Items -->
       <nav class="d-none d-lg-flex align-items-center gap-1">
         <a href="../index.html" class="nav-link">Beranda</a>
 
-        <!-- Dropdown Layanan -->
         <div class="nav-item dropdown">
           <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button"
             data-bs-toggle="dropdown" aria-expanded="false">
@@ -76,7 +109,6 @@
         <a href="detailPengumuman.html" class="nav-link active">Pengumuman</a>
       </nav>
 
-      <!-- CTA & Mobile Trigger -->
       <div class="d-flex align-items-center gap-3">
         <a href="../index.html#kontak" class="btn-glass d-none d-sm-inline-flex py-2 px-3 small">
           <iconify-icon icon="lucide:phone-call"></iconify-icon>
@@ -87,7 +119,6 @@
           <span>Cari Barang</span>
         </a>
 
-        <!-- Offcanvas Mobile Button -->
         <button class="btn btn-outline-light d-lg-none p-2 border-0" type="button" data-bs-toggle="offcanvas"
           data-bs-target="#mobileMenu" aria-controls="mobileMenu">
           <iconify-icon icon="lucide:menu" class="fs-4"></iconify-icon>
@@ -96,7 +127,6 @@
     </div>
   </header>
 
-  <!-- Mobile Offcanvas Menu (Persis Navbar Brand) -->
   <div class="offcanvas offcanvas-end text-bg-dark border-0 shadow-lg" tabindex="-1" id="mobileMenu"
     aria-labelledby="mobileMenuLabel" style="background: #031735 !important; box-shadow: -15px 0 35px rgba(0, 0, 0, 0.45) !important;">
     <div class="offcanvas-header border-bottom border-secondary pb-3">
@@ -135,9 +165,16 @@
     </div>
   </div>
 
-  <main class="py-5" style="margin-top: 84px; min-height: 75vh; background: #f8fafc;">
-    <div class="container">
-      <!-- Tombol Kembali -->
+  <main class="py-5 position-relative overflow-hidden" style="margin-top: 84px; min-height: 75vh; background: #f8fafc;">
+    <div class="ps-animated-bg">
+      <div class="ps-aurora-layer"></div>
+      <span class="ps-bubble b1"></span>
+      <span class="ps-bubble b2"></span>
+      <span class="ps-bubble b3"></span>
+      <span class="ps-bubble b4"></span>
+      <span class="ps-bubble b5"></span>
+    </div>
+    <div class="container position-relative" style="z-index: 2;">
       <div class="mb-4">
         <a href="detailPengumuman.html" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 fw-semibold text-decoration-none">
           <iconify-icon icon="lucide:arrow-left"></iconify-icon>
@@ -145,17 +182,14 @@
         </a>
       </div>
 
-      <!-- Card Utama Detail Pengumuman (Konsisten dengan DetailBarangHilang.html) -->
       <div class="bg-white rounded-4 shadow-sm border p-4 p-lg-5" data-aos="fade-up" data-aos-delay="100">
         <div class="row g-4 g-lg-5 align-items-start">
-          <!-- Kolom Kiri: Foto & Info Arahan -->
           <div class="col-lg-5">
             <div class="position-relative rounded-4 overflow-hidden bg-light border" style="aspect-ratio: 4/3;">
               <span id="detailPriorityBadge" class="badge rounded-pill position-absolute top-0 start-0 m-3 px-3 py-2 fw-semibold text-white" style="background: #dc2626; z-index: 2;">Berlaku Hari Ini</span>
               <img id="detailImg" src="../img/paraSatpam.webp" alt="Ilustrasi Pengumuman" class="w-100 h-100 object-fit-cover" />
             </div>
 
-            <!-- Info Keamanan / Arahan Singkat -->
             <div class="mt-3 p-3 rounded-3 bg-light border d-flex align-items-start gap-3">
               <iconify-icon icon="lucide:shield-check" class="text-navy fs-4 flex-shrink-0 mt-1"></iconify-icon>
               <div class="small text-muted">
@@ -165,7 +199,6 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan: Rincian & Aksi -->
           <div class="col-lg-7">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
               <div class="d-flex flex-wrap align-items-center gap-2">
@@ -184,7 +217,6 @@
 
             <div id="detailContent" class="text-muted mb-4" style="line-height: 1.75;"></div>
 
-            <!-- Grid Informasi Metadata 2x2 -->
             <div class="row g-3 mb-4">
               <div class="col-sm-6">
                 <div class="p-3 rounded-3 bg-light border h-100">
@@ -224,7 +256,6 @@
               </div>
             </div>
 
-            <!-- Tombol Aksi Konsisten -->
             <div class="d-flex flex-wrap align-items-center gap-2 pt-2">
               <a id="waPoskoBtn" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="btn rounded-pill px-4 py-2 fw-bold d-inline-flex align-items-center gap-2 shadow-sm" style="background: #031735; color: #ffffff; border: 1.5px solid #031735;">
                 <iconify-icon icon="lucide:message-circle" class="fs-5"></iconify-icon>
@@ -245,7 +276,6 @@
     </div>
   </main>
 
-  <!-- Toast Feedback -->
   <div class="ps-toast-wrap" aria-live="polite" aria-atomic="true">
     <div class="ps-toast" id="psToast">
       <iconify-icon icon="lucide:check-circle-2" class="text-info fs-5"></iconify-icon>
@@ -253,7 +283,6 @@
     </div>
   </div>
 
-  <!-- Footer Konsisten Sesuai Landing Page -->
   <footer class="footer-executive position-relative">
     <a href="javascript:void(0)" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="footer-scroll-top-btn position-absolute" style="top: 24px; right: 36px; z-index: 10;" title="Kembali ke Atas" aria-label="Kembali ke Atas">
       <iconify-icon icon="lucide:arrow-up"></iconify-icon>
@@ -323,7 +352,6 @@
     </div>
   </footer>
 
-  <!-- Bootstrap & AOS Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"></script>
