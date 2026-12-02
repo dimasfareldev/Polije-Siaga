@@ -1,7 +1,3 @@
-/**
- * Shared interactive controller for Polije Siaga Lost & Found report forms.
- * Expects window.POLIJE_FORM_CONFIG = { mode: 'lost' | 'found', ticketPrefix: 'HLG' | 'TMN', defaultStatus: '...' }
- */
 (function () {
   const cfg = window.POLIJE_FORM_CONFIG || {
     mode: 'lost',
@@ -9,7 +5,6 @@
     defaultStatus: 'Kehilangan'
   };
 
-  // Navbar scroll effect
   const navbar = document.querySelector('.custom-navbar');
   if (navbar) {
     window.addEventListener('scroll', () => {
@@ -28,7 +23,6 @@
   const kontakPelapor = document.getElementById('kontakPelapor');
   const kategoriHidden = document.getElementById('kategoriBarang');
 
-  // Photo upload elements
   const dropzone = document.getElementById('photoDropzone');
   const fileInput = document.getElementById('fileInput');
   const previewBox = document.getElementById('photoPreviewBox');
@@ -37,7 +31,6 @@
   const changePhotoBtn = document.getElementById('changePhotoBtn');
   const removePhotoBtn = document.getElementById('removePhotoBtn');
 
-  // Live preview card elements
   const cardPreviewTitle = document.getElementById('cardPreviewTitle');
   const cardPreviewCiri = document.getElementById('cardPreviewCiri');
   const cardPreviewLocation = document.getElementById('cardPreviewLocation');
@@ -47,11 +40,9 @@
   const cardPreviewPlaceholder = document.getElementById('cardPreviewPlaceholder');
   const cardPreviewHandover = document.getElementById('cardPreviewHandover');
 
-  // Progress elements
   const progressBar = document.getElementById('formProgressBar');
   const progressText = document.getElementById('formProgressText');
 
-  // Toast helper
   let toastTimer = null;
   function showToast(message) {
     const toast = document.getElementById('psToast');
@@ -63,7 +54,6 @@
     toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
-  // Default date & time to today
   if (tanggalInput && !tanggalInput.value) {
     const now = new Date();
     const yyyy = now.getFullYear();
@@ -88,7 +78,6 @@
     return timeStr ? `${formatted}, ${timeStr} WIB` : formatted;
   }
 
-  // Category chips
   let selectedCategoryLabel = 'Elektronik & Gadget';
   document.querySelectorAll('.choice-chip[data-category]').forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -101,7 +90,6 @@
     });
   });
 
-  // Quick location chips
   document.querySelectorAll('.location-quick-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       document.querySelectorAll('.location-quick-chip').forEach(c => c.classList.remove('active'));
@@ -114,7 +102,6 @@
     });
   });
 
-  // Handover option cards (found mode)
   let handoverSummary = 'Diserahkan ke Posko Satpam';
   const poskoSelectWrap = document.getElementById('poskoSelectWrap');
   const poskoSelect = document.getElementById('poskoTujuan');
@@ -142,7 +129,6 @@
     });
   }
 
-  // Reporter type toggle (Civitas vs Tamu)
   document.querySelectorAll('.reporter-seg-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.reporter-seg-btn').forEach(b => b.classList.remove('active'));
@@ -159,7 +145,6 @@
     });
   });
 
-  // Photo drag & drop + preview
   let currentPhotoDataUrl = '';
   function handleFile(file) {
     if (!file) return;
@@ -238,7 +223,6 @@
     });
   }
 
-  // Live preview + completeness meter
   function updateProgress() {
     const requiredFields = [namaBarang, ciriBarang, lokasiInput, tanggalInput, namaPelapor, kontakPelapor].filter(Boolean);
     const filled = requiredFields.filter(el => el.value.trim().length > 0).length;
@@ -279,7 +263,6 @@
     el.addEventListener('change', syncLivePreview);
   });
 
-  // Form submission -> validation + confirmation receipt modal
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -350,6 +333,5 @@
     });
   }
 
-  // Initial render
   syncLivePreview();
 })();
