@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Polije Siaga - Pusat Informasi & Keamanan Kampus</title>
+  <link rel="icon" type="image/webp" href="img/logo-polije-siaga.webp" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -401,8 +402,7 @@
                 <span class="kpi-value-num counter-number" data-target="148">0</span>
                 <span class="kpi-value-unit">Laporan</span>
               </div>
-              <div class="text-muted small mt-1 d-flex align-items-center gap-1">
-                <iconify-icon icon="lucide:clock" class="text-primary"></iconify-icon>
+              <div class="text-muted small mt-1">
                 <span>Semester Gasal Aktif 2026</span>
               </div>
             </div>
@@ -420,8 +420,7 @@
                 <span class="kpi-value-num counter-number" data-target="129">0</span>
                 <span class="kpi-value-unit">Item Fisik</span>
               </div>
-              <div class="text-muted small mt-1 d-flex align-items-center gap-1">
-                <iconify-icon icon="lucide:shield-check" class="text-success"></iconify-icon>
+              <div class="text-muted small mt-1">
                 <span>Tersimpan aman di Pos Satpam</span>
               </div>
             </div>
@@ -439,8 +438,7 @@
                 <span class="kpi-value-num counter-number" data-target="6">0</span>
                 <span class="kpi-value-unit">Titik Posko</span>
               </div>
-              <div class="text-muted small mt-1 d-flex align-items-center gap-1">
-                <iconify-icon icon="lucide:user-check" class="text-warning"></iconify-icon>
+              <div class="text-muted small mt-1">
                 <span>Patroli 24 Jam non-stop</span>
               </div>
             </div>
@@ -458,7 +456,7 @@
                 <span class="badge-pill-tag-soft">Kategori Terbanyak</span>
               </div>
 
-              <div class="my-auto py-2">
+              <div class="my-auto py-2 w-100">
                 <style>
                   .ps-chart-line {
                     stroke-dasharray: 700;
@@ -501,12 +499,13 @@
                     }
                   }
                 </style>
-                <svg viewBox="0 0 600 260" class="w-100" style="height: auto; overflow: visible;" role="img" aria-label="Diagram garis distribusi jenis barang dilaporkan">
+                <svg viewBox="0 0 600 260" width="100%" style="display: block; width: 100%; height: auto; overflow: visible;" role="img" aria-label="Diagram garis distribusi jenis barang dilaporkan">
                   <defs>
                     <linearGradient id="psLineAreaGrad" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stop-color="#0284c7" stop-opacity="0.22" />
                       <stop offset="100%" stop-color="#0284c7" stop-opacity="0.0" />
                     </linearGradient>
+                  </defs>
 
                   <text x="6" y="116" transform="rotate(-90 6 116)" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">Jumlah Barang</text>
 
@@ -559,7 +558,6 @@
 
               <div class="border-top pt-3 mt-4 d-flex justify-content-between align-items-center text-muted small">
                 <span>* Data otomatis disinkronkan dengan buku induk Pos Satpam Kampus 1 &amp; 2</span>
-                <a href="#laporan" class="text-navy fw-semibold text-decoration-none">Cek Semua Barang &rarr;</a>
               </div>
             </div>
           </div>
@@ -713,7 +711,7 @@
                     <span>Pelapor: Dimas Farel</span>
                   </div>
                 </div>
-                <a href="pages/DetailBarangHilang.html"
+                <a href="pages/detailBarangHilang.html"
                   class="btn btn-action-card danger-card w-100 mt-auto fw-semibold">
                   <span>Lihat Detail Laporan</span>
                 </a>
@@ -813,7 +811,7 @@
                     <span>Pelapor: Siti Nurhaliza</span>
                   </div>
                 </div>
-                <a href="pages/DetailBarangHilang.html"
+                <a href="pages/detailBarangHilang.html"
                   class="btn btn-action-card danger-card w-100 mt-auto fw-semibold">
                   <span>Lihat Detail Laporan</span>
                 </a>
@@ -1864,7 +1862,7 @@
     }
   </script>
   <script>
-    document.querySelectorAll('a[href*="DetailBarangHilang.html"]').forEach(link => {
+    document.querySelectorAll('a[href*="detailBarangHilang.html"]').forEach(link => {
       link.addEventListener('click', (e) => {
         const card = link.closest('.report-item-card');
         if (!card) return;
