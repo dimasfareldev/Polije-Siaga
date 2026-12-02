@@ -458,7 +458,6 @@
                 <span class="badge-pill-tag-soft">Kategori Terbanyak</span>
               </div>
 
-              <!-- Diagram Garis (SVG Line & Area Chart) -->
               <div class="my-auto py-2">
                 <style>
                   .ps-chart-line {
@@ -508,9 +507,9 @@
                       <stop offset="0%" stop-color="#0284c7" stop-opacity="0.22" />
                       <stop offset="100%" stop-color="#0284c7" stop-opacity="0.0" />
                     </linearGradient>
-                  </defs>
 
-                  <!-- Y-Axis Labels (0 - 80) -->
+                  <text x="6" y="116" transform="rotate(-90 6 116)" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">Jumlah Barang</text>
+
                   <g font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#94a3b8"
                     text-anchor="end">
                     <text x="28" y="28">80</text>
@@ -520,47 +519,37 @@
                     <text x="28" y="212">0</text>
                   </g>
 
-                  <!-- Horizontal Grid Lines -->
                   <line x1="38" y1="24" x2="570" y2="24" stroke="#e2e8f0" stroke-dasharray="4 4" />
                   <line x1="38" y1="70" x2="570" y2="70" stroke="#e2e8f0" stroke-dasharray="4 4" />
                   <line x1="38" y1="116" x2="570" y2="116" stroke="#e2e8f0" stroke-dasharray="4 4" />
                   <line x1="38" y1="162" x2="570" y2="162" stroke="#e2e8f0" stroke-dasharray="4 4" />
                   <line x1="38" y1="208" x2="570" y2="208" stroke="#cbd5e1" />
 
-                  <!-- Area Fill -->
                   <polygon class="ps-chart-area" points="55,65 153,98 251,130 349,148 447,171 545,190 545,208 55,208" fill="url(#psLineAreaGrad)" />
 
-                  <!-- Line -->
                   <polyline class="ps-chart-line" points="55,65 153,98 251,130 349,148 447,171 545,190" fill="none" stroke="#031735" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 
-                  <!-- Data Points & Labels -->
                   <g font-family="'Plus Jakarta Sans', sans-serif" text-anchor="middle">
-                    <!-- Elektronik: 62 -->
                     <circle class="ps-chart-dot" cx="55" cy="65" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
                     <text x="55" y="51" font-size="11" font-weight="700" fill="#031735">62</text>
                     <text x="55" y="234" font-size="11" font-weight="600" fill="#64748b">Elektronik</text>
 
-                    <!-- Kunci Kontak: 48 -->
                     <circle class="ps-chart-dot" style="animation-delay: 0.3s;" cx="153" cy="98" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
                     <text x="153" y="84" font-size="11" font-weight="700" fill="#031735">48</text>
                     <text x="153" y="234" font-size="11" font-weight="600" fill="#64748b">Kunci Kontak</text>
 
-                    <!-- Dompet & KTM: 34 -->
                     <circle class="ps-chart-dot" style="animation-delay: 0.6s;" cx="251" cy="130" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
                     <text x="251" y="116" font-size="11" font-weight="700" fill="#031735">34</text>
                     <text x="251" y="234" font-size="11" font-weight="600" fill="#64748b">Dompet &amp; KTM</text>
 
-                    <!-- Berkas / Buku: 26 -->
                     <circle class="ps-chart-dot" style="animation-delay: 0.9s;" cx="349" cy="148" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
                     <text x="349" y="134" font-size="11" font-weight="700" fill="#031735">26</text>
                     <text x="349" y="234" font-size="11" font-weight="600" fill="#64748b">Berkas / Buku</text>
 
-                    <!-- Helm & Jaket: 16 -->
                     <circle class="ps-chart-dot" style="animation-delay: 1.2s;" cx="447" cy="171" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
                     <text x="447" y="157" font-size="11" font-weight="700" fill="#031735">16</text>
                     <text x="447" y="234" font-size="11" font-weight="600" fill="#64748b">Helm &amp; Jaket</text>
 
-                    <!-- Lain-lain: 8 -->
                     <circle class="ps-chart-dot" style="animation-delay: 1.5s;" cx="545" cy="190" r="5.5" fill="#0284c7" stroke="#ffffff" stroke-width="2.5" />
                     <text x="545" y="176" font-size="11" font-weight="700" fill="#031735">8</text>
                     <text x="545" y="234" font-size="11" font-weight="600" fill="#64748b">Lain-lain</text>
@@ -833,8 +822,6 @@
           </div>
         </div>
 
-
-        <!-- Tombol Lihat Semua Laporan di Bawah Grid -->
         <div class="text-center mt-5" data-aos="fade-up">
           <a href="pages/semuaBarang.html"
             class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm"
@@ -1246,7 +1233,6 @@
       </div>
     </section>
 
-    <!-- 7. Galeri & Dokumentasi Keamanan Kampus -->
     <section class="py-5 position-relative overflow-hidden" id="galeri">
       <style>
         .galeri-bg-decor {
@@ -1388,7 +1374,6 @@
           </p>
         </div>
 
-        <!-- Layered Carousel Stage -->
         <div class="galeri-stage" id="galeriStage" data-aos="fade-up" data-aos-delay="100">
           <div class="galeri-card" data-idx="0">
             <img src="img/dokumentasi-ruangan.webp" alt="Pemantauan Setiap Ruangan di Gedung"
@@ -1429,7 +1414,6 @@
           </div>
         </div>
 
-        <!-- Prev / Next Controls -->
         <div class="d-flex justify-content-center align-items-center gap-2 mt-4">
           <button type="button" class="galeri-nav-btn" id="galeriPrevBtn" aria-label="Foto Sebelumnya">
             <iconify-icon icon="lucide:arrow-left"></iconify-icon>
@@ -1688,7 +1672,6 @@
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 
   <script>
-    // Initialize AOS Animation
     AOS.init({
       duration: 800,
       once: true,
@@ -1696,7 +1679,6 @@
       easing: 'ease-out-cubic'
     });
 
-    // Navbar Solid Background on Scroll (Tanpa Mengubah Ukuran Padding)
     const navbar = document.querySelector('.custom-navbar');
     window.addEventListener('scroll', () => {
       if (window.scrollY > 20) {
@@ -1706,7 +1688,6 @@
       }
     });
 
-    // Live Search & Category Filter
     const filterBtns = document.querySelectorAll('.filter-btn-pill');
     const reportCards = document.querySelectorAll('.report-card-col');
     const searchInput = document.getElementById('searchInput');
@@ -1743,7 +1724,6 @@
       searchInput.addEventListener('input', filterReports);
     }
 
-    // Helper: Animate a single counter element
     function animateCounter(counter, duration = 1600) {
       const target = +counter.getAttribute('data-target');
       const stepTime = 20;
@@ -1762,14 +1742,12 @@
       }, stepTime);
     }
 
-    // 1. Hero Bottom Pill Counters: Langsung jalan saat halaman dibuka
     window.addEventListener('load', () => {
       document.querySelectorAll('.hero-bottom-pill-card .counter-number').forEach((c) => {
         animateCounter(c, 1400);
       });
     });
 
-    // 2. Smooth Animated Counter, Bars & Donut Chart on Scroll for Statistics (#statistik)
     let animatedCounters = false;
     function runCounters() {
       const statSection = document.getElementById('statistik');
@@ -1779,27 +1757,24 @@
       if (rect.top <= window.innerHeight * 0.85) {
         animatedCounters = true;
 
-        // Numbers Counting Up Animation inside #statistik
         statSection.querySelectorAll('.counter-number').forEach((counter) => {
           animateCounter(counter, 1600);
         });
 
-        // 2. Bar Chart Dynamic Growth Animation (from 0% height to data-height)
         const barFills = document.querySelectorAll('.chart-bar-fill');
         barFills.forEach((bar, index) => {
           const targetHeight = bar.getAttribute('data-height');
           setTimeout(() => {
             bar.style.height = targetHeight;
-          }, index * 120); // staggered delay
+          }, index * 120);
         });
 
-        // 3. Donut Chart Circular Color Sweep Animation (from gray to conic gradient)
         const donut = document.getElementById('donutChartCircle');
         if (donut) {
           let startDegree = 0;
-          const targetNavy1 = 87; // 87%
-          const targetNavy2 = 97;  // 97%
-          const targetNavy3 = 100;// 100%
+          const targetNavy1 = 87; 
+          const targetNavy2 = 97;  
+          const targetNavy3 = 100;
 
           let currentProgress = 0;
           const donutDuration = 1600;
@@ -1809,7 +1784,6 @@
 
           const donutTimer = setInterval(() => {
             step++;
-            // Easing out cubic
             const progress = 1 - Math.pow(1 - (step / donutSteps), 3);
             const curN1 = (targetNavy1 * progress).toFixed(1);
             const curN2 = ((targetNavy1 * progress) + (10 * progress)).toFixed(1);
@@ -1833,7 +1807,6 @@
           }, donutDuration / donutSteps);
         }
 
-        // 4. Progress Bars Width Animation
         const progressBars = document.querySelectorAll('.anim-progress');
         progressBars.forEach((pBar, index) => {
           const targetWidth = pBar.getAttribute('data-width');
@@ -1846,10 +1819,8 @@
 
     window.addEventListener('scroll', runCounters);
     window.addEventListener('load', runCounters);
-    // Panggil juga sekali saat script dieksekusi jika posisi scroll sudah di tengah/bawah
     setTimeout(runCounters, 300);
 
-    // Toggle Form Pelapor (Mahasiswa vs Tamu/Orang Luar)
     const reporterBtns = document.querySelectorAll('.reporter-type-btn');
     const identityNumberInput = document.getElementById('identityNumberInput');
     const identityPhotoText = document.getElementById('identityPhotoText');
@@ -1913,7 +1884,6 @@
       });
     });
 
-    // Pass data barang temuan saat diklik klaim
     document.querySelectorAll('a[href*="detailBarangDitemukan.html"]').forEach(link => {
       link.addEventListener('click', (e) => {
         const card = link.closest('.report-item-card');
@@ -1934,7 +1904,6 @@
       });
     });
 
-    // Handler Form Laporan Cepat
     const quickReportForm = document.querySelector('section#kontak form');
     if (quickReportForm) {
       quickReportForm.addEventListener('submit', (e) => {
