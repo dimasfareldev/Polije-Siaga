@@ -26,6 +26,38 @@
   <!-- Base & Shared Form CSS -->
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/formLaporan.css" />
+  <style>
+    .ps-animated-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 82%, transparent 100%);
+    }
+    .ps-streak {
+      position: absolute;
+      width: 180%;
+      height: 2px;
+      left: -40%;
+      background: linear-gradient(90deg, transparent 0%, rgba(2, 132, 199, 0.25) 50%, transparent 100%);
+      transform: rotate(-14deg);
+      animation: psStreak 8s linear infinite;
+    }
+    .ps-streak.s1 { top: 28%; }
+    .ps-streak.s2 {
+      top: 62%;
+      animation-delay: -4s;
+      background: linear-gradient(90deg, transparent 0%, rgba(3, 23, 53, 0.16) 50%, transparent 100%);
+    }
+    @keyframes psStreak {
+      0% { transform: translateX(-25%) rotate(-14deg); opacity: 0; }
+      25% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translateX(25%) rotate(-14deg); opacity: 0; }
+    }
+  </style>
 </head>
 
 <body class="form-page-body">
@@ -71,7 +103,6 @@
 
         <a href="../index.html#alur" class="nav-link">Alur Pelaporan</a>
         <a href="detailPengumuman.html" class="nav-link">Pengumuman</a>
-        <a href="../index.html#galeri" class="nav-link">Dokumentasi</a>
       </nav>
 
       <div class="d-flex align-items-center gap-3">
@@ -111,9 +142,6 @@
         <li class="nav-item"><a class="nav-link text-white ps-0 fw-semibold" href="barangHilang.html">Daftar Barang Hilang</a></li>
         <li class="nav-item"><a class="nav-link text-white ps-0 fw-semibold" href="barangTemukan.html">Daftar Barang Temuan</a></li>
         <li class="nav-item"><a class="nav-link text-white ps-0 fw-semibold" href="detailPengumuman.html">Pengumuman</a></li>
-        <li class="nav-item">
-          <a class="nav-link text-white ps-0 fw-semibold" href="../index.html#galeri" data-bs-dismiss="offcanvas">Dokumentasi</a>
-        </li>
       </ul>
       <div class="pt-4 border-top border-secondary">
         <a href="formPenemuanBarang.html" class="btn btn-modern-primary w-100 py-3 rounded-pill fw-bold mb-2">
@@ -126,7 +154,11 @@
     </div>
   </div>
 
-  <main>
+  <main class="position-relative overflow-hidden">
+    <div class="ps-animated-bg">
+      <div class="ps-streak s1"></div>
+      <div class="ps-streak s2"></div>
+    </div>
     <!-- 2. Hero Header Banner + Switcher -->
     <section class="form-hero-strip">
       <div class="container position-relative" style="z-index: 2;">
@@ -183,7 +215,7 @@
                   </div>
 
                   <div class="mb-3">
-                    <label class="ps-field-label">Kategori Barang <span class="text-danger">*</span></label>
+                    <label class="ps-field-label"><span>Kategori Barang <span class="text-danger">*</span></span></label>
                     <input type="hidden" id="kategoriBarang" name="kategori_barang" value="elektronik" />
                     <div class="choice-chip-group">
                       <button type="button" class="choice-chip active" data-category="elektronik" data-label="Elektronik &amp; Gadget">
